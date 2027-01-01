@@ -1,5 +1,5 @@
 import { naiveAgreement, naiveOffers, type Offers } from './naive.ts'
-import { impliedByOutcomes, observe, observeOffers, type Exposure, type Outcome } from './observer.ts'
+import { impliedByOutcomes, observe, observeOffers, type Exposure, type Outcome, type PhaseChange } from './observer.ts'
 import { oracle } from './oracle.ts'
 import { Agent, derive, runBus } from './protocol.ts'
 import type { Agreement, LabId, Msg, PublicState, Rules } from './types.ts'
@@ -16,7 +16,13 @@ export interface PhaseResult {
   /** Private rules in force during this phase. */
   rules: Record<LabId, Rules>
   oracle: Agreement
-  leastsaid: Outcomes & { log: Msg[]; /** Index of the first message of this phase. */ from: number }
+  leastsaid: Outcomes & {
+    log: Msg[]
+    /** Index of the first message of this phase. */
+    from: number
+    /** Who changed and when, up to this phase. Pass it to `observe` together with any part of `log`. */
+    changes: PhaseChange[]
+  }
   naive: Outcomes & { offers: Offers }
 }
 
@@ -25,14 +31,16 @@ export function runPhases(pub: PublicState, phases: readonly Record<LabId, Rules
   const agents = pub.labs.map((lab) => new Agent(lab, phases[0][lab]))
   const ours: Outcome[] = []
   const naive: Outcome[] = []
+  const changes: PhaseChange[] = []
   let log: Msg[] = []
 
   return phases.map((rules, i) => {
     const from = log.length
     const changed = i === 0 ? [] : pub.labs.filter((l) => JSON.stringify(rules[l]) !== JSON.stringify(phases[i - 1][l]))
-    if (i === 0) log = runBus(pub, agents)
-    for (const agent of agents.filter((a) => changed.includes(a.id)))
-      log = runBus(pub, agents, [...log, ...agent.update(pub, log, rules[agent.id])])
+    if (i > 0) changes.push({ from, changed })
+    // All changes of a phase are in force before anyone negotiates again, so nobody answers by outdated rules.
+    const news = agents.filter((a) => changed.includes(a.id)).flatMap((a) => a.update(pub, log, rules[a.id]))
+    log = runBus(pub, agents, [...log, ...news])
 
     const agreement = derive(pub, log).current!
     const offers = naiveOffers(pub, rules)
@@ -42,7 +50,14 @@ export function runPhases(pub: PublicState, phases: readonly Record<LabId, Rules
     return {
       rules,
       oracle: oracle(pub, rules),
-      leastsaid: { log, from, agreement, exposure: observe(pub, log), outcome: impliedByOutcomes(pub, ours) },
+      leastsaid: {
+        log,
+        from,
+        changes: [...changes],
+        agreement,
+        exposure: observe(pub, log, changes),
+        outcome: impliedByOutcomes(pub, ours),
+      },
       naive: {
         offers,
         agreement: naiveResult,

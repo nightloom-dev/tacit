@@ -1,4 +1,4 @@
-import { setsFor } from './rules.ts'
+import { cellBit, setsFor } from './rules.ts'
 import type { Agreement, LabId, Profile, PublicState, Role, Schedule, Score, Slot } from './types.ts'
 
 /** One level of the lab's public fairness rule, best first. */
@@ -11,6 +11,8 @@ export interface Tier {
   peers: LabId[]
   /** Non-overlapping schedules for this profile, in the public order everyone shares. */
   candidates: Schedule[]
+  /** The same candidates as one cell bit per lab, in the order of `pub.labs`. */
+  cells: number[][]
 }
 
 const ROLES: Role[] = ['FULL', 'LIMITED', 'NONE']
@@ -46,12 +48,14 @@ export function tiers(pub: PublicState): Tier[] {
     .map(({ profile, score }): Tier => {
       const withRole = (role: Role) => byShortfall(pub.labs.filter((l) => profile[l] === role))
       const proposer = withRole('FULL')[0] ?? withRole('LIMITED')[0]
+      const schedules = candidates(pub, profile)
       return {
         profile,
         score,
         proposer,
         peers: byShortfall(pub.labs.filter((l) => l !== proposer && profile[l] !== 'NONE')),
-        candidates: candidates(pub, profile),
+        candidates: schedules,
+        cells: schedules.map((c) => pub.labs.map((l) => cellBit(c[l]))),
       }
     })
     .filter((t) => t.candidates.length > 0)

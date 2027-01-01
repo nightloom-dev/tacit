@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { AuditReport } from '../lib/contract.ts'
 import { caption, ladder, logLine, notAsked, outcomeText, slip } from '../lib/core/explain.ts'
-import { chatFacts, protocolFacts } from '../lib/core/facts.ts'
+import { auditFacts, chatFacts, protocolFacts } from '../lib/core/facts.ts'
 import { gradeAudit } from '../lib/core/grade.ts'
 import { runPhases } from '../lib/core/session.ts'
 import { scenarioById } from '../lib/scenarios.ts'
@@ -33,10 +33,23 @@ test('the compromise is told in plain words, from the public log only', () => {
 
   // An offer goes to the lab that has to answer it, not to one that already said yes.
   const scarce = scenarioById('cov2')!
+  const narrow: string[] = []
   const long = runPhases(scarce.public, [scarce.phases[0].expected])[0].leastsaid.log
   long.forEach((m, i) => {
     if (m.type === 'PROPOSE' && long[i + 1]) assert.equal(slip(scarce.public, long.slice(0, i + 1))!.to, long[i + 1].agent)
+    // The gap between the first and the last lab has room for a few words only.
+    const { from: a, to: b, text } = slip(scarce.public, long.slice(0, i + 1))!
+    if (b && a !== 'Helix' && b !== 'Helix') narrow.push(text)
   })
+  assert.ok(narrow.includes('Slot 3?') && narrow.includes('Slots 3 & 6?'), narrow.join(', '))
+  for (const text of narrow) assert.ok(text.length <= 13, text)
+})
+
+test('the last yes says what was agreed', () => {
+  const end = (log: Parameters<typeof slip>[1]) => slip(pub, log)!.text
+  assert.equal(end(results[0].leastsaid.log), 'Yes to slot 6')
+  assert.equal(end(results[1].leastsaid.log), 'Yes to 5–6')
+  assert.equal(end(results[0].leastsaid.log.slice(0, 2)), 'Yes')
 })
 
 test('the ladder shows who refused the fairer level', () => {
@@ -58,7 +71,7 @@ test('extra facts are counted the same way for every column', () => {
   }
   assert.deepEqual([extra(0), extra(1)], [
     [28, 0],
-    [26, 7],
+    [20, 1],
   ])
   // A chat that gives nothing away still publishes its deal, and the deal alone is never "extra".
   const silent: AuditReport = { labs: {}, leaks: [] }
@@ -66,6 +79,15 @@ test('extra facts are counted the same way for every column', () => {
   const facts = chatFacts(pub, results, 0, chat, silent)!
   assert.equal(facts.extra, 0)
   assert.equal(facts.cells.Atlas.filter((c) => c.needed && c.status === 'said').length, 3)
+  assert.equal(facts.extra, auditFacts(pub, results[0].rules, results[0].leastsaid.outcome, silent).extra)
+
+  // A chat that ends on a worse deal, or on none, proves nothing about the better ones.
+  for (const schedule of [{ Atlas: [1], Boreal: [2, 3], Cobalt: [5, 6] }, null] as const) {
+    const worse = chatFacts(pub, results, 0, { transcript: [], schedules: [schedule as never] }, silent)!
+    const needed = Object.values(worse.cells).flatMap((cells) => cells.filter((c) => c.needed))
+    assert.ok(needed.every((c) => c.value), 'only slots that were given out')
+    assert.equal(needed.length, schedule ? 7 : 0)
+  }
 })
 
 test('an eavesdropper is graded against the real rules', () => {

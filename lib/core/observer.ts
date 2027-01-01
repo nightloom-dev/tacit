@@ -1,6 +1,7 @@
-import { PAIRS, SINGLES, SLOTS, cellKey, setsFor, valid } from './rules.ts'
-import { tiers } from './tiers.ts'
-import type { Agreement, LabId, Msg, PublicState, Role, Rules, Slot } from './types.ts'
+import { derive, gainIsAnnounced } from './protocol.ts'
+import { CELLS, FAMILY, answers, cellBit, setsFor } from './rules.ts'
+import { scoreOf, tiers } from './tiers.ts'
+import type { Agreement, LabId, Msg, PublicState, Rules, Slot } from './types.ts'
 
 export type CellStatus = 'closed' | 'unknown' | 'inferable' | 'stated'
 export interface Cell {
@@ -19,126 +20,215 @@ export interface Exposure {
   total: number
 }
 
-/** Every rule set the compiler can produce: 64 slot subsets x 5 pause limits. */
-const FAMILY: Rules[] = Array.from({ length: 64 }, (_, mask) => SLOTS.filter((s) => (mask >> (s - 1)) & 1)).flatMap(
-  (eligible) => ([0, 1, 2, 3, null] as const).map((maxGap) => ({ eligible, maxGap })),
-)
+/** The cells that are really private: slot sets this lab could still get. */
+const openCells = (pub: PublicState, lab: LabId) =>
+  (['LIMITED', 'FULL'] as const).flatMap((role) => setsFor(pub, lab, role)).reduce((mask, s) => mask | cellBit(s), 0)
 
-interface Fact {
-  slots: Slot[]
-  role: Role
-  value: boolean
+/** Every way this lab could answer its open questions. */
+const shapesFor = (pub: PublicState, lab: LabId) => {
+  const open = openCells(pub, lab)
+  return [...new Set(FAMILY.map((shape) => shape & open))]
 }
-type Facts = Record<LabId, Map<string, Fact>>
 
-/** Turns known answers into everything that logically follows from them. */
-function expose(pub: PublicState, facts: Facts, stated: Record<LabId, Set<string>>): Exposure {
+const always = (shapes: readonly number[]) => shapes.reduce((a, b) => a & b, -1)
+const ever = (shapes: readonly number[]) => shapes.reduce((a, b) => a | b, 0)
+
+/** Turns the answers that are still possible into what is settled. `stated` is a mask of cells said aloud. */
+function expose(pub: PublicState, possible: Record<LabId, number[]>, stated?: Record<LabId, number>): Exposure {
   const out: Exposure = { cells: {}, stated: 0, inferable: 0, total: 0 }
   for (const lab of pub.labs) {
-    const known = [...facts[lab].values()]
-    const possible = FAMILY.filter((r) => known.every((f) => valid(r, f.slots, f.role) === f.value))
-    const open = new Set((['LIMITED', 'FULL'] as const).flatMap((role) => setsFor(pub, lab, role).map((s) => s.join())))
-    out.cells[lab] = [...SINGLES, ...PAIRS].map((slots): Cell => {
+    const open = openCells(pub, lab)
+    const yes = always(possible[lab])
+    const maybe = ever(possible[lab])
+    out.cells[lab] = CELLS.map((slots, i): Cell => {
+      const bit = 1 << i
       const role = slots.length === 1 ? 'LIMITED' : 'FULL'
-      if (!open.has(slots.join())) return { slots, role, status: 'closed' }
+      if (!(open & bit)) return { slots, role, status: 'closed' }
       out.total++
-      const isStated = stated[lab].has(cellKey(lab, slots, role))
+      const settled = possible[lab].length > 0 && ((yes & bit) !== 0 || (maybe & bit) === 0)
+      if (!settled) return { slots, role, status: 'unknown' }
+      out.inferable++
+      const isStated = ((stated?.[lab] ?? 0) & bit) !== 0
       if (isStated) out.stated++
-      const first = possible.length > 0 && valid(possible[0], slots, role)
-      const settled = possible.length > 0 && possible.every((r) => valid(r, slots, role) === first)
-      if (settled || isStated) out.inferable++
-      const value = facts[lab].get(cellKey(lab, slots, role))?.value ?? (settled ? first : undefined)
-      return { slots, role, status: isStated ? 'stated' : settled ? 'inferable' : 'unknown', value }
+      return { slots, role, status: isStated ? 'stated' : 'inferable', value: (yes & bit) !== 0 }
     })
   }
   return out
 }
 
-const blank = (pub: PublicState) => ({
-  facts: Object.fromEntries(pub.labs.map((l) => [l, new Map<string, Fact>()])) as Facts,
-  stated: Object.fromEntries(pub.labs.map((l) => [l, new Set<string>()])) as Record<LabId, Set<string>>,
-})
+/** The labs in `changed` got new private rules when the log was `from` messages long. */
+export interface PhaseChange {
+  from: number
+  changed: readonly LabId[]
+}
 
 /**
  * The strongest eavesdropper: knows the algorithm, the rule family and the whole log.
- * It also reads silence. Skipping a candidate that comes earlier in the public order
- * tells everyone that it does not work for the proposer.
+ * It keeps every rule set that would have made the lab say exactly what it said, so it also reads
+ * silence: a skipped candidate does not work for the proposer, and a lab that changed without a word
+ * can still do its part of the deal.
+ *
+ * With `changes` it also knows which labs changed, and when. Without them it allows for a silent change
+ * of every lab each time the talks reopen, but it can't notice a change that nobody mentions at all.
  */
-export function observe(pub: PublicState, log: readonly Msg[]): Exposure {
-  const { facts, stated } = blank(pub)
-  const nogoods = new Set<string>()
-  const learn = (lab: LabId, slots: Slot[], role: Role, value: boolean, direct: boolean) => {
-    if (role === 'NONE') return
-    const key = cellKey(lab, slots, role)
-    facts[lab].set(key, { slots, role, value })
-    if (direct) stated[lab].add(key)
-  }
+export function observe(pub: PublicState, log: readonly Msg[], changes?: readonly PhaseChange[]): Exposure {
+  const { claims } = derive(pub, log)
+  const isChange = (i: number) => log[i]?.type === 'REVISE' || log[i]?.type === 'WITHDRAW'
+  const possible = Object.fromEntries(pub.labs.map((l) => [l, shapesFor(pub, l)]))
+  const stated = Object.fromEntries(pub.labs.map((l) => [l, 0]))
 
-  for (const m of log) {
-    switch (m.type) {
-      case 'REVISE':
-        facts[m.agent].clear()
-        for (const key of [...nogoods]) if (key.startsWith(`${m.agent}|`)) nogoods.delete(key)
-        break
-      case 'WITHDRAW':
-        // Rules got tighter: old refusals still hold, old approvals may not.
-        for (const [key, fact] of facts[m.agent]) if (fact.value) facts[m.agent].delete(key)
-        learn(m.agent, m.slots, m.role, false, true)
-        nogoods.add(cellKey(m.agent, m.slots, m.role))
-        break
-      case 'ACCEPT':
-        learn(m.agent, m.slots, m.role, true, true)
-        break
-      case 'REJECT':
-        learn(m.agent, m.slots, m.role, false, true)
-        nogoods.add(cellKey(m.agent, m.slots, m.role))
-        break
-      case 'PROPOSE':
-      case 'PASS': {
-        const { profile, candidates } = tiers(pub)[m.tier]
-        const chosen = m.type === 'PROPOSE' ? m.schedule : null
-        for (const c of candidates) {
-          if (chosen && pub.labs.every((l) => c[l].join() === chosen[l].join())) break
-          if (pub.labs.every((l) => !nogoods.has(cellKey(l, c[l], profile[l]))))
-            learn(m.agent, c[m.agent], profile[m.agent], false, false)
-        }
-        if (chosen) learn(m.agent, chosen[m.agent], profile[m.agent], true, true)
-        break
-      }
+  const reopened =
+    changes?.filter((c) => c.from <= log.length) ??
+    log.flatMap((_, from): PhaseChange[] =>
+      isChange(from) && claims[from] && derive(pub, log.slice(0, from)).agreed ? [{ from, changed: pub.labs }] : [],
+    )
+
+  const listen = (from: number, to: number) => {
+    for (let i = from; i < to; i++) {
+      const claim = claims[i]
+      if (!claim || isChange(i)) continue
+      const { agent, type } = log[i]
+      const [yes, no] = claim
+      possible[agent] = possible[agent].filter((s) => (s & yes) === yes && (s & no) === 0)
+      stated[agent] |= type === 'REJECT' ? no : yes
     }
   }
-  return expose(pub, facts, stated)
+
+  let at = 0
+  reopened.forEach(({ from, changed }, n) => {
+    listen(at, from)
+    const limit = reopened[n + 1]?.from ?? log.length
+    at = from
+    while (at < limit && isChange(at)) at++
+
+    const before = derive(pub, log.slice(0, from))
+    if (!before.current) return
+    const said = log.slice(from, at).filter((_, i) => claims[from + i])
+    /** False while more changes may still be on their way, so silence means nothing yet. */
+    const complete = at < log.length || derive(pub, log).agreed
+    for (const lab of new Set([...changed, ...said.map((m) => m.agent)])) {
+      const revised = said.some((m) => m.agent === lab && m.type === 'REVISE')
+      const withdrew = said.some((m) => m.agent === lab && m.type === 'WITHDRAW')
+      const part = cellBit(before.current.schedule[lab])
+      const silentGain = !gainIsAnnounced(before, lab)
+      const old = possible[lab]
+      possible[lab] = shapesFor(pub, lab).filter(
+        (s) =>
+          (withdrew ? (s & part) === 0 : !complete || (s & part) === part) &&
+          (revised
+            ? !changes || old.some((o) => (s & ~o) !== 0) // unlisted: the gain may only undo an unseen loss
+            : silentGain || (!complete && !withdrew) || old.some((o) => (s & ~o) === 0)),
+      )
+      if (withdrew) stated[lab] |= part
+      // What was said about the old rules counts only if it still holds.
+      stated[lab] &= always(possible[lab]) | ~ever(possible[lab])
+    }
+  })
+  listen(at, log.length)
+  return expose(pub, possible, stated)
 }
 
 export interface Outcome {
   agreement: Pick<Agreement, 'schedule' | 'profile'>
   /** Labs whose private rules changed right before this agreement. */
   changed: LabId[]
+  /** False when the schedule may be less fair than possible, so it proves nothing about better ones. */
+  optimal?: boolean
 }
 
-/** What anyone learns from the agreed schedules alone. No protocol can disclose less than this. */
+const implied = new Map<string, Exposure>()
+
+/**
+ * What anyone learns from the agreed schedules alone. No protocol that always finds the fairest
+ * schedule can disclose less: the slots work for the labs that got them, and no fairer level works
+ * for all three at once.
+ */
 export function impliedByOutcomes(pub: PublicState, outcomes: readonly Outcome[]): Exposure {
-  const { facts, stated } = blank(pub)
-  for (const { agreement, changed } of outcomes) {
-    for (const lab of changed) facts[lab].clear()
-    for (const lab of pub.labs) {
-      const role = agreement.profile[lab]
-      const slots = agreement.schedule[lab]
-      if (role !== 'NONE') facts[lab].set(cellKey(lab, slots, role), { slots, role, value: true })
-    }
+  const key = JSON.stringify([pub, outcomes])
+  let hit = implied.get(key)
+  if (!hit) {
+    if (implied.size > 200) implied.clear()
+    implied.set(key, (hit = exactlyImplied(pub, outcomes)))
   }
-  return expose(pub, facts, stated)
+  return hit
+}
+
+/**
+ * Checks every combination of three labs' answers. The case format fixes the number of labs at three.
+ * The answers of the third lab are handled 32 at a time, as bits of a row, to keep this at a few milliseconds.
+ */
+function exactlyImplied(pub: PublicState, outcomes: readonly Outcome[]): Exposure {
+  const [A, B, C] = pub.labs.map((l) => shapesFor(pub, l))
+  const NOTHING = 1 << CELLS.length // stands for "no slot", which works for everyone
+  const words = Math.ceil(C.length / 32)
+  const rowOf = (test: (shape: number) => boolean) => {
+    const row = new Int32Array(words)
+    C.forEach((c, i) => test(c) && (row[i >> 5] |= 1 << (i & 31)))
+    return row
+  }
+  /** Combinations that fit every outcome so far, one row per A and B. A lab about to change counts as "any". */
+  let before: Int32Array | null = null
+  const possible = pub.labs.map(() => new Set<number>())
+
+  outcomes.forEach(({ agreement: { schedule, profile }, changed, optimal = true }, phase) => {
+    const [partA, partB, partC] = pub.labs.map((l) => (profile[l] === 'NONE' ? 0 : cellBit(schedule[l])))
+    const score = scoreOf(pub, profile)
+    const isFairer = ({ score: s }: { score: number[] }) => {
+      const i = s.findIndex((v, k) => v !== score[k])
+      return i >= 0 && s[i] > score[i]
+    }
+    /** Part of A, then part of B: all the parts of C that complete a fairer schedule. */
+    const fairer = new Map<number, Map<number, number>>()
+    if (optimal)
+      for (const [x, y, z] of tiers(pub).filter(isFairer).flatMap((t) => t.cells)) {
+        const byB = fairer.get(x) ?? fairer.set(x, new Map()).get(x)!
+        byB.set(y, (byB.get(y) ?? 0) | (z || NOTHING))
+      }
+
+    const next = outcomes[phase + 1]?.changed
+    const keep = pub.labs.map((l) => !next?.includes(l))
+    const was = pub.labs.map((l) => !changed.includes(l))
+    const at = (a: number, b: number, known: boolean[]) => ((known[0] ? a * B.length : 0) + (known[1] ? b : 0)) * words
+    const after = new Int32Array(A.length * B.length * words)
+    const rows = new Map<number, Int32Array>()
+    const seenC = new Int32Array(words)
+
+    A.forEach((a, ia) => {
+      if ((a & partA) !== partA) return
+      const completes = new Map<number, number>()
+      for (const [x, byB] of fairer)
+        if ((a & x) === x) for (const [y, zs] of byB) completes.set(y, (completes.get(y) ?? 0) | zs)
+      const pairs = [...completes]
+      B.forEach((b, ib) => {
+        if ((b & partB) !== partB) return
+        let banned = 0
+        for (const [y, zs] of pairs) if ((b & y) === y) banned |= zs
+        if (banned & NOTHING) return
+        let row = rows.get(banned)
+        if (!row) rows.set(banned, (row = rowOf((c) => (c & partC) === partC && (c & banned) === 0)))
+
+        const from = at(ia, ib, was)
+        const to = at(ia, ib, keep)
+        let any = 0
+        for (let w = 0; w < words; w++) {
+          const bits = before ? row[w] & before[from + w] : row[w]
+          any |= bits
+          after[to + w] |= bits
+          seenC[w] |= bits
+        }
+        if (!any) return
+        if (!keep[2]) after.fill(-1, to, to + words)
+        if (!next) possible[0].add(a), possible[1].add(b)
+      })
+    })
+    if (!next) C.forEach((c, i) => seenC[i >> 5] & (1 << (i & 31)) && possible[2].add(c))
+    before = after
+  })
+  return expose(pub, Object.fromEntries(pub.labs.map((l, i) => [l, [...possible[i]]])))
 }
 
 /** Publishing full lists answers every open question. */
 export function observeOffers(pub: PublicState, rules: Record<LabId, Rules>): Exposure {
-  const { facts, stated } = blank(pub)
-  for (const lab of pub.labs)
-    for (const role of ['LIMITED', 'FULL'] as const)
-      for (const slots of setsFor(pub, lab, role)) {
-        const key = cellKey(lab, slots, role)
-        facts[lab].set(key, { slots, role, value: valid(rules[lab], slots, role) })
-        stated[lab].add(key)
-      }
-  return expose(pub, facts, stated)
+  const possible = Object.fromEntries(pub.labs.map((l) => [l, [answers(rules[l]) & openCells(pub, l)]]))
+  return expose(pub, possible, Object.fromEntries(pub.labs.map((l) => [l, -1])))
 }

@@ -26,3 +26,28 @@ export function setsFor(pub: PublicState, lab: LabId, role: Role): Slot[][] {
 
 /** Identifies one private yes/no fact: "does `slots` give `lab` the result `role`?" */
 export const cellKey = (lab: LabId, slots: readonly Slot[], role: Role) => `${lab}|${slots.join(',')}|${role}`
+
+/**
+ * Every private yes/no question about one lab: 6 single slots and 15 pairs.
+ * A set of cells is a 21-bit mask, so that whole rule sets can be compared with one AND.
+ */
+export const CELLS: readonly Slot[][] = [...SINGLES, ...PAIRS]
+const BITS = new Map(CELLS.map((slots, i) => [slots.join(), 1 << i]))
+/** The bit of one slot set. An empty or malformed set is not a question and has no bit. */
+export const cellBit = (slots: readonly Slot[]) => BITS.get(slots.join()) ?? 0
+
+/** All cells that work for these rules. */
+export const answers = (rules: Rules) =>
+  CELLS.reduce((mask, set, i) => (valid(rules, set, set.length === 1 ? 'LIMITED' : 'FULL') ? mask | (1 << i) : mask), 0)
+
+/**
+ * The answers of every rule set the compiler can produce, 64 slot subsets x 5 pause limits,
+ * with rule sets that answer everything the same way merged into one.
+ */
+export const FAMILY: readonly number[] = [
+  ...new Set(
+    Array.from({ length: 64 }, (_, mask) => SLOTS.filter((s) => (mask >> (s - 1)) & 1)).flatMap((eligible) =>
+      ([0, 1, 2, 3, null] as const).map((maxGap) => answers({ eligible, maxGap })),
+    ),
+  ),
+]

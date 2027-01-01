@@ -50,6 +50,9 @@ export interface Slip {
   text: string
 }
 
+/** "Slots 3 & 6?": an offer short enough for the narrow gap between the first and the last lab. */
+const shortOffer = (slots: readonly Slot[]) => `${capital(slotText(slots)).replace(' and ', ' & ')}?`
+
 /** The last message as the sender would say it. */
 export function slip(pub: PublicState, log: readonly Msg[]): Slip | null {
   const m = log.at(-1)
@@ -59,16 +62,18 @@ export function slip(pub: PublicState, log: readonly Msg[]): Slip | null {
     case 'PROPOSE': {
       const to = derive(pub, log).asked
       if (!to) return { from, text: `Then ${slotText(m.schedule[from])} for me` }
+      if (from !== pub.labs[1] && to !== pub.labs[1]) return { from, to, text: shortOffer(m.schedule[to]) }
       const run = tiers(pub)[m.tier].profile[to] === 'FULL' ? 'full run' : 'limited run'
       return { from, to, text: `${capital(slotText(m.schedule[to]))}, ${run}?` }
     }
     case 'ACCEPT':
-    case 'REJECT':
-      return {
-        from,
-        to: tiers(pub)[derive(pub, log.slice(0, -1)).tier].proposer,
-        text: m.type === 'ACCEPT' ? 'Yes' : 'No',
-      }
+    case 'REJECT': {
+      const to = tiers(pub)[derive(pub, log.slice(0, -1)).tier].proposer
+      if (m.type === 'REJECT') return { from, to, text: 'No' }
+      // The last frame stays on screen, so it has to make sense without the offer before it.
+      const last = derive(pub, log).agreed
+      return { from, to, text: last ? `Yes to ${m.slots.length === 1 ? 'slot ' : ''}${range(m.slots)}` : 'Yes' }
+    }
     case 'PASS':
       return { from, text: passText(log, m.tier) }
     case 'WITHDRAW':

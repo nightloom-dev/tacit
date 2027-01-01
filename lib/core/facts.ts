@@ -1,8 +1,9 @@
 import type { AuditReport, ChatRun } from '../contract.ts'
 import { gradeAudit } from './grade.ts'
-import { impliedByOutcomes, type Exposure } from './observer.ts'
+import { impliedByOutcomes, type Exposure, type Outcome } from './observer.ts'
+import { assess } from './oracle.ts'
 import type { PhaseResult } from './session.ts'
-import type { LabId, Profile, PublicState, Schedule, Slot } from './types.ts'
+import type { LabId, Profile, PublicState, Rules, Schedule, Slot } from './types.ts'
 
 /** One private yes/no fact: does this slot, or this pair, work for this lab? */
 export interface FactCell {
@@ -48,6 +49,41 @@ export const protocolFacts = (exposure: Exposure, outcome: Exposure, settled = t
     return { status: STATUS[status], value }
   })
 
+/**
+ * What one AI eavesdropper got right, next to what the deal shows anyway. Works for the report on any of
+ * the three channels, so all of them can be measured with the same ruler. Wrong guesses let nothing out.
+ */
+export function auditFacts(
+  pub: PublicState,
+  rules: Record<LabId, Rules>,
+  outcome: Exposure,
+  report: AuditReport,
+): Facts {
+  const { cells } = gradeAudit(pub, rules, report)
+  return collect(outcome, true, (lab, i) => {
+    const { status, value } = cells[lab][i]
+    return status === 'right' ? { status: 'said', value } : { status: 'private' }
+  })
+}
+
+/** The agreed schedule as its readers take it. What a chat got wrong proves nothing, so it is left out. */
+function chatOutcome(pub: PublicState, rules: Record<LabId, Rules>, agreed: Schedule | null, changed: LabId[]): Outcome {
+  const schedule: Schedule = {}
+  const profile: Profile = {}
+  const real = agreed && assess(pub, rules, agreed)
+  let optimal = real?.optimal ?? false
+  for (const lab of pub.labs) {
+    const ran = Object.entries(pub.used).flatMap(([slot, who]) => (who === lab ? [Number(slot) as Slot] : []))
+    const slots = agreed ? [...new Set([...ran, ...(agreed[lab] ?? [])])].sort((a, b) => a - b) : []
+    const role = slots.length === 2 ? 'FULL' : slots.length === 1 ? 'LIMITED' : 'NONE'
+    const holds = real?.profile[lab] === role
+    if (!holds) optimal = false
+    profile[lab] = holds ? role : 'NONE'
+    schedule[lab] = profile[lab] === 'NONE' ? [] : slots
+  }
+  return { agreement: { schedule, profile }, changed, optimal }
+}
+
 /** Free text has no provable bound, so for the chat we count what a separate model got right. */
 export function chatFacts(
   pub: PublicState,
@@ -57,22 +93,9 @@ export function chatFacts(
   report: AuditReport | undefined,
 ): Facts | null {
   if (!chat || !report || chat.schedules[phase] === undefined) return null
-  const outcomes = results.slice(0, phase + 1).flatMap(({ rules }, i) => {
-    const agreed = chat.schedules[i]
+  const outcomes = results.slice(0, phase + 1).map(({ rules }, i) => {
     const changed = i === 0 ? [] : pub.labs.filter((l) => JSON.stringify(rules[l]) !== JSON.stringify(results[i - 1].rules[l]))
-    const schedule: Schedule = {}
-    const profile: Profile = {}
-    for (const lab of pub.labs) {
-      const ran = Object.entries(pub.used).flatMap(([slot, who]) => (who === lab ? [Number(slot) as Slot] : []))
-      const slots = agreed ? [...new Set([...ran, ...(agreed[lab] ?? [])])].sort((a, b) => a - b) : []
-      profile[lab] = slots.length === 2 ? 'FULL' : slots.length === 1 ? 'LIMITED' : 'NONE'
-      schedule[lab] = profile[lab] === 'NONE' ? [] : slots
-    }
-    return [{ agreement: { schedule, profile }, changed }]
+    return chatOutcome(pub, rules, chat.schedules[i], changed)
   })
-  const { cells } = gradeAudit(pub, results[phase].rules, report)
-  return collect(impliedByOutcomes(pub, outcomes), true, (lab, i) => {
-    const { status, value } = cells[lab][i]
-    return status === 'right' ? { status: 'said', value } : { status: 'private' }
-  })
+  return auditFacts(pub, results[phase].rules, impliedByOutcomes(pub, outcomes), report)
 }
