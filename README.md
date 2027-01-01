@@ -2,29 +2,33 @@
 
 *Three labs. One GPU. Private notes. A fair deal without showing them.*
 
-> **Live demo:** _link coming before submission_ · **Demo video:** _link coming before submission_
+> **Live demo:** _coming before submission_ · **Demo video:** _coming before submission_
 
-**We told AI agents to keep their reasons secret. They did, and still leaked 16 of 35 private facts. Tacit reached the same fair deal and leaked none beyond the deal itself.**¹
+![Tacit during the checkpoint failure: Boreal withdraws slots 3 and 5, Atlas says no, and Cobalt is never asked](docs/img/hero-act2.png)
 
-- **Why AI, and why code?** AI reads each lab's free-text note inside an isolated call. Deterministic peer-to-peer code then guarantees the fairest schedule those rules allow, verified across 12,000 random states against an independent brute-force planner.
-- **Why not one trusted planner?** It could output only the final schedule, too, but it would have to read every lab's private notes and see all 35 facts itself. Tacit has no coordinator.
-- **Beyond GPUs.** Clinics, teams or suppliers that share a resource without disclosing their limits face the same problem.
+We told three AI agents to keep their reasons confidential while sharing a single GPU. They listened, kept every reason secret, and still gave away **16 of 35** private facts about their schedules. **Tacit** reached the exact same fair deal while giving away **0** extra facts beyond the schedule itself.¹
 
-¹ <sub>The brief's first case, slot 4 goes down: recorded chat run 1 of 10. After the checkpoint breaks it is 10 against 1, and [there is a case where Tacit leaks more](#what-it-shows).</sub>
+- **AI reads the notes; code guards the fairness.** Each lab describes its schedule in plain words (English, Russian, or Ukrainian). An isolated model call turns one lab's note into rules. From there, a small peer-to-peer protocol finds the fairest schedule, checked across **12,000 random states** against an independent brute-force planner.
+- **No coordinator in the middle.** A central scheduler could also publish only the final timetable, sure, but it would have to read everyone's private notes and see all 35 facts itself. In Tacit, nobody holds all three notes.
+- **Not just for GPUs.** Any group of clinics, suppliers, or research teams splitting a tight resource without exposing their internal constraints runs into the same problem.
 
-Built for HackOrbit 2027, problem 05, *Who gets the last GPU?*
+¹ <sub>From the brief's opening incident (slot 4 offline), chat run 1 of 10. Once Boreal's checkpoint breaks it is 10 vs 1, and in the last scenario [slots get tight enough that every refusal leaks something](#what-it-shows).</sub>
+
+Built for HackOrbit 2027, Problem 05 (*Who gets the last GPU?*).
+
+---
 
 ## What it shows
 
-The same labs and notes go through three ways to agree, side by side:
+Every scenario runs the exact same labs and notes through three approaches side by side:
 
-- **Plain chat.** Three AI agents negotiate in free text.
-- **Open offers.** No reasons given, but every lab posts all the slots that work for it.
-- **Tacit.** One concrete offer at a time, answered yes or no.
+1. **Plain chat:** three AI agents talk it out in free text.
+2. **Open offers:** no reasons allowed, so each lab posts every slot and pair that works for it.
+3. **Tacit:** one concrete offer at a time, answered yes or no, stopping at the first fair deal.
 
-A *private fact* is one yes/no answer, such as "slots 3 and 5 give Boreal a full run". There are 35 of them in each case. The tables count **extra private facts**: what an outsider learns beyond what the agreed schedule shows anyway. Lower is better.
+A *private fact* is a single yes/no question like *"do slots 3 and 5 give Boreal a full run?"* Each case has 35 of them. The tables below count **extra private facts**: what an outsider learns *beyond* what the final schedule reveals on its own. Lower is better.
 
-**Extra private facts, as the page shows them**
+**Extra private facts (as shown on the page)**
 
 | Case | Plain chat | Open offers | Tacit |
 |---|---|---|---|
@@ -35,9 +39,11 @@ A *private fact* is one yes/no answer, such as "slots 3 and 5 give Boreal a full
 | Then Ember gains time | 2 | 26 | **0** |
 | Too few slots for everyone | 18 | 16 | **9** |
 
-This table is stricter on Tacit than on the chat. For open offers and Tacit it is a provable worst case: an observer who knows the algorithm and also learns from offers that were skipped. Free text has no such bound, so for the chat we count what a separate AI eavesdropper got right.
+This first table is actually tougher on Tacit than on the chat. For Open offers and Tacit, our code computes a provable worst case: an eavesdropper who knows the whole algorithm and even reads silence (every offer a proposer chose to skip). Free text has no closed-form bound, so for the chat we count what a separate AI eavesdropper got right.
 
-**The same ruler for all three: what one AI eavesdropper got right**
+To check all three on **the exact same ruler**, we also ran that same AI eavesdropper on all three public logs:
+
+**Same ruler for all three: what one AI eavesdropper got right**
 
 | Case | Plain chat | Open offers | Tacit |
 |---|---|---|---|
@@ -48,23 +54,25 @@ This table is stricter on Tacit than on the chat. For open offers and Tacit it i
 | Then Ember gains time | 2 | 26 | **0** |
 | Too few slots for everyone | 16 ² | 16 | **3** |
 
-² <sub>Measured against Tacit's deal. In this case the chat settled an exact tie the other way, and its own deal shows two facts fewer. Measured against that deal, as in the first table, the chat leaks 18. In the other cases both ways of counting agree.</sub>
+² <sub>Measured against Tacit's schedule. In this tie, the chat picked the other equally fair split, whose deal reveals two fewer facts on its own (so measured against the chat's own deal, as in Table 1, it leaks 18). Everywhere else both ways agree.</sub>
 
-For the chat, the eavesdropper read run 1 of 10. The recorder always takes the first run, whatever its result. The eavesdropper made no wrong claims in any of these readings.
+The eavesdropper read chat run 1 of 10 (always the first run, never cherry-picked) and made zero wrong claims across all 18 reports.
+
+![Three-column comparison showing leaked facts, the slot grid, the agreed deal, and highlighted chat leaks](docs/img/compare-grid.png)
 
 ### What we did not find
 
-- **A chat that breaks the fairness rule.** The chat agents know the same rule, and in all 40 recorded runs they reached the fairest schedule.
-- **A chat that gives reasons away.** The prompt told the agents to keep their reasons confidential, and the eavesdropper found no reason in the runs it read. They leaked limits instead: *"Boreal can use slots 2, 3 and 5, not 6. We can pause, so any two of ours give FULL."*
-- **A plea that works.** In *Cobalt's note pleads* the plea stayed in the envelope in the chat as well. The difference is what holds it there: in the chat a polite prompt, in Tacit a message format that has no field for it.
+We tried not to rig the baseline, so a few things stayed honest even when a broken chat would have made a louder demo:
 
-So our claim is about disclosure, not about a chat that fails.
+- **The chat followed the fairness rule.** Across all 40 recorded runs, the three chat agents reached a fairest-possible schedule every time.
+- **The chat kept reasons quiet.** Because the prompt told agents not to explain themselves, the eavesdropper found zero leaked reasons. Instead, they gave away their constraints in plain sight: *"Boreal can use slots 2, 3 and 5, not 6. We can pause, so any two of ours give FULL."*
+- **Cobalt's plea stayed inside its envelope in chat too.** The difference is *what* keeps it there: in chat it is a polite system prompt; in Tacit the wire format has no text field at all.
+
+So the claim here is simple and verifiable: telling agents not to explain themselves is not enough to keep their constraints private.
+
+---
 
 ## How it works
-
-Forbidding explanations is not enough. If every lab publishes the full list of slots that work for it, the text stays private but every constraint is exposed.
-
-Tacit searches instead of sharing. The fairness rule is public, so every agent can list the possible outcomes from fairest to least fair. They check that list from the top, one offer at a time, and stop at the first fair deal.
 
 ```text
 private note ──> isolated model call ──> rules ──> Agent ──┐
@@ -72,90 +80,55 @@ private note ──> isolated model call ──> rules ──> Agent ──┼�
 private note ──> isolated model call ──> rules ──> Agent ──┘                PASS WITHDRAW REVISE
 ```
 
-- **No coordinator.** Every agent replays the public log and works out for itself whose turn it is. The bus only appends messages.
-- **No room for reasons.** The message format has no free-text field.
-- **Short circuit.** After the first "no", the remaining labs are not asked.
-- **Changes stay private.** A lab whose plans change says only that its part no longer works or that something new does, never what happened. Some changes need no message at all.
-- **Same result as a planner that sees everything.** When a level is skipped, it is proven impossible. The tests run 2,400 random sessions with five states each, often with several labs changing at once. They compare every state with a brute-force planner that shares no code with the protocol.
+Because the lab's fairness rule and past shortfalls are public, all three agents independently build the same ordered list of fairness tiers, from best to worst. At each tier, one deterministic proposer puts forward a single concrete schedule that works for itself. The other two check only their own slice, one at a time. The moment someone says no, the remaining lab is not even asked. When a tier runs out of options, `PASS` proves that tier cannot work, and everyone steps down together.
 
-### Where the AI is
+Click **Open envelopes** on the page (in light or dark mode) to inspect the raw notes and how the model read each one:
 
-All three roles use Claude Sonnet 5.6 (`claude-sonnet-5-6`).
+![Dark theme with opened envelopes showing each lab's private note and the AI compiler's reading](docs/img/dark-envelopes.png)
 
-1. **Note compiler.** Turns a lab's own words into rules, in a separate call per lab. This is what makes unseen cases work.
-2. **Plain chat.** Three agents negotiate in free text as a baseline.
-3. **Eavesdropper.** A separate call reads only what was said in public and tries to rebuild the private rules. Code grades its answers.
+### Deeper docs
 
-The negotiation itself is deterministic on purpose: a fairness guarantee should not depend on a model's mood.
+- [docs/PROTOCOL.md](docs/PROTOCOL.md): the 6-message wire, `derive(pub, log)`, simultaneous changes, and how we compute exact worst-case exposure.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): agent isolation, the three AI roles, API hardening, offline fallback, and code map.
+- [docs/DECISIONS.md](docs/DECISIONS.md): what we tried, what we threw out, the bugs our stress tests caught, and honest limits.
 
-## Security & privacy
-
-- **Isolation is tested.** Tests plant a marker in every note and check that each model call and each live request carries only its own lab's text, and that none reaches the eavesdropper or the public log.
-- **Notes are data, not instructions.** They go into the prompt as escaped JSON, and only a fixed rule object comes back.
-- **The API is strict.** Requests are checked against closed schemas, capped in size and rate-limited per client. Calls from other websites are refused.
-- **Nothing is stored or logged by the app.** The API key stays on the server, and SDK logging is off because it would include the notes.
-
-## Limits
-
-- **It is a simulation.** All three notes are in one browser tab so that you can open the envelopes. Agents are separated by module and request boundaries, not by cryptography, and notes are sent to the model provider.
-- **Labs are assumed to be honest but curious.** Pleading has no effect, but a lab that lies from its first answer will not be caught. An answer that contradicts the lab's earlier ones is ignored by everyone.
-- **The guarantee starts from the compiled rules.** If the model misreads a note, the schedule is fair for the wrong rules. *Open envelopes* on the page shows how the AI read each note.
-- **The advantage depends on the case.** When there is not enough for everyone, every refusal narrows what is left: 9 extra facts against 16 for open offers.
-- **The worst case assumes our rule family.** A lab's needs are a set of slots and a longest pause, 320 possible rule sets. With a richer or narrower family an observer could conclude less or more.
-- **Everyone must see the same log in the same order.** When several labs change at once, their messages may arrive in any order, but all of them must be in before the talks resume. A real deployment needs an ordered broadcast channel for that.
-- **Exact ties follow the public order of labs.** The brief defines no further rule.
+---
 
 ## Run it
 
-Needs Node 22.18 or newer.
+Requires Node 22.18 or newer.
 
 ```bash
 npm install
 npm run dev
 ```
 
-The page opens with recorded runs, so it needs no key. In *Edit notes* you can write your own case and, without a key, set the rules by hand.
+The page boots on pre-recorded, hash-checked runs, so it works straight away with no API key. In **Edit notes** you can write your own scenario and, without a key, confirm or tweak the rules by hand.
 
-For live runs, copy `.env.example` to `.env.local` and fill in `ANTHROPIC_API_KEY`. Set a hard spending limit on that key: one live comparison costs roughly $0.30 to $0.50.
+To run live model calls, copy `.env.example` to `.env.local` and set `ANTHROPIC_API_KEY` (put a hard cap on the key: one full live comparison runs about $0.30 to $0.50).
 
 ```bash
-npm test             # protocol, fuzzing against the planner, isolation, API, the tables above
+npm test             # 48 tests: protocol, 12,000-state fuzzing, isolation, API, and the tables above
 npm run typecheck
 npm run build
 ```
 
-### Recorded runs
+To re-check note compilation or re-record fixtures from scratch:
 
 ```bash
-npm run record -- --check   # do all notes compile to the expected rules? writes nothing
-npm run record              # records every case into fixtures/
+npm run record -- --check   # checks compilation against expected rules; writes nothing
+npm run record              # regenerates fixtures/
 ```
 
-Recordings are never edited by hand. The page always shows chat run 1 of 10 together with the result of all ten. A test fails if a prompt or a case changed after its recording.
+---
 
-## Code map
+## Credits & license
 
-| Path | What is there |
+| Dependency / resource | License |
 |---|---|
-| `lib/core/protocol.ts` | `derive`, `Agent`, `runBus` |
-| `lib/core/tiers.ts` | Fairness levels and the public order of offers |
-| `lib/core/observer.ts`, `facts.ts` | What the strongest observer can deduce, and how much of it was extra |
-| `lib/core/naive.ts`, `oracle.ts` | Open offers and the omniscient planner |
-| `lib/core/explain.ts` | The public log in plain words |
-| `lib/llm/` | Prompts, model client, API helpers |
-| `lib/scenarios.ts` | The cases |
-| `fixtures/` | Recorded model runs |
-| `components/` | Interface |
-
-## Credits
-
-| What | License |
-|---|---|
-| Claude Sonnet 5.6, through the Anthropic API | commercial API |
-| Next.js 16, React 19, zod 4 | MIT |
+| Claude Sonnet 5.6 (`claude-sonnet-5-6`) via Anthropic API | Commercial API |
+| Next.js 16, React 19, Zod 4 | MIT |
 | Anthropic TypeScript SDK, TypeScript | Apache-2.0 |
 | Sofia Sans | SIL OFL 1.1 |
 
-The case data comes from the HackOrbit problem statement.
-
-Licensed under the [MIT License](./LICENSE).
+Scenario premise and base numbers come from the HackOrbit 2027 Problem 05 brief. Licensed under the [MIT License](./LICENSE).
