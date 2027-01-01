@@ -33,6 +33,14 @@ export function FactGrid({ pub, facts, said = 'said aloud' }: { pub: PublicState
       />
     )
   }
+  /** A pair stacks its two slot numbers, so it stays as narrow as its cells. */
+  const number = (i: number) => (
+    <span key={i} className="ls-facts-n">
+      {cells[pub.labs[0]][i].slots.map((s) => (
+        <span key={s}>{s}</span>
+      ))}
+    </span>
+  )
   return (
     <div
       className="ls-facts"
@@ -46,6 +54,10 @@ export function FactGrid({ pub, facts, said = 'said aloud' }: { pub: PublicState
       <span className="ls-soft small" style={{ gridColumn: `${singles.length + 3} / span ${pairs.length}` }}>
         Two slots
       </span>
+      <span />
+      {singles.map(number)}
+      <span />
+      {pairs.map(number)}
       {pub.labs.map((lab) => (
         <Fragment key={lab}>
           <LabMark pub={pub} lab={lab} />
@@ -61,8 +73,9 @@ export function FactGrid({ pub, facts, said = 'said aloud' }: { pub: PublicState
 const KEY = [
   ['', undefined, 'Still private'],
   ['needed', 'said', 'Out, the deal needs it'],
+  ['needed', 'worked', 'Worked out, the deal needs it'],
   ['leak', 'said', 'Out, not needed'],
-  ['leak', 'worked', 'Worked out, not said'],
+  ['leak', 'worked', 'Worked out, not needed'],
 ] as const
 
 export const FactKey = () => (

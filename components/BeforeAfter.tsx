@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import type { AuditReport, ChatRun } from '../lib/contract.ts'
 import { chatFacts, protocolFacts } from '../lib/core/facts.ts'
 import { gradeAudit } from '../lib/core/grade.ts'
@@ -6,10 +7,23 @@ import type { PhaseResult } from '../lib/core/session.ts'
 import type { PublicState, Schedule } from '../lib/core/types.ts'
 import { MODES, type Mode } from './ScoreBars.tsx'
 
-/** One value per phase as "3 then 2". */
-function inOrder(values: (string | number)[]): string {
-  const text = values.every((v) => v === '–') ? '–' : values.join(' then ')
-  return text[0].toUpperCase() + text.slice(1)
+/** "0 → 7", or just the value with a quiet note when the change left it alone. */
+function InOrder({ values }: { values: (string | number)[] }) {
+  const [first, ...later] = values
+  if (later.length === 0 || values.every((v) => v === '–')) return first
+  if (later.every((v) => v === first))
+    return (
+      <>
+        {first} <span className="small ls-soft">both times</span>
+      </>
+    )
+  return values.map((v, i) => (
+    <Fragment key={i}>
+      {i > 0 && <span className="ls-soft" aria-hidden>{' → '}</span>}
+      <span className="ls-sr">{i > 0 ? ', after: ' : 'before: '}</span>
+      {v}
+    </Fragment>
+  ))
 }
 
 /** The brief asks for coverage, full results and fairness before and after the change. */
@@ -32,11 +46,11 @@ export function BeforeAfter({
   const rows: [name: string, scale?: number][] = [
     ['Labs served', labs],
     ['Full runs', labs],
-    ['Past shortfall paid back', owed],
+    ['Past short runs paid back', owed],
     ['As fair as the planner'],
     ['Double bookings'],
     ['Offline or used slots given away'],
-    ['Extra facts let out', total],
+    ['Private facts leaked beyond the deal', total],
     ['Facts the eavesdropper got right', total],
   ]
   /** One value per row above. */
@@ -45,7 +59,7 @@ export function BeforeAfter({
       mode === 'chat' ? chat?.schedules[i] : r[mode].agreement.schedule
     const deal = schedule && assess(pub, r.rules, schedule)
     const of = (value: (a: Assessment) => string | number) =>
-      deal ? value(deal) : schedule === null ? 'no deal' : '–'
+      deal ? value(deal) : schedule === null ? 'No deal' : '–'
     const count = (kind: Assessment['violations'][number]['kind']) =>
       of((a) => a.violations.filter((v) => v.kind === kind).length)
     const report = audits[i]?.[mode]
@@ -55,7 +69,7 @@ export function BeforeAfter({
       of((a) => a.score[0]),
       of((a) => a.score[1]),
       of((a) => a.score[2]),
-      of((a) => (a.optimal ? 'yes' : 'no')),
+      of((a) => (a.optimal ? 'Yes' : 'No')),
       count('double-booking'),
       count('unavailable-slot'),
       facts ? facts.extra : '–',
@@ -73,10 +87,11 @@ export function BeforeAfter({
       <table className="ls-table">
         <thead>
           <tr>
-            <td className="small ls-soft">{changed && phaseLabels.map((l) => `“${l}”`).join(', then ')}</td>
+            <td className="small ls-soft">{changed && phaseLabels.join(' → ')}</td>
             {MODES.map(([mode, name]) => (
               <th key={mode} scope="col" className="label">
                 {name}
+                {changed && <span className="ls-when small ls-soft">Before → After</span>}
               </th>
             ))}
           </tr>
@@ -89,7 +104,9 @@ export function BeforeAfter({
                 {scale !== undefined && <span className="small ls-soft"> of&nbsp;{scale}</span>}
               </th>
               {columns.map((phases, c) => (
-                <td key={MODES[c][0]}>{inOrder(phases.map((values) => values[row]))}</td>
+                <td key={MODES[c][0]}>
+                  <InOrder values={phases.map((values) => values[row])} />
+                </td>
               ))}
             </tr>
           ))}

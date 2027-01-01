@@ -1,4 +1,4 @@
-/* Tokens, text styles and ls-* classes come from the LeastSaid design system. */
+/* Tokens, text styles and ls-* classes come from the Tacit design system. */
 :root {
   --ground:#eeeee9;
   --sheet:#ffffff;
@@ -29,8 +29,9 @@
   --radius-2: 4px;
   --radius-3: 8px;
 }
+/* The system decides until the visitor does. Keep these two lists the same. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --ground:#1a1c1a;
     --sheet:#262926;
     --well:#313530;
@@ -50,6 +51,26 @@
     --needed:#7f877c;
     color-scheme:dark;
   }
+}
+html[data-theme="dark"] {
+  --ground:#1a1c1a;
+  --sheet:#262926;
+  --well:#313530;
+  --line:#3d423c;
+  --edge:#858d82;
+  --ink:#eef0ea;
+  --ink-soft:#b0b7ac;
+  --on-ink:#1a1c1a;
+  --atlas:#c4922f;
+  --on-atlas:#231903;
+  --boreal:#3f9a72;
+  --on-boreal:#0b1d15;
+  --cobalt:#7d90e0;
+  --on-cobalt:#0e1735;
+  --leak:#ef7c61;
+  --leak-soft:#63301f;
+  --needed:#7f877c;
+  color-scheme:dark;
 }
 .figure{font-family:var(--font-sans);font-size:60px;line-height:0.9;font-weight:600;letter-spacing:-0.02em}
 .headline{font-family:var(--font-sans);font-size:36px;line-height:1.12;font-weight:600;letter-spacing:-0.012em}
@@ -78,10 +99,10 @@ body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.45 var(-
 .ls-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 
 /* CaseTabs */
-.ls-tabs{display:flex;gap:var(--space-1);overflow-x:auto}
-.ls-tabs button{flex:none;min-height:40px;padding:0 12px;border:0;border-radius:var(--radius-2);background:none;color:var(--ink-soft);font-family:inherit;cursor:pointer}
+.ls-tabs{display:flex;align-items:center;gap:var(--space-1);overflow-x:auto}
+.ls-tabs button{flex:none;min-height:36px;padding:0 12px;border:0;border-radius:var(--radius-2);background:none;color:var(--ink-soft);font-family:inherit;cursor:pointer}
 .ls-tabs button:hover{color:var(--ink)}
-.ls-tabs button[aria-selected=true]{background:var(--well);color:var(--ink)}
+.ls-tabs button[aria-current]{background:var(--well);color:var(--ink)}
 
 /* LabMark */
 .ls-mark{display:inline-grid;place-items:center;width:20px;height:20px;flex:none;border-radius:var(--radius-1);background:var(--lab);color:var(--on-lab);font-size:15px;font-weight:600;line-height:1}
@@ -107,7 +128,7 @@ body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.45 var(-
 .ls-slip{display:inline-block;padding:5px 11px 6px;border:1px solid var(--ink);border-radius:var(--radius-2);background:var(--sheet);color:var(--ink);text-align:center;line-height:1.2}
 
 /* Stage: three envelopes, nobody in the middle */
-.ls-stage{position:relative;height:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;column-gap:12%;row-gap:58px}
+.ls-stage{position:relative;height:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;column-gap:12%;row-gap:62px}
 .ls-stage>svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .ls-stage line{stroke:var(--edge);stroke-width:1.5;vector-effect:non-scaling-stroke}
 .ls-stage line[data-on]{stroke:var(--ink);stroke-width:3}
@@ -137,7 +158,8 @@ body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.45 var(-
 .ls-deal{display:inline-flex;gap:3px;flex:none}
 .ls-deal i{display:grid;place-items:center;width:25px;height:26px;border-radius:var(--radius-1);background:var(--lab);color:var(--on-lab);font-style:normal;font-size:15px;font-weight:600;line-height:1}
 .ls-deal i[data-full]{width:53px}
-.ls-ladder li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;align-items:center;gap:var(--space-3);min-height:38px;border-top:1px solid var(--line)}
+.ls-ladder{min-height:calc(var(--rows)*35px)}
+.ls-ladder li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;align-items:center;gap:var(--space-3);min-height:35px;border-top:1px solid var(--line)}
 .ls-ladder li[data-state=later]{color:var(--ink-soft)}
 .ls-ladder li:not([data-state=agreed]) i{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--lab)}
 .ls-ladder li[data-state=agreed]{font-weight:600}
@@ -185,7 +207,6 @@ body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.45 var(-
 .ls-compare>:not(.ls-ours) .ls-down span{background:var(--ground)}
 .ls-compare .ls-who{display:none}
 .ls-score{display:flex;align-items:flex-end;gap:12px;margin-bottom:14px}
-.ls-score[data-bad] .figure{color:var(--leak)}
 .ls-says{display:grid;gap:10px}
 .ls-empty{display:grid;gap:10px;justify-items:start;color:var(--ink-soft)}
 
@@ -194,16 +215,16 @@ body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.45 var(-
 .ls-bar{display:flex;align-items:center;gap:var(--space-2) var(--space-4);min-height:64px;flex-wrap:wrap}
 .ls-bar .ls-tabs{flex:1}
 .ls-bar-end{display:flex;align-items:center;gap:var(--space-2)}
-.ls-lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);align-items:center;gap:var(--space-5);min-height:150px;padding:8px 0 20px}
+.ls-lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);align-items:center;gap:var(--space-5);min-height:140px;padding:2px 0 16px}
 .ls-lead h1+p{margin-top:8px}
 /* ScoreBars */
 .ls-scores{display:grid;gap:4px}
-.ls-scores>div{min-height:25px;line-height:25px;display:grid;grid-template-columns:96px minmax(0,1fr) 24px;align-items:center;gap:var(--space-2)}
+.ls-scores>div{min-height:25px;line-height:25px;display:grid;grid-template-columns:86px 142px minmax(0,1fr) 24px;align-items:center;gap:var(--space-2)}
 .ls-scores .label{line-height:25px}
 .ls-scores b{text-align:right}
 .ls-scores-bar{height:12px;border-radius:var(--radius-1);background:var(--well)}
-.ls-scores i{display:block;min-width:2px;height:100%;border-radius:var(--radius-1);background:var(--ink)}
-.ls-scores i[data-bad]{background:var(--leak)}
+.ls-scores i{display:block;min-width:2px;height:100%;border-radius:var(--radius-1);background:var(--edge)}
+.ls-scores [data-mode=leastsaid] i{background:var(--ink)}
 .ls-lead h1 span{display:block;text-wrap:balance}
 .ls-source{display:inline-flex;align-items:center;gap:var(--space-3)}
 .ls-top{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);gap:var(--space-5)}
@@ -235,7 +256,7 @@ body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.45 var(-
 .ls-env-private{min-height:44px}
 .ls-plan{padding:16px 14px}
 .ls-run{padding:0 2px}.ls-run small{display:none}
-.ls-ladder li{grid-template-columns:auto 1fr;gap:4px 12px;padding:8px 0}.ls-ladder li>:last-child{grid-column:1/-1}
+.ls-ladder{min-height:calc(var(--rows)*68px)}.ls-ladder li{grid-template-columns:auto 1fr;gap:4px 12px;padding:8px 0}.ls-ladder li>:last-child{grid-column:1/-1}
 .ls-steps{grid-template-columns:auto auto 1fr}.ls-steps input{grid-column:1/-1;grid-row:2}
 .ls-compare{grid-template-columns:minmax(0,1fr)}
 .ls-compare>.ls-head{display:none}
@@ -259,6 +280,47 @@ button, select, input, textarea { font: inherit; }
 .ls-count { display: grid; gap: 10px; }
 .ls-foot { display: grid; gap: 8px; max-width: 90ch; margin-top: var(--space-6); color: var(--ink-soft); }
 
+/* -- first screen -- */
+.ls-tagline{padding:5px 0 8px}
+.ls-group{flex:none;padding:0 2px 0 var(--space-3);color:var(--ink-soft)}
+.ls-group:first-child{padding-left:0}
+.ls-tabs>*{flex:none}
+.ls-bar .ls-tabs{position:relative}
+.ls-notice-end{display:flex;flex-wrap:wrap;gap:var(--space-2);flex:none}
+.ls h1[tabindex]{outline:none}
+.ls-steady{display:grid}
+.ls-steady>*{grid-area:1/1}
+.ls-steady>[aria-hidden]{visibility:hidden}
+.ls-lead .ls-quote{margin-top:6px}
+.ls-env-window header{flex-wrap:wrap;gap:0 var(--space-2)}
+/* The quiet middle of the triangle. Two short lines fit between the slips on its edges. */
+.ls-p2p{position:absolute;z-index:0;top:50%;left:50%;display:grid;justify-items:center;transform:translate(-50%,-50%);line-height:1.2!important;white-space:nowrap}
+.ls-p2p>[aria-hidden]{display:none}
+.ls-p2p[data-covered]{visibility:hidden}
+.ls-stage .ls-slip{width:max-content;text-wrap:balance}
+@media(min-width:601px){
+.ls-stage .ls-slip[data-side]{max-width:24%}
+/* Open notes need width, not a triangle: one wide envelope above two, each as tall as its text. */
+.ls-stage[data-open]{height:auto;grid-template-rows:auto auto auto;align-content:start;gap:10px}
+.ls-stage[data-open]>svg,.ls-stage[data-open]>.ls-p2p{display:none}
+.ls-stage[data-open] [data-lab=boreal].ls-env{width:100%}
+.ls-stage[data-open] [data-lab=boreal].ls-env,.ls-stage[data-open]>.ls-slip{grid-row:1}
+.ls-stage[data-open]>.ls-slip{grid-row:2;grid-column:1/-1;position:static;transform:none;justify-self:center;max-width:100%}
+.ls-stage[data-open] :is([data-lab=atlas],[data-lab=cobalt]).ls-env{grid-row:3}
+}
+@media(min-width:1001px) and (max-width:1180px){.ls-p2p{display:none}}
+.ls-words{display:none}
+.ls-why{margin-top:var(--space-1)!important;padding-top:var(--space-1)!important;border-top:1px solid var(--line)}
+@media(max-width:600px){
+.ls-p2p{position:static;display:block;transform:none;text-align:center;visibility:visible!important}
+.ls-p2p>[aria-hidden]{display:inline}
+.ls-words{display:block}
+.ls-bar-end{flex-wrap:wrap;gap:6px}
+.ls-bar-end .ls-btn:not([data-kind=icon],#ls-edit){padding:0 10px}
+.ls-tagline{padding-top:10px}
+.ls-notice{display:grid;padding:10px 12px}
+}
+
 /* -- editor -- */
 .ls-edit{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4);padding:8px 0 20px}
 .ls-edit h1+p{margin-top:8px}
@@ -272,6 +334,8 @@ button, select, input, textarea { font: inherit; }
 .ls-edit-rules{display:grid;gap:var(--space-4);padding-bottom:var(--space-3)}
 .ls-edit-gap{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--space-2)}
 .ls-edit fieldset{display:grid;gap:var(--space-2);min-width:0;margin:0;padding:0;border:0}
+.ls-edit fieldset.ls-edit-form{gap:var(--space-4)}
+.ls-edit-form:disabled{opacity:.6}
 .ls-edit legend{margin-bottom:6px;padding:0}
 .ls-edit .ls-strip label{position:relative;display:grid;place-content:center;justify-items:center;height:44px;border:1px solid var(--edge);border-radius:var(--radius-2);background:var(--sheet);cursor:pointer}
 .ls-edit .ls-strip label:hover{border-color:var(--ink)}
@@ -295,7 +359,7 @@ button, select, input, textarea { font: inherit; }
 /* Between the two bottom envelopes the gap is narrow, so the slip wraps and never covers a note. */
 .ls-stage .ls-slip[data-low] { top: 78%; max-width: calc(12% + 20px); padding: 5px 4px 6px; }
 .ls-run > .label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
-.ls-plan-deal { display: grid; gap: 14px; }
+.ls-plan-deal { display: grid; gap: 12px; }
 .ls-plan-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-3); }
 .ls-plan .ls-plan-head { margin-bottom: 6px; }
 .ls-more { grid-column: 1 / -1; }
@@ -304,6 +368,16 @@ button, select, input, textarea { font: inherit; }
 }
 
 /* -- compare -- */
+.ls-head p{text-wrap:balance}
+.ls-row p{margin:4px 0 12px!important}
+.ls-facts-n{display:grid;align-self:end;justify-items:center;color:var(--ink-soft);font-size:12px;line-height:1.05;font-variant-numeric:tabular-nums}
+.ls-same{margin-top:10px!important}
+.ls-now{display:grid;gap:4px;margin-bottom:var(--space-3);padding-bottom:var(--space-3);border-bottom:1px solid var(--line)}
+.ls-now progress{appearance:none;width:100%;height:4px;border:0;border-radius:2px;overflow:hidden;background:var(--well)}
+.ls-now progress::-webkit-progress-bar{background:var(--well)}
+.ls-now progress::-webkit-progress-value{background:var(--ink)}
+.ls-now progress::-moz-progress-bar{background:var(--ink)}
+.ls-when{display:block}
 .ls-log button[data-later] { color: var(--ink-soft); }
 .ls-log [data-later] .ls-mark { background: none; color: inherit; box-shadow: inset 0 0 0 2px var(--lab); }
 .ls-chat + .ls-empty { margin-top: 10px; }

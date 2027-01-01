@@ -4,15 +4,20 @@ import './globals.css'
 
 const sofia = Sofia_Sans({ subsets: ['latin', 'cyrillic'], weight: ['400', '600'], variable: '--font-sofia' })
 
+const title = 'Tacit: three labs share one GPU without showing their private notes'
+const description =
+  'A negotiation between three AI agents that finds the fairest GPU schedule without a coordinator and without giving reasons.'
+
 export const metadata: Metadata = {
-  title: 'LeastSaid: three agents share one GPU and say as little as possible',
-  description:
-    'A negotiation between three AI agents that finds the fairest GPU schedule without a coordinator and without giving reasons.',
+  title,
+  description,
+  openGraph: { title, description, siteName: 'Tacit', type: 'website', locale: 'en_GB' },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={sofia.variable}>
+    // A saved theme adds `data-theme` in the browser, which the server cannot know about.
+    <html lang="en" className={sofia.variable} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   )

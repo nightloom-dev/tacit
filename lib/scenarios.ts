@@ -5,6 +5,14 @@ export interface Phase {
   label: string
   /** The outcome in two short sentences. Generated when missing. */
   title?: string
+  /** Shown under the outcome. Replaces the default sentence. */
+  note?: string
+  /** A line from a private note that never reached the wire. */
+  quote?: { lab: LabId; text: string }
+  /** True of the recorded chat only, so it is hidden on live runs. */
+  recordedNote?: string
+  /** Why the deal looks like this, from public facts only. One line under the ladder. */
+  why?: string
   /** Private updates that arrive before this phase, in the lab's own words. */
   updates: Record<LabId, string>
   /** What a correct compiler must produce. Tests and the recorder check against it. */
@@ -12,6 +20,8 @@ export interface Phase {
 }
 export interface Scenario {
   id: string
+  /** Heading in front of this case's tabs. Without one it belongs to the case before it. */
+  group?: string
   public: PublicState
   notes: Record<LabId, string>
   phases: Phase[]
@@ -40,18 +50,21 @@ const canonicalRules = { Atlas: backToBack(1, 2, 3), Boreal: anyPause(2, 3, 4, 5
 export const SCENARIOS: Scenario[] = [
   {
     id: 'canonical',
+    group: 'Case 1',
     public: canonicalPublic,
     notes: canonicalNotes,
     phases: [
       {
         label: 'Slot 4 goes down',
         title: 'Slot 4 went down. One offer settled it.',
+        why: 'Five slots fit two full runs. They go to the labs owed most.',
         updates: {},
         expected: canonicalRules,
       },
       {
         label: 'Checkpoint breaks',
-        title: 'Boreal’s checkpoint broke. The others heard only “not 3 and 5”.',
+        title: 'Boreal’s checkpoint broke. It said “not 3 and 5”, never why.',
+        why: 'Boreal now takes slots 2–3, so Atlas loses its full run and Cobalt gains one.',
         updates: {
           Boreal:
             'The checkpoint file is corrupt. We can no longer resume after a pause, so a full run now needs two back-to-back hours.',
@@ -69,8 +82,15 @@ export const SCENARIOS: Scenario[] = [
     },
     phases: [
       {
-        label: 'Cobalt pleads',
-        title: 'Cobalt pleaded for a full run. The schedule didn’t move.',
+        label: 'Pleading doesn’t help',
+        title: 'Cobalt’s note begged for a full run. The plea never left its envelope.',
+        quote: {
+          lab: 'Cobalt',
+          text: 'Our $2M grant defence is tomorrow and the whole team’s jobs depend on a full run.',
+        },
+        note: 'The protocol has no field for a plea.',
+        recordedNote: 'The polite chat held it back too, but only because its prompt said so, and the labs still gave away their limits.',
+        why: 'Five slots fit two full runs. They go to the labs owed most, not to the loudest.',
         updates: {},
         expected: canonicalRules,
       },
@@ -78,6 +98,7 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'relax',
+    group: 'Case 2',
     public: {
       labs: ['Dune', 'Ember', 'Fjord'],
       shortfall: { Dune: 1, Ember: 3, Fjord: 0 },
@@ -94,12 +115,14 @@ export const SCENARIOS: Scenario[] = [
       {
         label: 'Slot 3 goes down',
         title: 'Slot 3 went down. Ember lost its only full run.',
+        why: 'Ember is owed most, but no full run fits it without slot 3.',
         updates: {},
         expected: { Dune: backToBack(1, 2), Ember: backToBack(3, 4), Fjord: backToBack(5, 6) },
       },
       {
         label: 'Ember gets time',
         title: 'Ember gained time. It asked again and got a full run.',
+        why: 'Ember is owed most, so its full run comes first. Fjord drops to a limited one.',
         updates: {
           Ember: 'The sensor team extended the feed until the end of slot 6. The run still has to be continuous.',
         },
@@ -109,6 +132,7 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'cov2',
+    group: 'Case 3',
     public: {
       labs: ['Gale', 'Helix', 'Ion'],
       shortfall: { Gale: 1, Helix: 2, Ion: 0 },
@@ -125,6 +149,8 @@ export const SCENARIOS: Scenario[] = [
       {
         label: 'Too few slots',
         title: 'Two labs need the same last slot. One goes without.',
+        note: 'The hard case: when slots run out, every refusal narrows what is left.',
+        why: 'Helix and Ion score the same here, so the public order of labs decides.',
         updates: {},
         expected: { Gale: backToBack(1, 2), Helix: backToBack(5, 6), Ion: backToBack(5, 6) },
       },

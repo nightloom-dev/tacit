@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { LIMITS } from '../lib/contract.ts'
 import { ruleText, slotText } from '../lib/core/explain.ts'
 import { SLOTS } from '../lib/core/rules.ts'
@@ -54,7 +54,20 @@ function SlotPicker({
   )
 }
 
-const RulesEditor = ({ legend, rules, onChange }: { legend: string; rules: Rules; onChange: (r: Rules) => void }) => (
+const RulesEditor = ({
+  legend,
+  rules,
+  onChange,
+  none,
+  onNone,
+}: {
+  legend: string
+  rules: Rules
+  onChange: (r: Rules) => void
+  /** Confirmed: the empty list is meant. */
+  none: boolean
+  onNone: (on: boolean) => void
+}) => (
   <SlotPicker legend={legend} picked={rules.eligible} onPick={(eligible) => onChange({ ...rules, eligible })}>
     <label className="ls-edit-gap">
       <span className="label">Full run</span>
@@ -69,23 +82,49 @@ const RulesEditor = ({ legend, rules, onChange }: { legend: string; rules: Rules
         ))}
       </select>
     </label>
-    <p className="small">
-      {rules.eligible.length ? ruleText(rules) : 'No slot works for this lab. Check its note.'}
-    </p>
+    {rules.eligible.length ? (
+      <p className="small">{ruleText(rules)}</p>
+    ) : (
+      <label className="ls-edit-hand small">
+        <input type="checkbox" checked={none} onChange={(e) => onNone(e.target.checked)} />
+        This lab has no usable slots
+      </label>
+    )}
   </SlotPicker>
 )
 
-export interface EditorProblem {
-  text: string
-  /** The model cannot be used right now, so rules have to be set by hand. */
-  manual: boolean
+/** Everything typed into the editor. Lives in App, so closing the editor loses nothing. */
+export interface Draft {
+  notes: Record<LabId, string>
+  changes: Record<LabId, string>
+  shortfall: PublicState['shortfall']
+  offline: Slot[]
+  byHand: boolean
+  /** Hand-set rules, keyed by lab and phase. */
+  edited: Record<string, Rules>
+  /** Labs confirmed to have no usable slot, same keys. */
+  none: Record<string, boolean>
 }
+export const draftOf = (base: Scenario): Draft => ({
+  notes: base.notes,
+  changes: base.phases[1]?.updates ?? {},
+  shortfall: base.public.shortfall,
+  offline: base.public.offline,
+  byHand: false,
+  edited: {},
+  none: {},
+})
+
+const names = (labs: LabId[]) => new Intl.ListFormat('en-GB').format(labs)
 
 /** The judge's sandbox: any notes, any outage, an optional change after the first deal. */
 export function CaseEditor({
   base,
   rules: startRules,
+  draft,
+  onDraft,
   busy,
+  noModel,
   problem,
   onRun,
   onRunManual,
@@ -93,20 +132,23 @@ export function CaseEditor({
 }: {
   base: Scenario
   rules: Record<LabId, Rules>[]
+  /** Missing until something is changed. */
+  draft: Draft | undefined
+  /** undefined goes back to the case as it was. */
+  onDraft: (draft: Draft | undefined) => void
   busy: boolean
-  problem: EditorProblem | null
+  /** The server has no model at all, so rules can only be set by hand. */
+  noModel: boolean
+  problem: string | null
   onRun: (s: Scenario) => void
   onRunManual: (s: Scenario, rules: Record<LabId, Rules>[]) => void
   onClose: () => void
 }) {
   const { labs, used } = base.public
-  const [notes, setNotes] = useState(base.notes)
-  const [changes, setChanges] = useState<Record<LabId, string>>(base.phases[1]?.updates ?? {})
-  const [shortfall, setShortfall] = useState(base.public.shortfall)
-  const [offline, setOffline] = useState<Slot[]>(base.public.offline)
-  const [byHand, setByHand] = useState(false)
-  const [edited, setEdited] = useState<Record<string, Rules>>({})
-  const manual = byHand || problem?.manual
+  const d = draft ?? draftOf(base)
+  const { notes, changes, shortfall, offline, byHand, edited, none } = d
+  const set = (part: Partial<Draft>) => onDraft({ ...d, ...part })
+  const manual = byHand || noModel
 
   const change = (l: LabId) => changes[l]?.trim() ?? ''
   const unchanged = (l: LabId, phase: number) =>
@@ -140,6 +182,28 @@ export function CaseEditor({
     ],
   })
   const empty = labs.filter((l) => !notes[l].trim())
+  const noSlots = manual
+    ? labs.filter((l) =>
+        (change(l) ? [0, 1] : [0]).some((phase) => !ruleOf(l, phase).eligible.length && !none[`${l}${phase}`]),
+      )
+    : []
+  const blocked = empty.length
+    ? `${names(empty)} ${empty.length > 1 ? 'need' : 'needs'} a note`
+    : noSlots.length
+      ? `Pick at least one slot for ${names(noSlots)}`
+      : ''
+  const rulesEditor = (l: LabId, phase: number, legend: string) => {
+    const key = `${l}${phase}`
+    return (
+      <RulesEditor
+        legend={legend}
+        rules={ruleOf(l, phase)}
+        onChange={(r) => set({ edited: { ...edited, [key]: r }, none: { ...none, [key]: false } })}
+        none={none[key] ?? false}
+        onNone={(on) => set({ none: { ...none, [key]: on } })}
+      />
+    )
+  }
   const run = () => {
     const s = scenario()
     if (!manual) return onRun(s)
@@ -160,103 +224,101 @@ export function CaseEditor({
           Each note goes to the model in its own call, so no lab sees another lab’s text. English, Ukrainian and Russian
           all work.
         </p>
+        <p className="small ls-soft">
+          Notes are sent to Anthropic when using the live model. Do not enter real confidential data.
+        </p>
       </div>
 
-      <div className="ls-edit-labs">
-        {labs.map((l) => (
-          <div key={l} role="group" aria-label={l} className="ls-env" data-lab={labKey(base.public, l)}>
-            <div className="ls-env-window">
-              <header>
-                <h2 className="section">{l}</h2>
-                <label>
-                  owed{' '}
-                  <input
-                    type="number"
-                    min={0}
-                    max={5}
-                    aria-describedby={`owed-${l}`}
-                    // A string, so React also replaces "03" with "3".
-                    value={String(shortfall[l])}
-                    onChange={(e) =>
-                      setShortfall({ ...shortfall, [l]: Math.max(0, Math.min(5, Math.trunc(Number(e.target.value)) || 0)) })
-                    }
-                  />
-                </label>
-              </header>
-              <p id={`owed-${l}`} className="small ls-soft">
-                Past limited results, 0 to 5
-              </p>
-            </div>
-            <label className="ls-edit-note">
-              <span className="ls-env-seal label">Private note</span>
-              <textarea
-                rows={6}
-                maxLength={LIMITS.note}
-                value={notes[l]}
-                onChange={(e) => setNotes({ ...notes, [l]: e.target.value })}
-              />
-            </label>
-            <label className="ls-edit-note">
-              <span className="ls-env-seal label">Something changes later (optional)</span>
-              <textarea
-                rows={3}
-                maxLength={LIMITS.update}
-                value={changes[l] ?? ''}
-                placeholder="For example: we can no longer pause."
-                onChange={(e) => setChanges({ ...changes, [l]: e.target.value })}
-              />
-            </label>
-            {manual && (
-              <div className="ls-env-note ls-edit-rules">
-                <RulesEditor
-                  legend="Slots that work"
-                  rules={ruleOf(l, 0)}
-                  onChange={(r) => setEdited({ ...edited, [`${l}0`]: r })}
-                />
-                {change(l) && (
-                  <RulesEditor
-                    legend="Slots that work after the change"
-                    rules={ruleOf(l, 1)}
-                    onChange={(r) => setEdited({ ...edited, [`${l}1`]: r })}
-                  />
-                )}
+      <fieldset disabled={busy} className="ls-edit-form">
+        <div className="ls-edit-labs">
+          {labs.map((l) => (
+            <div key={l} role="group" aria-label={l} className="ls-env" data-lab={labKey(base.public, l)}>
+              <div className="ls-env-window">
+                <header>
+                  <h2 className="section">{l}</h2>
+                  <label>
+                    past short runs{' '}
+                    <input
+                      type="number"
+                      min={0}
+                      max={5}
+                      aria-describedby={`owed-${l}`}
+                      // A string, so React also replaces "03" with "3".
+                      value={String(shortfall[l])}
+                      onChange={(e) =>
+                        set({
+                          shortfall: {
+                            ...shortfall,
+                            [l]: Math.max(0, Math.min(5, Math.trunc(Number(e.target.value)) || 0)),
+                          },
+                        })
+                      }
+                    />
+                  </label>
+                </header>
+                <p id={`owed-${l}`} className="small ls-soft">
+                  How often it got a limited result before, 0 to 5
+                </p>
               </div>
-            )}
+              <label className="ls-edit-note">
+                <span className="ls-env-seal label">Private note</span>
+                <textarea
+                  rows={6}
+                  maxLength={LIMITS.note}
+                  value={notes[l]}
+                  onChange={(e) => set({ notes: { ...notes, [l]: e.target.value } })}
+                />
+              </label>
+              <label className="ls-edit-note">
+                <span className="ls-env-seal label">Something changes later (optional)</span>
+                <textarea
+                  rows={3}
+                  maxLength={LIMITS.update}
+                  value={changes[l] ?? ''}
+                  placeholder="For example: we can no longer pause."
+                  onChange={(e) => set({ changes: { ...changes, [l]: e.target.value } })}
+                />
+              </label>
+              {manual && (
+                <div className="ls-env-note ls-edit-rules">
+                  {rulesEditor(l, 0, 'Slots that work')}
+                  {change(l) && rulesEditor(l, 1, 'Slots that work after the change')}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+
+        {problem && (
+          <div role="alert" className="ls-edit-problem">
+            {problem}
           </div>
-        ))}
-      </div>
-
-      {problem && (
-        <div role="alert" className="ls-edit-problem">
-          {problem.text}
-        </div>
-      )}
-
-      <div className="ls-edit-run">
-        <SlotPicker legend="Slots that are down" picked={offline} onPick={setOffline} used={used}>
-          {usedSlots.length > 0 && (
-            <p className="small ls-soft">Can’t pick {slotText(usedSlots)}: already ran</p>
-          )}
-        </SlotPicker>
-        {!problem?.manual && (
-          <label className="ls-edit-hand">
-            <input type="checkbox" checked={byHand} onChange={(e) => setByHand(e.target.checked)} />
-            Set the rules by hand, without a model
-          </label>
         )}
-        <div className="ls-edit-go">
-          <p role="status">
-            {busy
-              ? 'Each lab reads its own note'
-              : empty.length > 0 &&
-                `${new Intl.ListFormat('en-GB').format(empty)} ${empty.length > 1 ? 'need' : 'needs'} a note`}
-          </p>
-          <Button onClick={onClose}>Close</Button>
-          <Button kind="main" onClick={run} disabled={busy || empty.length > 0}>
-            {manual ? 'Run with these rules' : 'Run all three'}
-          </Button>
+
+        <div className="ls-edit-run">
+          <SlotPicker legend="Slots that are down" picked={offline} onPick={(slots) => set({ offline: slots })} used={used}>
+            {usedSlots.length > 0 && (
+              <p className="small ls-soft">Can’t pick {slotText(usedSlots)}: already ran</p>
+            )}
+          </SlotPicker>
+          {!noModel && (
+            <label className="ls-edit-hand">
+              <input type="checkbox" checked={byHand} onChange={(e) => set({ byHand: e.target.checked })} />
+              Set the rules by hand, without a model
+            </label>
+          )}
+          <div className="ls-edit-go">
+            <p role="status">
+              {busy ? 'Each lab reads its own note' : blocked}
+            </p>
+            {draft && <Button onClick={() => onDraft(undefined)}>Undo all edits</Button>}
+            <Button onClick={onClose}>Close</Button>
+            <Button kind="main" onClick={run} disabled={busy || blocked !== ''}>
+              {manual ? 'Run with these rules' : 'Run all three'}
+            </Button>
+          </div>
         </div>
-      </div>
+      </fieldset>
     </section>
   )
 }

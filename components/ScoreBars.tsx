@@ -8,23 +8,29 @@ export type FactsByMode = { chat: Facts | null; naive: Facts; leastsaid: Facts }
 export const MODES: readonly (readonly [Mode, string])[] = [
   ['chat', 'Plain chat'],
   ['naive', 'Open offers'],
-  ['leastsaid', 'LeastSaid'],
+  ['leastsaid', 'Tacit'],
 ]
+const HOW: Record<Mode, string> = {
+  chat: 'free text',
+  naive: 'posts all valid slots',
+  leastsaid: 'one offer, yes or no',
+}
 
-/** More than a quarter of the secrets got out needlessly. The same bar for every column, ours included. */
-export const isBad = ({ extra, total }: Facts) => extra * 4 > total
-
-export const ScoreBars = ({ facts }: { facts: FactsByMode }) => (
+/** `talking`: Tacit is being replayed, so its count is not final yet. */
+export const ScoreBars = ({ facts, talking }: { facts: FactsByMode; talking: boolean }) => (
   <div className="ls-scores">
-    <p className="small ls-soft">Extra private facts let out, of {facts.naive.total}</p>
+    <p className="small ls-soft">
+      Private facts leaked beyond the deal itself (of {facts.naive.total}, lower is better)
+    </p>
     {MODES.map(([mode, name]) => {
       const f = facts[mode]
       return (
-        <div key={mode}>
+        <div key={mode} data-mode={mode}>
           <span className={mode === 'leastsaid' ? 'label' : undefined}>{name}</span>
+          <span className="small ls-soft">{talking && mode === 'leastsaid' ? 'so far' : HOW[mode]}</span>
           {f ? (
             <span className="ls-scores-bar">
-              <i style={{ width: `${(f.extra / (f.total || 1)) * 100}%` }} data-bad={isBad(f) || undefined} />
+              <i style={{ width: `${(f.extra / (f.total || 1)) * 100}%` }} />
             </span>
           ) : (
             <span />

@@ -20,6 +20,8 @@ const PATHS = {
   open: <path d="M2 7l6-4.5L14 7v6.5H2zM2 7l6 4 6-4" />,
   sealed: <path d="M2 3.5h12v9H2zM2 3.5l6 5 6-5" />,
   run: <path d="M13 8a5 5 0 1 1-1.5-3.6M13 2v3h-3" />,
+  sun: <path d="M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8 1v1.2M8 13.8V15M1 8h1.2M13.8 8H15M3 3l.9.9M12.1 12.1l.9.9M3 13l.9-.9M12.1 3.9L13 3" />,
+  moon: <path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z" />,
   edit: <path d="M3 13l.7-3L11 2.7 13.3 5 6 12.3z" />,
 }
 
@@ -38,4 +40,12 @@ export const Button = ({ icon, kind, children, ...rest }: ButtonProps) => (
     )}
     {kind !== 'icon' && <span>{children}</span>}
   </button>
+)
+
+/** Text that changes while the page stays still: an invisible copy of the longest version keeps the room. */
+export const Steady = ({ longest, children }: { longest: string; children: string }) => (
+  <span className="ls-steady">
+    <span aria-hidden>{longest}</span>
+    <span>{children}</span>
+  </span>
 )
