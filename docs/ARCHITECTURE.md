@@ -59,6 +59,7 @@ Because `/api/*` sits behind a public Live URL with a real API key on the server
 | `lib/fallback-parser.ts`, `lib/live.ts` | Offline EN/RU/UK parser and browser live-run orchestration |
 | `lib/contract.ts`, `lib/scenarios.ts` | Shared Zod schemas and built-in cases |
 | `app/api/` | `/api/compile`, `/api/chat-turn`, `/api/audit` |
-| `components/` | Editorial UI: P2P stage, GPU plan, score bars, 3-column compare, editor |
+| `components/` | The page: GPU drawn as a graphics card, message slider, lab trays, 3-column compare, note editor |
+| `public/board/` | Our own renders of the card and its parts |
 | `fixtures/` | Hash-checked recorded runs (`canonical`, `persuasion`, `relax`, `cov2`) |
 | `test/` | 48 unit, fuzz, isolation, API, and README-sync tests |

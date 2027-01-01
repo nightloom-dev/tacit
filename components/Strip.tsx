@@ -1,4 +1,3 @@
-import type { CSSProperties } from 'react'
 import { slotText } from '../lib/core/explain.ts'
 import { SLOTS } from '../lib/core/rules.ts'
 import type { LabId, PublicState, Schedule, Slot } from '../lib/core/types.ts'
@@ -47,13 +46,14 @@ export function Strip({ pub, owners, offered = [], down = pub.offline, size, let
     return lab && !offered.includes(lab) ? lab : null
   }
 
+  const row = ticks ? 2 : 1
   const spoken = SLOTS.map((s) => `${s} ${works(s) ? (owner(s) ?? 'free') : 'down'}${isOffer(s) ? ', only offered' : ''}`)
 
   return (
     <div className="ls-strip" data-size={size} role="img" aria-label={`Slots: ${spoken.join('; ')}`}>
       {ticks && SLOTS.map((s) => <span key={s} className="ls-tick small">{s}</span>)}
-      {blocks.map((block) => {
-        const [s] = block
+      {/* One cell per slot stays in place, so a change of owner is a change of colour. */}
+      {SLOTS.map((s) => {
         const lab = owner(s)
         if (!works(s)) {
           const split = bridged(s)
@@ -63,21 +63,37 @@ export function Strip({ pub, owners, offered = [], down = pub.offline, size, let
               className="ls-down small"
               data-bridge={split ? true : undefined}
               data-lab={split ? labKey(pub, split) : undefined}
-              style={{ '--bridge': 'var(--lab)' } as CSSProperties}
+              style={{ gridArea: `${row} / ${s}` }}
             >
               <span>down</span>
             </span>
           )
         }
-        if (!lab) return <span key={s} className="ls-free" />
+        const block = blocks.find((b) => b.includes(s))!
+        return (
+          <i
+            key={s}
+            className="ls-cell"
+            data-lab={lab ? labKey(pub, lab) : undefined}
+            data-offer={isOffer(s) || undefined}
+            data-more={block.at(-1) !== s || undefined}
+            data-cont={block[0] !== s || undefined}
+            style={{ gridArea: `${row} / ${s}` }}
+          />
+        )
+      })}
+      {blocks.map((block) => {
+        const [s] = block
+        const lab = owner(s)
+        if (!lab) return null
         const used = block.filter((x) => pub.used[x] !== undefined)
         return (
           <span
-            key={s}
+            key={`${lab}${block.join()}`}
             className="ls-run"
             data-lab={labKey(pub, lab)}
             data-offer={isOffer(s) || undefined}
-            style={{ gridColumn: `span ${block.length}` }}
+            style={{ gridArea: `${row} / ${s} / auto / span ${block.length}` }}
           >
             <span className="label">{letters ? lab[0] : lab}</span>
             {ran && used.length > 0 && (

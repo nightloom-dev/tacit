@@ -5,23 +5,26 @@ import { gradeAudit } from '../lib/core/grade.ts'
 import { assess, type Assessment } from '../lib/core/oracle.ts'
 import type { PhaseResult } from '../lib/core/session.ts'
 import type { PublicState, Schedule } from '../lib/core/types.ts'
-import { MODES, type Mode } from './ScoreBars.tsx'
+import { MODES, type Mode } from './modes.ts'
+import { Num } from './ui.tsx'
+
+const show = (v: string | number) => (typeof v === 'number' ? <Num value={v} /> : v)
 
 /** "0 → 7", or just the value with a quiet note when the change left it alone. */
 function InOrder({ values }: { values: (string | number)[] }) {
   const [first, ...later] = values
-  if (later.length === 0 || values.every((v) => v === '–')) return first
+  if (later.length === 0 || values.every((v) => v === '–')) return show(first)
   if (later.every((v) => v === first))
     return (
       <>
-        {first} <span className="small ls-soft">both times</span>
+        {show(first)} <span className="small ls-soft">both times</span>
       </>
     )
   return values.map((v, i) => (
     <Fragment key={i}>
       {i > 0 && <span className="ls-soft" aria-hidden>{' → '}</span>}
       <span className="ls-sr">{i > 0 ? ', after: ' : 'before: '}</span>
-      {v}
+      {show(v)}
     </Fragment>
   ))
 }

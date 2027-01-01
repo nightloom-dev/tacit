@@ -10,12 +10,10 @@ import type { LabId, Rules, Schedule } from '../lib/core/types.ts'
 import { ApiFailure, audit, chatScenario, compileScenario, wireFor } from '../lib/live.ts'
 import { SCENARIOS, scenarioById, type Scenario } from '../lib/scenarios.ts'
 import { BeforeAfter } from './BeforeAfter.tsx'
+import { Board, type Note } from './Board.tsx'
 import { CaseEditor, draftOf, type Draft } from './CaseEditor.tsx'
 import { Compare } from './Compare.tsx'
-import { Plan } from './Plan.tsx'
-import { ScoreBars } from './ScoreBars.tsx'
-import { Stage, type Note } from './Stage.tsx'
-import { Button, Steady } from './ui.tsx'
+import { Button } from './ui.tsx'
 
 /** Where the private rules and the model output on screen come from. */
 type Source = { kind: 'recorded'; model: string; at: string } | { kind: 'live' | 'manual' }
@@ -433,36 +431,23 @@ export function App({ fixtures }: { fixtures: Record<string, Fixture> }) {
     <div className="ls ls-page">
       <header className="ls-bar">
         <strong className="section">Tacit</strong>
-        <nav ref={tabs} className="ls-tabs" aria-label="Cases">
-          {cases.map((s) => (
-            <Fragment key={s.id}>
-              {s.group && <span className="ls-group small">{s.group}</span>}
-              {s.id === 'custom' && <span className="ls-group" aria-hidden>|</span>}
-              {s.phases.map((p, i) => (
-                <Fragment key={i}>
-                  {i > 0 && (
-                    <span className="ls-soft" aria-hidden>
-                      ›
-                    </span>
-                  )}
-                  <button
-                    type="button"
-                    className="label"
-                    aria-current={(!editing && s.id === state.id && i === phase) || undefined}
-                    onClick={() => show(s.id, i)}
-                  >
-                    {p.label}
-                  </button>
-                </Fragment>
-              ))}
-            </Fragment>
-          ))}
-        </nav>
+        <p className="ls-tagline ls-soft">
+          Three AI agents share one GPU. When plans break, they renegotiate with no coordinator and keep their notes private.
+        </p>
         <div className="ls-bar-end">
-          <span className="small ls-soft ls-src" role="status" title={sourceTitle}>
-            {status}
-          </span>
+          <div className="ls-tools">
+            <Button id="ls-edit" icon="edit" aria-pressed={editing} onClick={() => edit(!editing)}>
+              Edit notes
+            </Button>
+            <Button icon={state.open ? 'sealed' : 'open'} disabled={editing} onClick={() => dispatch({ type: 'envelopes' })}>
+              {state.open ? 'Seal envelopes' : 'Open envelopes'}
+            </Button>
+            <Button kind="icon" icon={theme === 'dark' ? 'sun' : 'moon'} title={themeLabel} onClick={flipTheme}>
+              {themeLabel}
+            </Button>
+          </div>
           <Button
+            kind="main"
             icon={job ? 'pause' : 'run'}
             disabled={editing && !job}
             title="Read the notes, hold the chat and run the eavesdropper again with a live model"
@@ -470,15 +455,40 @@ export function App({ fixtures }: { fixtures: Record<string, Fixture> }) {
           >
             {job ? 'Stop' : 'Run live'}
           </Button>
-          <Button id="ls-edit" icon="edit" aria-pressed={editing} onClick={() => edit(!editing)}>
-            Edit notes
-          </Button>
-          <Button icon={state.open ? 'sealed' : 'open'} disabled={editing} onClick={() => dispatch({ type: 'envelopes' })}>
-            {state.open ? 'Seal envelopes' : 'Open envelopes'}
-          </Button>
-          <Button kind="icon" icon={theme === 'dark' ? 'sun' : 'moon'} title={themeLabel} onClick={flipTheme}>
-            {themeLabel}
-          </Button>
+        </div>
+        <div className="ls-cases">
+          <nav ref={tabs} className="ls-tabs" aria-label="Cases">
+            {cases.map((s) => (
+              <Fragment key={s.id}>
+                {s.group && (
+                  <span className="ls-group">
+                    <span className="ls-sr">{s.group}</span>
+                  </span>
+                )}
+                {s.id === 'custom' && <span className="ls-group" aria-hidden>|</span>}
+                {s.phases.map((p, i) => (
+                  <Fragment key={i}>
+                    {i > 0 && (
+                      <span className="ls-soft" aria-hidden>
+                        ›
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      className="label"
+                      aria-current={(!editing && s.id === state.id && i === phase) || undefined}
+                      onClick={() => show(s.id, i)}
+                    >
+                      {p.label}
+                    </button>
+                  </Fragment>
+                ))}
+              </Fragment>
+            ))}
+          </nav>
+          <span className="small ls-soft ls-src" role="status" title={sourceTitle} data-on={job || kind === 'live' ? true : undefined}>
+            {status}
+          </span>
         </div>
       </header>
 
@@ -495,11 +505,6 @@ export function App({ fixtures }: { fixtures: Record<string, Fixture> }) {
           </div>
         </div>
       )}
-
-      <p className="ls-tagline small ls-soft">
-        Three AI agents share one GPU (six one-hour slots). When plans break, they renegotiate with no coordinator and
-        without exposing their private notes.
-      </p>
 
       {editing ? (
         <main>
@@ -519,44 +524,28 @@ export function App({ fixtures }: { fixtures: Record<string, Fixture> }) {
         </main>
       ) : (
         <main>
-          <div className="ls-lead">
-            <div>
-              <h1 ref={heading} tabIndex={-1} className="headline">
-                {headline.split(/(?<=\.) /).map((sentence) => (
-                  <span key={sentence}>{sentence} </span>
-                ))}
-              </h1>
-              <p className="ls-soft">
-                <Steady longest={outcome}>{talking ? 'Negotiating…' : outcome}</Steady>
-              </p>
-              {story?.quote && (
-                <p className="ls-quote small">
-                  <q>{story.quote.text}</q> <span className="ls-soft">{story.quote.lab}’s private note</span>
-                </p>
-              )}
-              {story?.note && (
-                <p className="small ls-soft">
-                  {story.note} {kind === 'recorded' && story.recordedNote}
-                </p>
-              )}
-            </div>
-            <ScoreBars facts={facts} talking={talking} />
-          </div>
-          <div className="ls-top">
-            <Stage pub={pub} notes={notes} open={state.open} busy={job === 'compile'} log={log.slice(0, step)} />
-            <Plan
-              pub={pub}
-              result={results[phase]}
-              before={results[phase - 1]?.leastsaid.agreement.schedule}
-              why={story?.why}
-              step={step}
-              playing={playing}
-              onStep={(n) => dispatch({ type: 'step', step: n >= log.length ? null : n })}
-              onPlay={() =>
-                dispatch({ type: 'step', step: !playing && step >= log.length ? from + 1 : step, playing: !playing })
-              }
-            />
-          </div>
+          <Board
+            pub={pub}
+            results={results}
+            phase={phase}
+            notes={notes}
+            open={state.open}
+            onEnvelopes={() => dispatch({ type: 'envelopes' })}
+            busy={job === 'compile'}
+            step={step}
+            talking={talking}
+            playing={playing}
+            onStep={(n) => dispatch({ type: 'step', step: n >= log.length ? null : n })}
+            onPlay={() =>
+              dispatch({ type: 'step', step: !playing && step >= log.length ? from + 1 : step, playing: !playing })
+            }
+            facts={facts}
+            headline={headline}
+            outcome={outcome}
+            story={story}
+            recorded={kind === 'recorded'}
+            heading={heading}
+          />
 
           <h2 className="section ls-h2">Same labs, same notes, three ways to agree</h2>
           <Compare

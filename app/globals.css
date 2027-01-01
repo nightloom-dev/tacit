@@ -1,76 +1,33 @@
 /* Tokens, text styles and ls-* classes come from the Tacit design system. */
 :root {
-  --ground:#eeeee9;
-  --sheet:#ffffff;
-  --well:#e1e2db;
-  --line:#d0d2c9;
-  --edge:#7d8379;
-  --ink:#1f241f;
-  --ink-soft:#565d54;
-  --on-ink:#ffffff;
-  --atlas:#e3ad45;
-  --on-atlas:#2b1f05;
-  --boreal:#26805c;
-  --on-boreal:#ffffff;
-  --cobalt:#2f4b94;
-  --on-cobalt:#ffffff;
-  --leak:#cf4529;
-  --leak-soft:#fad6cb;
-  --needed:#838a80;
-  color-scheme:light;
-  --font-sans: var(--font-sofia), "Segoe UI", system-ui, sans-serif;
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 20px;
-  --space-5: 32px;
-  --space-6: 56px;
-  --radius-1: 2px;
-  --radius-2: 4px;
-  --radius-3: 8px;
+  color-scheme: light;
+  --font-sans: var(--font-mona), 'Mona Sans', system-ui, sans-serif;
+  --ground: #dbe4e9; --sheet: #faf8f4; --well: #e8ebea; --line: #cfd8dc; --edge: #7b8890;
+  --ink: #18211f; --ink-soft: #4b5960; --on-ink: #fff;
+  --atlas: #f4a938; --on-atlas: #2a1c02; --boreal: #16835a; --on-boreal: #fff; --cobalt: #2f55d4; --on-cobalt: #fff;
+  --leak: #d23a20; --leak-soft: #f9d5cb; --needed: #7b8890;
+  /* The dark of the board, the edge under a raised part, the face of a key, the shadow on the desk. */
+  --pcb: #14211f; --under: #c5ced2; --key: #fff; --shade: rgb(30 50 60 / .4);
+  --out: cubic-bezier(.23, 1, .32, 1);
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 20px; --space-5: 32px; --space-6: 56px;
+  --radius-1: 2px; --radius-2: 4px; --radius-3: 8px;
 }
-/* The system decides until the visitor does. Keep these two lists the same. */
+/* The same desk at night. The system decides until the visitor does. Keep these two lists the same. */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --ground:#1a1c1a;
-    --sheet:#262926;
-    --well:#313530;
-    --line:#3d423c;
-    --edge:#858d82;
-    --ink:#eef0ea;
-    --ink-soft:#b0b7ac;
-    --on-ink:#1a1c1a;
-    --atlas:#c4922f;
-    --on-atlas:#231903;
-    --boreal:#3f9a72;
-    --on-boreal:#0b1d15;
-    --cobalt:#7d90e0;
-    --on-cobalt:#0e1735;
-    --leak:#ef7c61;
-    --leak-soft:#63301f;
-    --needed:#7f877c;
-    color-scheme:dark;
+  :root:not([data-theme=light]) {
+    color-scheme: dark;
+    --ground: #1a2326; --sheet: #273337; --well: #323f44; --line: #415157; --edge: #83949b;
+    --ink: #eef3f1; --ink-soft: #aebcc1; --on-ink: #14211f;
+    --leak: #ff8469; --leak-soft: #5d2a1f; --needed: #83949b;
+    --pcb: #0d1517; --under: #0f1618; --key: #33434a; --shade: rgb(0 0 0 / .5);
   }
 }
-html[data-theme="dark"] {
-  --ground:#1a1c1a;
-  --sheet:#262926;
-  --well:#313530;
-  --line:#3d423c;
-  --edge:#858d82;
-  --ink:#eef0ea;
-  --ink-soft:#b0b7ac;
-  --on-ink:#1a1c1a;
-  --atlas:#c4922f;
-  --on-atlas:#231903;
-  --boreal:#3f9a72;
-  --on-boreal:#0b1d15;
-  --cobalt:#7d90e0;
-  --on-cobalt:#0e1735;
-  --leak:#ef7c61;
-  --leak-soft:#63301f;
-  --needed:#7f877c;
-  color-scheme:dark;
+html[data-theme=dark] {
+  color-scheme: dark;
+  --ground: #1a2326; --sheet: #273337; --well: #323f44; --line: #415157; --edge: #83949b;
+  --ink: #eef3f1; --ink-soft: #aebcc1; --on-ink: #14211f;
+  --leak: #ff8469; --leak-soft: #5d2a1f; --needed: #83949b;
+  --pcb: #0d1517; --under: #0f1618; --key: #33434a; --shade: rgb(0 0 0 / .5);
 }
 .figure{font-family:var(--font-sans);font-size:60px;line-height:0.9;font-weight:600;letter-spacing:-0.02em}
 .headline{font-family:var(--font-sans);font-size:36px;line-height:1.12;font-weight:600;letter-spacing:-0.012em}
@@ -82,7 +39,8 @@ html[data-theme="dark"] {
 body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.45 var(--font-sans);-webkit-font-smoothing:antialiased}
 .ls p,.ls h1,.ls h2,.ls h3,.ls ol,.ls ul,.ls dl,.ls dd{margin:0;padding:0}
 .ls ol,.ls ul{list-style:none}
-.ls{background:var(--ground);color:var(--ink)}
+/* A part that flies off the card must not make the page wider. */
+.ls{background:var(--ground);color:var(--ink);overflow-x:clip}
 .ls-soft{color:var(--ink-soft)}
 [data-lab=atlas]{--tint-o:.2;--lab:var(--atlas);--on-lab:var(--on-atlas);--tint:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='9'%3E%3Cpath d='M0 4.5Q7-2.5 14 4.5T28 4.5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E")}
 [data-lab=boreal]{--lab:var(--boreal);--on-lab:var(--on-boreal);--tint:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M0 8L7 1.5L14 8' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E")}
@@ -91,64 +49,79 @@ body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.45 var(-
 /* Button */
 .ls-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:40px;padding:0 14px;border:1px solid var(--edge);border-radius:var(--radius-2);background:var(--sheet);color:var(--ink);font-family:inherit;cursor:pointer;white-space:nowrap}
 .ls-btn:hover{border-color:var(--ink)}
-.ls-btn[data-kind=main]{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+/* A raised key that goes down under the finger. */
+.ls-btn[data-kind=main]{border:0;border-radius:10px;background:var(--ink);color:var(--on-ink);box-shadow:0 4px 0 color-mix(in oklab,var(--ink) 60%,#000);transition:transform .1s,box-shadow .1s}
+.ls-btn[data-kind=main]:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in oklab,var(--ink) 60%,#000)}
 .ls-btn[data-kind=icon]{width:40px;padding:0}
 .ls-btn[aria-pressed=true]{background:var(--well);border-color:var(--ink)}
 .ls-btn:disabled{color:var(--ink-soft);border-color:var(--line);background:none;cursor:default}
 .ls :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .ls-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 
-/* CaseTabs */
-.ls-tabs{display:flex;align-items:center;gap:var(--space-1);overflow-x:auto}
-.ls-tabs button{flex:none;min-height:36px;padding:0 12px;border:0;border-radius:var(--radius-2);background:none;color:var(--ink-soft);font-family:inherit;cursor:pointer}
+/* Header: name, what this is and quiet tools on one row, the cases on the next. Only "Run live" is loud. */
+.ls-bar{display:flex;flex-wrap:wrap;align-items:center;gap:9px 24px;min-height:60px;padding:10px 0 19px}
+.ls-bar>strong{font-size:27px;font-weight:800;font-stretch:125%;letter-spacing:-.04em}
+.ls .ls-tagline{flex:1 1 340px;font-size:15px;line-height:1.35;text-wrap:balance}
+.ls-bar-end{display:flex;align-items:center;gap:10px;margin-left:auto}
+.ls-bar-end>.ls-btn{min-height:44px;padding:0 18px}
+.ls-bar-end>.ls-btn:hover:not(:disabled){background:color-mix(in oklab,var(--ink) 84%,var(--ground))}
+.ls-bar-end>.ls-btn:disabled{background:var(--well)}
+.ls-tools{display:flex}
+.ls-tools .ls-btn{min-height:38px;padding:0 12px;border:0;border-radius:var(--radius-3);background:none;color:var(--ink-soft);font-weight:550;transition:background-color .15s}
+.ls-tools .ls-btn[data-kind=icon]{width:38px;padding:0}
+.ls-tools .ls-btn:hover:not(:disabled),.ls-tools .ls-btn[aria-pressed=true]{background:var(--sheet);color:var(--ink)}
+.ls-cases{display:flex;flex:1 0 100%;align-items:center;gap:var(--space-4);min-width:0}
+.ls-tabs{position:relative;display:flex;flex:1;align-items:center;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.ls-tabs>*{flex:none}
+.ls-tabs>.ls-soft{margin:0 6px}
+.ls-tabs button{min-height:36px;padding:0 12px;border:0;border-radius:var(--radius-3);background:none;color:var(--ink-soft);font-family:inherit;font-weight:550;cursor:pointer}
 .ls-tabs button:hover{color:var(--ink)}
-.ls-tabs button[aria-current]{background:var(--well);color:var(--ink)}
+.ls-tabs button[aria-current]{background:var(--sheet);color:var(--ink)}
+/* A thin line between two stories. Its name is for screen readers. */
+.ls-group{width:1px;height:18px;margin:0 var(--space-3);background:var(--edge);opacity:.6}
+.ls-group:first-child{display:none}
+.ls-src{display:inline-flex;align-items:center;gap:var(--space-2)}
+.ls-src::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--edge)}
+.ls-src[data-on]::before{background:var(--leak)}
 
 /* LabMark */
 .ls-mark{display:inline-grid;place-items:center;width:20px;height:20px;flex:none;border-radius:var(--radius-1);background:var(--lab);color:var(--on-lab);font-size:15px;font-weight:600;line-height:1}
-.ls-lab{display:inline-flex;align-items:center;gap:6px}
 
 /* Envelope */
-.ls-env{position:relative;display:grid;grid-template-rows:auto 1fr;gap:10px;min-width:0;padding:10px;border-radius:var(--radius-2);background:var(--lab);color:var(--on-lab);isolation:isolate;transition:opacity .25s}
+.ls-env{position:relative;display:grid;grid-template-rows:auto 1fr;gap:10px;min-width:0;padding:10px;border-radius:var(--radius-2);background:var(--lab);color:var(--on-lab);isolation:isolate}
 .ls-env::before{content:"";position:absolute;inset:0;z-index:-1;background:currentColor;opacity:var(--tint-o,.28);-webkit-mask:var(--tint);mask:var(--tint)}
 .ls-env-window{padding:8px var(--space-3) 9px;border-radius:var(--radius-1);background:var(--sheet);color:var(--ink)}
 .ls-env-window header{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-2)}
-.ls-env-private{display:flex;align-items:flex-end;min-height:72px}
 .ls-env-seal{padding:2px 8px;border-radius:var(--radius-1);background:var(--lab)}
 .ls-env-note{align-self:stretch;width:100%;padding:8px var(--space-3);border-radius:var(--radius-1);background:var(--sheet);color:var(--ink)}
 .ls-env-note strong{display:block;margin-top:4px;font-weight:600}
 .ls-env textarea{display:block;width:100%;min-height:112px;height:100%;padding:8px var(--space-3);border:1px solid var(--edge);border-radius:var(--radius-1);background:var(--sheet);color:var(--ink);font-family:inherit;font-size:16px;line-height:1.35;resize:vertical}
-.ls-env-private:has(textarea){align-items:stretch}
-.ls-env[data-state=skipped]{background:var(--well);color:var(--ink)}
-.ls-env[data-state=skipped]::before{opacity:.12}
-.ls-env[data-state=skipped] .ls-env-seal{background:var(--well)}
-.ls-env[data-state=speaking]{outline:3px solid var(--ink);outline-offset:3px}
-
-/* Slip: one message */
-.ls-slip{display:inline-block;padding:5px 11px 6px;border:1px solid var(--ink);border-radius:var(--radius-2);background:var(--sheet);color:var(--ink);text-align:center;line-height:1.2}
-
-/* Stage: three envelopes, nobody in the middle */
-.ls-stage{position:relative;height:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;column-gap:12%;row-gap:62px}
-.ls-stage>svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-.ls-stage line{stroke:var(--edge);stroke-width:1.5;vector-effect:non-scaling-stroke}
-.ls-stage line[data-on]{stroke:var(--ink);stroke-width:3}
-.ls-stage .ls-env{z-index:1}
-.ls-stage [data-lab=boreal].ls-env{grid-column:1/-1;justify-self:center;width:44%}
-.ls-stage .ls-slip{position:absolute;z-index:2;top:50%;transform:translate(-50%,-50%);max-width:46%;animation:ls-in .25s}
 @keyframes ls-in{from{opacity:0}}
+.ls-new{animation:ls-in .3s}
+/* Num: every digit is a column of ten that slides to its place. */
+.ls-num{display:inline-flex;align-items:flex-start;height:1.2em;line-height:1.2em;overflow:clip;letter-spacing:-.03em}
+.ls-num i{font-style:normal;animation:ls-in .3s}
+.ls-num i::before{content:"0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";display:block;white-space:pre;text-align:center;transform:translateY(calc(var(--d)*-10%));transition:transform .55s cubic-bezier(.23,1,.32,1)}
 
 /* SlotStrip */
 .ls-strip{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:3px}
 .ls-strip>*{min-width:0}
 .ls-tick{text-align:center;color:var(--ink-soft)}
-.ls-run{display:flex;flex-direction:column;justify-content:center;align-items:center;height:64px;padding:0 6px;border-radius:var(--radius-2);background:var(--lab);color:var(--on-lab);overflow:hidden;text-align:center}
-.ls-run[data-offer]{background:var(--sheet);color:var(--ink);box-shadow:inset 0 0 0 3px var(--lab)}
-.ls-free{height:64px;border-radius:var(--radius-2);background:var(--well)}
+/* The words of a run lie over its cells. */
+.ls-run{z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center;height:64px;padding:0 6px;color:var(--on-lab);overflow:hidden;text-align:center;animation:ls-in .35s}
+.ls-run[data-offer]{color:var(--ink)}
+/* A cell is empty, an outline (offered) or full (agreed). Cells of one run touch. */
+.ls-cell{height:64px;border:3px solid var(--well);border-radius:var(--radius-2);background:var(--well);transition:background-color .4s,border-color .4s,margin .3s}
+.ls-cell[data-lab]{border-color:var(--lab);background:var(--lab)}
+.ls-cell[data-offer]{background:var(--sheet)}
+.ls-cell[data-more]{margin-right:-4px;border-right-width:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.ls-cell[data-cont]{border-left-width:0;border-top-left-radius:0;border-bottom-left-radius:0}
 .ls-down{position:relative;display:grid;place-items:center;height:64px;color:var(--ink-soft)}
 .ls-down::before{content:"";position:absolute;inset:50% 0 auto;border-top:1px dashed var(--edge)}
-.ls-down[data-bridge]::before{inset:calc(50% - 2px) -3px auto;border-top:4px solid var(--bridge)}
+.ls-down[data-bridge]::before{inset:calc(50% - 2px) -3px auto;border-top:4px solid var(--lab);animation:ls-bridge .4s cubic-bezier(.23,1,.32,1)}
+@keyframes ls-bridge{from{transform:scaleX(0)}}
 .ls-down span{position:relative;padding:0 6px;background:var(--sheet)}
-.ls-strip[data-size=s] :is(.ls-run,.ls-free,.ls-down){height:34px}
+.ls-strip[data-size=s] :is(.ls-run,.ls-cell,.ls-down){height:34px}
 .ls-strip[data-size=s] .ls-run small{display:none}
 .ls-strip[data-size=s] .ls-down:not([data-bridge])::before{display:none}
 .ls-strip[data-size=s] .ls-down span{padding:0}
@@ -160,23 +133,16 @@ body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.45 var(-
 .ls-deal i[data-full]{width:53px}
 .ls-ladder{min-height:calc(var(--rows)*35px)}
 .ls-ladder li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;align-items:center;gap:var(--space-3);min-height:35px;border-top:1px solid var(--line)}
+.ls-ladder li{transition:color .3s}
+.ls-ladder li i{transition:background-color .4s,color .4s}
 .ls-ladder li[data-state=later]{color:var(--ink-soft)}
-.ls-ladder li:not([data-state=agreed]) i{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--lab)}
+.ls-ladder li:not([data-state=agreed]) i{background-color:transparent;color:var(--ink)}
+.ls-ladder li i{box-shadow:inset 0 0 0 2px var(--lab)}
 .ls-ladder li[data-state=agreed]{font-weight:600}
-
-/* StepBar */
-.ls-steps{font-variant-numeric:tabular-nums;display:grid;grid-template-columns:auto auto minmax(60px,1fr) auto;align-items:center;gap:var(--space-2)}
-.ls-steps input{appearance:none;width:100%;height:40px;margin:0;background:none;cursor:pointer;accent-color:var(--ink)}
-.ls-steps input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--ink) var(--p,100%),var(--well) var(--p,100%))}
-.ls-steps input::-moz-range-track{height:4px;border-radius:2px;background:var(--well)}
-.ls-steps input::-moz-range-progress{height:4px;border-radius:2px;background:var(--ink)}
-.ls-steps input::-webkit-slider-thumb{appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:var(--ink)}
-.ls-steps input::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--ink)}
-
 /* FactGrid */
 .ls-facts{display:grid;grid-template-columns:20px repeat(var(--singles,5),minmax(0,18px)) 6px repeat(var(--pairs,10),minmax(0,18px));gap:4px;align-items:center}
 .ls-facts>.small{white-space:nowrap}
-.ls-facts u{position:relative;aspect-ratio:1;border-radius:var(--radius-1);text-decoration:none}
+.ls-facts u{transition:background-color .4s,box-shadow .4s;position:relative;aspect-ratio:1;border-radius:var(--radius-1);text-decoration:none}
 .ls-facts u[data-f]{box-shadow:inset 0 0 0 1px var(--edge)}
 .ls-facts u[data-f=needed]{background:var(--needed);box-shadow:none}
 .ls-facts u[data-f=leak]{background:var(--leak);box-shadow:none}
@@ -211,31 +177,9 @@ body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.45 var(-
 .ls-empty{display:grid;gap:10px;justify-items:start;color:var(--ink-soft)}
 
 /* Page */
-.ls-page{max-width:1360px;margin:0 auto;padding:0 max(28px,env(safe-area-inset-right)) var(--space-6) max(28px,env(safe-area-inset-left))}
-.ls-bar{display:flex;align-items:center;gap:var(--space-2) var(--space-4);min-height:64px;flex-wrap:wrap}
-.ls-bar .ls-tabs{flex:1}
-.ls-bar-end{display:flex;align-items:center;gap:var(--space-2)}
-.ls-lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);align-items:center;gap:var(--space-5);min-height:140px;padding:2px 0 16px}
-.ls-lead h1+p{margin-top:8px}
-/* ScoreBars */
-.ls-scores{display:grid;gap:4px}
-.ls-scores>div{min-height:25px;line-height:25px;display:grid;grid-template-columns:86px 142px minmax(0,1fr) 24px;align-items:center;gap:var(--space-2)}
-.ls-scores .label{line-height:25px}
-.ls-scores b{text-align:right}
-.ls-scores-bar{height:12px;border-radius:var(--radius-1);background:var(--well)}
-.ls-scores i{display:block;min-width:2px;height:100%;border-radius:var(--radius-1);background:var(--edge)}
-.ls-scores [data-mode=leastsaid] i{background:var(--ink)}
-.ls-lead h1 span{display:block;text-wrap:balance}
-.ls-source{display:inline-flex;align-items:center;gap:var(--space-3)}
-.ls-top{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);gap:var(--space-5)}
-.ls-plan{display:grid;align-content:space-between;gap:12px;padding:16px 24px 14px;border-radius:var(--radius-3);background:var(--sheet)}
-.ls-plan .ls-before{display:grid;gap:6px}
-.ls-cap{min-height:1.45em}
+.ls-page{max-width:1536px;margin:0 auto;padding:0 max(28px,env(safe-area-inset-right)) var(--space-6) max(28px,env(safe-area-inset-left))}
 .ls-h2{margin:var(--space-6) 0 6px!important}
 @media(max-width:1000px){
-.ls-bar{padding-top:10px}.ls-bar .ls-tabs{order:3;flex:1 0 100%}.ls-bar-end{margin-left:auto}
-.ls-top,.ls-lead{grid-template-columns:minmax(0,1fr)}
-.ls-lead{gap:18px;min-height:0}
 .ls-compare{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ls-compare>*{padding:12px 14px 20px 0;border:0}
 .ls-compare>.ls-ours{padding:12px 14px 16px;margin:0 0 12px;border-radius:var(--radius-3)!important}
@@ -248,16 +192,9 @@ body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.45 var(-
 @media(max-width:600px){
 .ls-page{padding-left:16px;padding-right:16px}
 .ls-page .headline{font-size:28px}
-.ls-src,#ls-edit span{display:none}
-#ls-edit{width:40px;padding:0}
-.ls-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:10px;height:auto}
-.ls-stage>svg,.ls-stage>.ls-slip{display:none}
-.ls-stage [data-lab=boreal].ls-env{width:100%}
-.ls-env-private{min-height:44px}
-.ls-plan{padding:16px 14px}
+.ls-src{display:none}
 .ls-run{padding:0 2px}.ls-run small{display:none}
 .ls-ladder{min-height:calc(var(--rows)*68px)}.ls-ladder li{grid-template-columns:auto 1fr;gap:4px 12px;padding:8px 0}.ls-ladder li>:last-child{grid-column:1/-1}
-.ls-steps{grid-template-columns:auto auto 1fr}.ls-steps input{grid-column:1/-1;grid-row:2}
 .ls-compare{grid-template-columns:minmax(0,1fr)}
 .ls-compare>.ls-head{display:none}
 .ls-compare>*{padding:10px 0}
@@ -265,61 +202,32 @@ body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.45 var(-
 .ls-compare .ls-who{display:block;margin-bottom:8px}
 }
 @media(pointer:coarse){.ls-btn,.ls-tabs button{min-height:44px}}
-@media(prefers-reduced-motion:reduce){.ls *,.ls{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.ls *,.ls ::before,.ls{animation:none!important;transition:none!important}}
 
 /* -- app -- */
 button, select, input, textarea { font: inherit; }
-/* Six cases do not fit beside the buttons, so the tabs get their own row at every width. */
-.ls-bar { padding-top: 10px; }
-.ls-bar .ls-tabs { order: 3; flex: 1 0 100%; scrollbar-width: none; }
-.ls-bar-end { margin-left: auto; }
-/* Open envelopes make the stage tall: keep the schedule and its buttons in view. */
-.ls-plan { position: sticky; top: var(--space-3); align-self: start; }
 .ls-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ls-notice { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: 8px 8px 8px var(--space-4); border-radius: var(--radius-3); background: var(--sheet); }
-.ls-count { display: grid; gap: 10px; }
 .ls-foot { display: grid; gap: 8px; max-width: 90ch; margin-top: var(--space-6); color: var(--ink-soft); }
 
 /* -- first screen -- */
-.ls-tagline{padding:5px 0 8px}
-.ls-group{flex:none;padding:0 2px 0 var(--space-3);color:var(--ink-soft)}
-.ls-group:first-child{padding-left:0}
-.ls-tabs>*{flex:none}
-.ls-bar .ls-tabs{position:relative}
 .ls-notice-end{display:flex;flex-wrap:wrap;gap:var(--space-2);flex:none}
 .ls h1[tabindex]{outline:none}
 .ls-steady{display:grid}
 .ls-steady>*{grid-area:1/1}
 .ls-steady>[aria-hidden]{visibility:hidden}
-.ls-lead .ls-quote{margin-top:6px}
 .ls-env-window header{flex-wrap:wrap;gap:0 var(--space-2)}
-/* The quiet middle of the triangle. Two short lines fit between the slips on its edges. */
-.ls-p2p{position:absolute;z-index:0;top:50%;left:50%;display:grid;justify-items:center;transform:translate(-50%,-50%);line-height:1.2!important;white-space:nowrap}
-.ls-p2p>[aria-hidden]{display:none}
-.ls-p2p[data-covered]{visibility:hidden}
-.ls-stage .ls-slip{width:max-content;text-wrap:balance}
-@media(min-width:601px){
-.ls-stage .ls-slip[data-side]{max-width:24%}
-/* Open notes need width, not a triangle: one wide envelope above two, each as tall as its text. */
-.ls-stage[data-open]{height:auto;grid-template-rows:auto auto auto;align-content:start;gap:10px}
-.ls-stage[data-open]>svg,.ls-stage[data-open]>.ls-p2p{display:none}
-.ls-stage[data-open] [data-lab=boreal].ls-env{width:100%}
-.ls-stage[data-open] [data-lab=boreal].ls-env,.ls-stage[data-open]>.ls-slip{grid-row:1}
-.ls-stage[data-open]>.ls-slip{grid-row:2;grid-column:1/-1;position:static;transform:none;justify-self:center;max-width:100%}
-.ls-stage[data-open] :is([data-lab=atlas],[data-lab=cobalt]).ls-env{grid-row:3}
-}
-@media(min-width:1001px) and (max-width:1180px){.ls-p2p{display:none}}
-.ls-words{display:none}
-.ls-why{margin-top:var(--space-1)!important;padding-top:var(--space-1)!important;border-top:1px solid var(--line)}
 @media(max-width:600px){
-.ls-p2p{position:static;display:block;transform:none;text-align:center;visibility:visible!important}
-.ls-p2p>[aria-hidden]{display:inline}
-.ls-words{display:block}
-.ls-bar-end{flex-wrap:wrap;gap:6px}
-.ls-bar-end .ls-btn:not([data-kind=icon],#ls-edit){padding:0 10px}
-.ls-tagline{padding-top:10px}
+/* Name and the main button first, the quiet tools on a row of their own. */
+.ls-bar-end{display:contents}
+.ls-bar-end>.ls-btn{margin-left:auto}
+.ls .ls-tagline{order:1;flex-basis:100%}
+.ls-tools{order:2;flex:1 0 100%;justify-content:space-between}
+.ls-tools .ls-btn:not([data-kind=icon]){padding:0 clamp(5px,2.2vw,12px)}
+.ls-cases{order:3}
 .ls-notice{display:grid;padding:10px 12px}
 }
+@media(max-width:360px){.ls-tools .ls-btn:not([data-kind=icon]) svg{display:none}}
 
 /* -- editor -- */
 .ls-edit{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4);padding:8px 0 20px}
@@ -356,12 +264,7 @@ button, select, input, textarea { font: inherit; }
 /* -- plan -- */
 .ls-env-note { overflow-wrap: anywhere; }
 .ls-env-note :is(p + p, strong + p) { margin-top: var(--space-2); }
-/* Between the two bottom envelopes the gap is narrow, so the slip wraps and never covers a note. */
-.ls-stage .ls-slip[data-low] { top: 78%; max-width: calc(12% + 20px); padding: 5px 4px 6px; }
 .ls-run > .label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
-.ls-plan-deal { display: grid; gap: 12px; }
-.ls-plan-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-3); }
-.ls-plan .ls-plan-head { margin-bottom: 6px; }
 .ls-more { grid-column: 1 / -1; }
 @media (min-width: 601px) {
   .ls-ladder:has(i[data-full] + i[data-full] + i[data-full]) li { grid-template-columns: 168px minmax(0, 1fr) auto; }
@@ -370,7 +273,7 @@ button, select, input, textarea { font: inherit; }
 /* -- compare -- */
 .ls-head p{text-wrap:balance}
 .ls-row p{margin:4px 0 12px!important}
-.ls-facts-n{display:grid;align-self:end;justify-items:center;color:var(--ink-soft);font-size:12px;line-height:1.05;font-variant-numeric:tabular-nums}
+.ls-facts-n{display:grid;align-self:end;justify-items:center;color:var(--ink-soft);font-size:12px;line-height:1.05}
 .ls-same{margin-top:10px!important}
 .ls-now{display:grid;gap:4px;margin-bottom:var(--space-3);padding-bottom:var(--space-3);border-bottom:1px solid var(--line)}
 .ls-now progress{appearance:none;width:100%;height:4px;border:0;border-radius:2px;overflow:hidden;background:var(--well)}

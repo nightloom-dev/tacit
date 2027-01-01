@@ -1,15 +1,13 @@
-import type { CSSProperties } from 'react'
-import { caption, ladder, slip, slotText } from '../lib/core/explain.ts'
+import { useState, type CSSProperties, type PointerEvent } from 'react'
+import { ladder } from '../lib/core/explain.ts'
 import { derive } from '../lib/core/protocol.ts'
 import { cellKey } from '../lib/core/rules.ts'
-import type { PhaseResult } from '../lib/core/session.ts'
 import { tiers } from '../lib/core/tiers.ts'
 import type { LabId, Msg, Profile, PublicState, Schedule } from '../lib/core/types.ts'
-import { ownersOf, Strip } from './Strip.tsx'
-import { Button, labKey, Steady } from './ui.tsx'
+import { labKey } from './ui.tsx'
 
 /** What lies on the table after the last message of `log`. Labs in `offered` have not said yes to it. */
-function table(pub: PublicState, log: readonly Msg[]): { schedule: Schedule; offered: LabId[] } {
+export function table(pub: PublicState, log: readonly Msg[]): { schedule: Schedule; offered: LabId[] } {
   const { agreed, current, proposal, tier } = derive(pub, log)
   const last = log.at(-1)
   if (agreed && current) return { schedule: current.schedule, offered: [] }
@@ -31,7 +29,7 @@ function table(pub: PublicState, log: readonly Msg[]): { schedule: Schedule; off
   return { schedule: {}, offered: [] }
 }
 
-const Glyph = ({ pub, profile }: { pub: PublicState; profile: Profile }) => (
+export const Glyph = ({ pub, profile }: { pub: PublicState; profile: Profile }) => (
   <span
     className="ls-deal"
     role="img"
@@ -49,7 +47,7 @@ const Glyph = ({ pub, profile }: { pub: PublicState; profile: Profile }) => (
 )
 
 /** `rows` is the most this negotiation ever shows, so the player below never moves. */
-function Ladder({ pub, log, rows }: { pub: PublicState; log: readonly Msg[]; rows: number }) {
+export function Ladder({ pub, log, rows }: { pub: PublicState; log: readonly Msg[]; rows: number }) {
   const { rungs, hidden } = ladder(pub, log)
   const owed = pub.labs.reduce((sum, l) => sum + pub.shortfall[l], 0)
   return (
@@ -75,105 +73,37 @@ function Ladder({ pub, log, rows }: { pub: PublicState; log: readonly Msg[]; row
   )
 }
 
-export const NO_CHANGE = 'The private change didn’t touch the deal, so nobody had to speak.'
+/** Room for half of the knob at each end, in pixels, as in the stylesheet. */
+const KNOB = 20
 
-interface PlanProps {
-  pub: PublicState
-  result: PhaseResult
-  /** The deal that stood before this phase. Missing in the first one, which starts from the bookings. */
-  before?: Schedule
-  /** One line on why the final deal looks like this. */
-  why?: string
-  /** How many messages of the whole log are visible. */
-  step: number
-  playing: boolean
-  onStep: (step: number) => void
-  onPlay: () => void
-}
-
-export function Plan({ pub, result, before, why, step, playing, onStep, onPlay }: PlanProps) {
-  const { log, from } = result.leastsaid
-  const seen = log.slice(0, step)
-  const { schedule, offered } = table(pub, seen)
-  const count = log.length - from
-  const at = step - from
-  const moments = Array.from({ length: count }, (_, i) => log.slice(0, from + i + 1))
-  const rows = Math.max(...[log, ...moments].map((l) => ladder(pub, l).rungs.length))
-  const longest = moments.map((l) => caption(pub, l)).reduce((a, b) => (b.length > a.length ? b : a), '')
-  const said = slip(pub, seen)
-
+/** The native slider does the work. The drawn knob follows the hand, then glides to the nearest message. */
+export function Scrub({ at, count, onStep }: { at: number; count: number; onStep: (n: number) => void }) {
+  const [held, setHeld] = useState<number | null>(null)
+  const follow = (e: PointerEvent<HTMLInputElement>) => {
+    if (!e.buttons) return
+    const { left, width } = e.currentTarget.getBoundingClientRect()
+    setHeld(Math.min(1, Math.max(0, (e.clientX - left - KNOB / 2) / (width - KNOB))))
+  }
+  const release = () => setHeld(null)
+  const rest = count > 1 ? (at - 1) / (count - 1) : 1
   return (
-    <section className="ls-plan" aria-label="Schedule">
-      <div className="ls-plan-deal">
-        <div className="ls-before">
-          <span className="small ls-soft">
-            {before
-              ? 'Agreed before the change'
-              : `Booked before${pub.offline.length > 0 ? ` ${slotText(pub.offline)} went down` : ''}`}
-          </span>
-          {before ? (
-            <Strip pub={pub} owners={ownersOf(pub, before)} size="s" />
-          ) : (
-            <Strip pub={pub} owners={pub.baseline} down={[]} size="s" />
-          )}
-        </div>
-        <div>
-          <span className="label">{derive(pub, seen).agreed ? 'Agreed now' : 'On the table'}</span>
-          <Strip pub={pub} owners={ownersOf(pub, schedule)} offered={offered} ticks ran />
-        </div>
-        <div>
-          <p className="ls-plan-head">
-            <span className="label">Fairest first</span>
-            <span className="small ls-soft">
-              Order: most labs served → most full runs → most owed time paid back
-            </span>
-          </p>
-          <Ladder pub={pub} log={seen} rows={rows} />
-          {why && (
-            // Keeps its room during a replay, but does not give the ending away.
-            <p className="ls-why small" style={{ visibility: step < log.length ? 'hidden' : undefined }}>
-              {why}
-            </p>
-          )}
-        </div>
-      </div>
-      <div>
-        {said && count > 0 && (
-          <p className="ls-words label">
-            {said.from}: “{said.text}”
-          </p>
-        )}
-        <p className="ls-cap" aria-live="polite">
-          {count === 0 && from > 0 ? NO_CHANGE : <Steady longest={longest}>{caption(pub, seen)}</Steady>}
-        </p>
-        {count > 0 && (
-          <div className="ls-steps">
-            <Button kind="main" icon={playing ? 'pause' : 'play'} onClick={onPlay}>
-              {playing ? 'Pause' : 'Replay'}
-            </Button>
-            <span>
-              <Button kind="icon" icon="prev" disabled={at < 2} onClick={() => onStep(step - 1)}>
-                Previous message
-              </Button>{' '}
-              <Button kind="icon" icon="next" disabled={at >= count} onClick={() => onStep(step + 1)}>
-                Next message
-              </Button>
-            </span>
-            <input
-              type="range"
-              aria-label="Message"
-              min={1}
-              max={count}
-              value={at}
-              onChange={(e) => onStep(from + e.target.valueAsNumber)}
-              style={{ '--p': `${count > 1 ? ((at - 1) / (count - 1)) * 100 : 100}%` } as CSSProperties}
-            />
-            <span className="small ls-soft">
-              Message {at} of {count}
-            </span>
-          </div>
-        )}
-      </div>
-    </section>
+    <span className="ls-scrub" data-held={held !== null || undefined} style={{ '--at': held ?? rest } as CSSProperties}>
+      <input
+        type="range"
+        aria-label="Message"
+        min={1}
+        max={count}
+        value={at}
+        onChange={(e) => onStep(e.target.valueAsNumber)}
+        onPointerDown={follow}
+        onPointerMove={follow}
+        onPointerUp={release}
+        onPointerCancel={release}
+        onLostPointerCapture={release}
+      />
+      <b />
+    </span>
   )
 }
+
+export const NO_CHANGE = 'The private change didn’t touch the deal, so nobody had to speak.'

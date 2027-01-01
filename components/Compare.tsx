@@ -9,9 +9,9 @@ import type { PhaseResult } from '../lib/core/session.ts'
 import type { LabId, PublicState, Rules, Schedule } from '../lib/core/types.ts'
 import { FactGrid, FactKey } from './FactGrid.tsx'
 import { NO_CHANGE } from './Plan.tsx'
-import { MODES, type FactsByMode, type Mode } from './ScoreBars.tsx'
+import { MODES, type FactsByMode, type Mode } from './modes.ts'
 import { Strip, ownersOf } from './Strip.tsx'
-import { Button, LabMark } from './ui.tsx'
+import { Button, LabMark, Num } from './ui.tsx'
 
 const HOW: Record<Mode, string> = {
   chat: 'Three AI agents talk it over.',
@@ -339,7 +339,7 @@ export function Compare({
           {log.length > from ? (
             <div className="ls-now">
               <p className="small ls-soft">
-                Message {step - from} of {log.length - from}
+                Message <Num value={step - from} /> of {log.length - from}
               </p>
               <progress aria-hidden max={log.length - from} value={step - from} />
               <p>{caption(pub, log.slice(0, step))}</p>
@@ -373,7 +373,9 @@ export function Compare({
           return (
             <>
               <div className="ls-score">
-                <span className="figure">{f.extra}</span>
+                <span className="figure">
+                  <Num value={f.extra} />
+                </span>
                 {talking && mode === 'leastsaid' && <span className="small ls-soft">so far</span>}
               </div>
               <FactGrid pub={pub} facts={f} said={mode === 'chat' ? 'the eavesdropper got it right' : undefined} />

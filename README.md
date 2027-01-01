@@ -2,9 +2,9 @@
 
 *Three labs. One GPU. Private notes. A fair deal without showing them.*
 
-> **Live demo:** _coming before submission_ · **Demo video:** _coming before submission_
+> **Live demo:** https://tacit-gpu.vercel.app · **Demo video:** _coming before submission_
 
-![Tacit during the checkpoint failure: Boreal withdraws slots 3 and 5, Atlas says no, and Cobalt is never asked](docs/img/hero-act2.png)
+![The GPU drawn as a graphics card with six slots, during the checkpoint failure: Atlas says no to Boreal’s offer, so Cobalt is never asked](docs/img/hero-act2.png)
 
 We told three AI agents to keep their reasons confidential while sharing a single GPU. They listened, kept every reason secret, and still gave away **16 of 35** private facts about their schedules. **Tacit** reached the exact same fair deal while giving away **0** extra facts beyond the schedule itself.¹
 
@@ -129,6 +129,7 @@ npm run record              # regenerates fixtures/
 | Claude Sonnet 5.6 (`claude-sonnet-5-6`) via Anthropic API | Commercial API |
 | Next.js 16, React 19, Zod 4 | MIT |
 | Anthropic TypeScript SDK, TypeScript | Apache-2.0 |
-| Sofia Sans | SIL OFL 1.1 |
+| Mona Sans | SIL OFL 1.1 |
+| Pictures of the card, fans, cables and envelopes | Our own renders, MIT |
 
 Scenario premise and base numbers come from the HackOrbit 2027 Problem 05 brief. Licensed under the [MIT License](./LICENSE).

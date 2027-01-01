@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
-import { Sofia_Sans } from 'next/font/google'
+import { Mona_Sans } from 'next/font/google'
 import './globals.css'
 
-const sofia = Sofia_Sans({ subsets: ['latin', 'cyrillic'], weight: ['400', '600'], variable: '--font-sofia' })
+const mona = Mona_Sans({ subsets: ['latin'], axes: ['wdth'], variable: '--font-mona' })
 
 const title = 'Tacit: three labs share one GPU without showing their private notes'
 const description =
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // A saved theme adds `data-theme` in the browser, which the server cannot know about.
-    <html lang="en" className={sofia.variable} suppressHydrationWarning>
+    <html lang="en" className={mona.variable} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   )
