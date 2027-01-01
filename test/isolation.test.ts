@@ -3,6 +3,7 @@ import { test } from 'node:test'
 import { runChatPhase, structuredWires } from '../lib/chat.ts'
 import type { CompileResult, Wire } from '../lib/contract.ts'
 import { runPhases } from '../lib/core/session.ts'
+import { chatScenario, compileScenario } from '../lib/live.ts'
 import { auditWire, chatTurn, compileNote } from '../lib/llm/tasks.ts'
 import { SCENARIOS } from '../lib/scenarios.ts'
 
@@ -69,4 +70,38 @@ test('a note reaches only the prompts of its own lab, and never the auditor or t
     assert.deepEqual(found(), [], `audit prompt, ${wire.mode}`)
   }
   assert.ok(!canaries.some((c) => JSON.stringify(results[0].leastsaid).includes(c)), 'protocol log')
+})
+
+test('a live run sends each lab only its own note and updates', async (t) => {
+  const marked = {
+    ...scenario,
+    notes: Object.fromEntries(pub.labs.map((l) => [l, `${scenario.notes[l]} ${canary(l)}-NOTE`])),
+    // Every lab gets an update, the last phase too, so a mix-up of labs or phases cannot hide.
+    phases: [0, 1].map((i) => ({
+      ...scenario.phases[0],
+      updates: Object.fromEntries(pub.labs.map((l) => [l, `${canary(l)}-UPDATE${i}`])),
+    })),
+  }
+  const seen: string[] = []
+  t.mock.method(globalThis, 'fetch', async (path: any, init: any) => {
+    const body = JSON.parse(init.body)
+    const { lab, updates } = body.self ?? body
+    assert.deepEqual(canaries.filter((c) => init.body.includes(c)), [canary(lab)], `${path} for ${lab}`)
+    assert.ok(init.body.includes(`${canary(lab)}-NOTE`))
+    seen.push(`${path} ${lab} ${updates.length}`)
+    if (path === '/api/chat-turn') {
+      assert.equal(updates.length, body.phase + 1, 'an update from a later phase was sent early')
+      return Response.json({ message: 'This works for us.', vote: { Atlas: [1, 2], Boreal: [3, 5], Cobalt: [6] } })
+    }
+    return Response.json({ eligible: [1], maxGap: 0, explanation: lab, unsupported: [] })
+  })
+
+  const { signal } = new AbortController()
+  const compiled = await compileScenario(marked, signal)
+  for (const phase of compiled) for (const lab of pub.labs) assert.equal(phase[lab].explanation, lab)
+  await chatScenario(marked, signal, () => {})
+  const expected = ['/api/compile', '/api/chat-turn'].flatMap((path) =>
+    pub.labs.flatMap((lab) => [1, 2].map((updates) => `${path} ${lab} ${updates}`)),
+  )
+  assert.deepEqual(seen.sort(), expected.sort())
 })

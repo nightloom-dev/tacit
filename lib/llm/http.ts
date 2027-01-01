@@ -1,16 +1,16 @@
 import { z } from 'zod'
 import type { ApiError } from '../contract.ts'
-import { LlmError } from './client.ts'
+import { LlmError, requestSignal } from './client.ts'
 
 const MAX_BODY_BYTES = 128 * 1024
-/** A live comparison takes about 40 requests. */
-const MAX_REQUESTS = 200
+/** A live comparison takes about 40 requests, so this is two full runs and some spare. */
+const MAX_REQUESTS = 90
 const WINDOW_MS = 10 * 60_000
 
 const STATUS = { 'bad-request': 400, 'rate-limited': 429, 'llm-failed': 502, 'not-configured': 503 } as const
 
-const fail = (error: ApiError['error'], detail?: string) =>
-  Response.json({ error, detail } satisfies ApiError, { status: STATUS[error] })
+const fail = (error: ApiError['error'], detail?: string, status: number = STATUS[error]) =>
+  Response.json({ error, detail } satisfies ApiError, { status })
 
 // ponytail: best effort. On serverless every instance counts on its own, and outside a trusted proxy the
 // header can be faked. The spending limit at the provider is the real protection.
@@ -44,12 +44,34 @@ async function readBody(req: Request): Promise<string | null> {
   return Buffer.concat(chunks).toString('utf8')
 }
 
-/** Turns a task into a POST handler: limit, parse, run, map errors. */
+/**
+ * Keeps other websites from spending our budget through a visitor's browser. Old browsers send no
+ * Sec-Fetch-Site, but for them a JSON content type forces a CORS preflight, which these routes never pass.
+ */
+function foreign(req: Request): Response | null {
+  if (req.headers.get('sec-fetch-site') === 'cross-site')
+    return fail('bad-request', 'cross-site requests are not allowed', 403)
+  const type = req.headers.get('content-type')?.split(';')[0].trim().toLowerCase()
+  return type === 'application/json' ? null : fail('bad-request', 'content-type must be application/json', 415)
+}
+
+/** Nobody reads this answer: the client has already hung up. */
+const hungUp = () => new Response(null, { status: 499 })
+
+/** Turns a task into a POST handler: check the origin, limit, parse, run, map errors. */
 export const route =
   <S extends z.ZodType>(schema: S, task: (body: z.output<S>) => Promise<unknown>) =>
   async (req: Request): Promise<Response> => {
+    const refused = foreign(req)
+    if (refused) return refused
     if (limited(req)) return fail('rate-limited')
-    const text = await readBody(req)
+    let text: string | null
+    try {
+      text = await readBody(req)
+    } catch (error) {
+      if (req.signal.aborted) return hungUp()
+      throw error
+    }
     if (text === null) return fail('bad-request', 'body is too large')
     let json: unknown
     try {
@@ -63,8 +85,9 @@ export const route =
       return fail('bad-request', path.length ? `${path.join('.')}: ${message}` : message)
     }
     try {
-      return Response.json(await task(body.data))
+      return Response.json(await requestSignal.run(req.signal, () => task(body.data)))
     } catch (error) {
+      if (req.signal.aborted) return hungUp()
       if (error instanceof LlmError) return fail(error.code, error.message)
       throw error
     }

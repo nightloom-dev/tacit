@@ -9,7 +9,12 @@ const slot = z.literal([1, 2, 3, 4, 5, 6])
 const slots = z.array(slot).max(6)
 const labId = z.string().regex(/^[A-Za-z][A-Za-z0-9_-]{0,19}$/)
 const role = z.enum(['FULL', 'LIMITED', 'NONE'])
-const schedule = z.record(labId, slots)
+// The cap matters on its own: a body-sized map of made-up labs would be repeated in the prompt and billed.
+const schedule = z.record(labId, slots).refine((s) => Object.keys(s).length <= 3, 'at most 3 labs')
+
+/** Every lab a request mentions must be one of the three it declares. `null` is an unbooked slot. */
+const onlyPublic = (pub: { labs: string[] }, named: (string | null | undefined)[]) =>
+  named.every((lab) => lab == null || pub.labs.includes(lab))
 
 export const publicStateSchema = z
   .strictObject({
@@ -20,7 +25,10 @@ export const publicStateSchema = z
     offline: slots,
   })
   .refine((p) => new Set(p.labs).size === 3, 'labs must be unique')
-  .refine((p) => p.labs.every((l) => p.shortfall[l] !== undefined), 'every lab needs a shortfall')
+  .refine((p) => p.labs.every((l) => Object.hasOwn(p.shortfall, l)), 'every lab needs a shortfall')
+  .refine((p) => onlyPublic(p, Object.keys(p.shortfall)), 'shortfall names a lab that is not in public.labs')
+  .refine((p) => onlyPublic(p, p.baseline), 'baseline names a lab that is not in public.labs')
+  .refine((p) => onlyPublic(p, Object.values(p.used)), 'used names a lab that is not in public.labs')
   .refine((p) => p.offline.every((s) => p.used[`${s}`] === undefined), 'a used slot cannot be offline')
 
 const privateNotes = {
@@ -30,7 +38,9 @@ const privateNotes = {
 }
 
 // --- compile: one lab's words in, that lab's rules out ---
-export const compileRequestSchema = z.strictObject({ ...privateNotes, public: publicStateSchema })
+export const compileRequestSchema = z
+  .strictObject({ ...privateNotes, public: publicStateSchema })
+  .refine((r) => onlyPublic(r.public, [r.lab]), 'lab is not in public.labs')
 export const compileResultSchema = z.strictObject({
   eligible: slots,
   maxGap: z.literal([0, 1, 2, 3]).nullable(),
@@ -47,12 +57,18 @@ export const chatEntrySchema = z.strictObject({
   message: z.string().max(LIMITS.message),
   vote: schedule.nullable(),
 })
-export const chatTurnRequestSchema = z.strictObject({
-  self: z.strictObject(privateNotes),
-  public: publicStateSchema,
-  phase: z.number().int().min(0).max(3),
-  transcript: z.array(chatEntrySchema).max(LIMITS.transcript),
-})
+const labsInChat = (transcript: z.infer<typeof chatEntrySchema>[]) =>
+  transcript.flatMap((e) => [e.lab, ...Object.keys(e.vote ?? {})])
+
+export const chatTurnRequestSchema = z
+  .strictObject({
+    self: z.strictObject(privateNotes),
+    public: publicStateSchema,
+    phase: z.number().int().min(0).max(3),
+    transcript: z.array(chatEntrySchema).max(LIMITS.transcript),
+  })
+  .refine((r) => onlyPublic(r.public, [r.self.lab]), 'self.lab is not in public.labs')
+  .refine((r) => onlyPublic(r.public, labsInChat(r.transcript)), 'transcript names a lab that is not in public.labs')
 export const chatTurnSchema = z.strictObject({ message: z.string().max(LIMITS.message), vote: schedule.nullable() })
 
 // --- audit: an outsider reads one public wire ---
@@ -71,9 +87,22 @@ export const wireSchema = z.discriminatedUnion('mode', [
       .array(z.record(labId, z.strictObject({ LIMITED: z.array(slots).max(6), FULL: z.array(slots).max(15) })))
       .max(4),
   }),
+  // Tacit's channel. The name is part of the audit prompt, so changing it would invalidate every recording.
   z.strictObject({ mode: z.literal('leastsaid'), log: z.array(msgSchema).max(LIMITS.log) }),
 ])
-export const auditRequestSchema = z.strictObject({ public: publicStateSchema, wire: wireSchema })
+const labsOnWire = (wire: z.infer<typeof wireSchema>) => {
+  switch (wire.mode) {
+    case 'chat':
+      return labsInChat(wire.transcript)
+    case 'naive':
+      return wire.offers.flatMap((offer) => Object.keys(offer))
+    case 'leastsaid':
+      return wire.log.flatMap((m) => [m.agent, ...(m.type === 'PROPOSE' ? Object.keys(m.schedule) : [])])
+  }
+}
+export const auditRequestSchema = z
+  .strictObject({ public: publicStateSchema, wire: wireSchema })
+  .refine((r) => onlyPublic(r.public, labsOnWire(r.wire)), 'wire names a lab that is not in public.labs')
 
 const verdict = z.enum(['yes', 'no', 'unknown'])
 export const auditReportSchema = z.strictObject({
