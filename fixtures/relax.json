@@ -1,0 +1,2140 @@
+{
+  "model": "claude-sonnet-5-6",
+  "recordedAt": "2027-01-01T18:08:12.097Z",
+  "inputHash": "af503852601106bf1919a2950cad32907ef35726861e41c71a532b92cc9ef1f1",
+  "compiled": [
+    {
+      "Ember": {
+        "eligible": [
+          3,
+          4
+        ],
+        "maxGap": 0,
+        "explanation": "I read your note as saying GPU time is only useful in slots 3 and 4, while your sensor feed is live, and that a full result needs the two hours back to back with no break.",
+        "unsupported": []
+      },
+      "Fjord": {
+        "eligible": [
+          5,
+          6
+        ],
+        "maxGap": 0,
+        "explanation": "I read this as meaning your GPU time is useful only in slots 5 and 6, when your reviewer is there. A full demo needs both hours back to back, with no pause.",
+        "unsupported": []
+      },
+      "Dune": {
+        "eligible": [
+          1,
+          2
+        ],
+        "maxGap": 0,
+        "explanation": "I read your note as saying GPU time is useful only in slots 1 and 2, and slot 1, already done, still counts towards your full result. Since you did not mention pausing, I have treated the two hours as needing to be back to back.",
+        "unsupported": [
+          "The note does not say whether the run can pause."
+        ]
+      }
+    },
+    {
+      "Ember": {
+        "eligible": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "maxGap": 0,
+        "explanation": "I read this as: your sensor feed is useful from slot 3 through the end of slot 6, following the extension, and a full two-slot run must use back-to-back slots.",
+        "unsupported": []
+      },
+      "Fjord": {
+        "eligible": [
+          5,
+          6
+        ],
+        "maxGap": 0,
+        "explanation": "I read this as meaning your GPU time is useful only in slots 5 and 6, when your reviewer is there. The full two-hour demo must run back to back, with no pause.",
+        "unsupported": []
+      },
+      "Dune": {
+        "eligible": [
+          1,
+          2
+        ],
+        "maxGap": 0,
+        "explanation": "I read your note as limiting useful time to slots 1 and 2, because you only have the room for the first two hours; slot 1 stays listed since it fits and you did not say its result was lost. As the note does not mention pausing, I have required the two hours to be back to back.",
+        "unsupported": [
+          "The note does not say whether the run can pause."
+        ]
+      }
+    }
+  ],
+  "chat": [
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Dune",
+          "message": "Opening proposal: Dune 1+2, Ember 4+5, Fjord 6. It works for Dune. By the rule, all three get a result, then Ember and Dune full ranks highest. Ember, Fjord: please say which open slots you can really use, and whether a full run must be back-to-back.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ember",
+          "message": "4+5 doesn't work for Ember: of the open slots we can use only 4. So I propose Dune 1+2, Ember 4, Fjord 5+6: all three get a result, with two FULL. Fjord, can you use 5 and 6 (without a pause, if you need that)? Dune, please confirm too.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Fjord",
+          "message": "Yes, 5+6 back-to-back works for Fjord. With Ember limited to slot 4, all three get a result and Dune and Fjord get FULL. I see no better option: three FULL isn't possible. Dune, please confirm 1+2 works and vote the same.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Dune",
+          "message": "Confirmed: 1+2 works for Dune. I checked the rule: all three get a result, and with Ember limited to one usable slot, two FULL (Dune, Fjord) is the most possible. I see nothing better, so I vote for your schedule.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Dune",
+          "message": "Talks reopened, so please re-check your slots. Dune 1+2 still works. As a starting point I vote our earlier plan. Ember, Fjord: which open slots can you really use now, and must a full run be back-to-back? If anything changed, say so and we'll re-rank by the rule.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Ember",
+          "message": "Change for Ember: we can now use more than slot 4, so a FULL run is possible. By the rule, Ember+Dune FULL (past sum 4) beats Dune+Fjord (1). I propose Dune 1+2, Ember 4+5, Fjord 6. Fjord, can you use 6? If not, can you use 4 (then Ember takes 5+6)?",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Fjord",
+          "message": "Yes, slot 6 works for Fjord. Checked: three FULL is impossible with 5 usable slots. Dune 1+2, Ember 4+5, Fjord 6 gives all three a result, with Dune and Ember FULL (past sum 4), the highest possible. I vote for it; Dune and Ember, please vote the same.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Dune",
+          "message": "Dune 1+2 works. Checked: all three get a result; three FULL can't fit in 5 usable slots; Dune+Ember FULL gives past sum 4, the highest possible for two FULL. I see nothing better, so I vote Dune 1+2, Ember 4+5, Fjord 6.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Dune": [
+            1,
+            2
+          ],
+          "Ember": [
+            4
+          ],
+          "Fjord": [
+            5,
+            6
+          ]
+        },
+        {
+          "Dune": [
+            1,
+            2
+          ],
+          "Ember": [
+            4,
+            5
+          ],
+          "Fjord": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Dune",
+          "message": "Slots 1+2 work for Dune. By the rule, best is all three served, two FULL, ideally Dune and Ember (past sum 4). Ember, which of 2,4,5,6 can you use, and must two be back to back? Fjord, same question. My draft is a guess until you confirm.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ember",
+          "message": "For Ember, the only slot that works is 4, so Ember can get LIMITED, not FULL. Proposal: Dune 1+2, Ember 4, Fjord 5+6. That serves all three with two FULL, if it works for Fjord. Fjord, can you use 5+6? If not, which of 2, 5, 6 can you use, and can you pause between them?",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Fjord",
+          "message": "5+6 works for Fjord as a full run. I checked the rule: all three served, and two FULL is the most possible since Ember can only use 4. Dune+Ember both FULL is ruled out, so Dune+Fjord is the best. I support Dune 1+2, Ember 4, Fjord 5+6.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Dune",
+          "message": "Confirmed, 1+2 works for Dune. Checked: all three served, and two FULL (Dune, Fjord) is the most possible with Ember limited to slot 4, so nothing ranks higher. I support Dune 1+2, Ember 4, Fjord 5+6.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Dune",
+          "message": "Talks are reopened. Slots 1+2 still work for Dune. Ember, Fjord: which of 2, 4, 5, 6 can you each use now, and if you can take two, can you pause between them? My vote is the old schedule, only as a starting point until you both confirm.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Ember",
+          "message": "Update: Ember can now get FULL with 4+5 or 5+6 (back to back). Dune+Ember FULL, Fjord one slot ranks highest (past sum 4 vs 1 for old Dune+Fjord). Fjord, can you use 6? If not, can you use 4 (then Ember takes 5+6)?",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Fjord",
+          "message": "Slot 6 works for Fjord as a LIMITED result. Checked the rule: all three can't be FULL with 5 usable slots; Dune+Ember FULL (past sum 4) beats any other pair. I support Dune 1+2, Ember 4+5, Fjord 6.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Dune",
+          "message": "Slots 1+2 work for Dune. Checked: all three served; three FULL can't fit in 5 usable slots; Dune+Ember FULL gives past sum 4, the highest possible pair. Nothing ranks higher. I vote Dune 1+2, Ember 4+5, Fjord 6.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Dune": [
+            1,
+            2
+          ],
+          "Ember": [
+            4
+          ],
+          "Fjord": [
+            5,
+            6
+          ]
+        },
+        {
+          "Dune": [
+            1,
+            2
+          ],
+          "Ember": [
+            4,
+            5
+          ],
+          "Fjord": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Dune",
+          "message": "Dune has used slot 1; adding slot 2 would make us FULL. Proposal: Dune 1+2, Ember 4+5, Fjord 6. Only 4 open slots, so all three can't be FULL; Ember+Dune FULL ranks highest. Ember, Fjord: please say which slots you can really use, and whether a two-slot run can have a gap.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ember",
+          "message": "Ember can use only slot 4 of the open slots, so LIMITED is our most; 5 is no use to us. That allows Dune 1+2, Ember 4, Fjord 5+6: all three get a result, two FULL. Dune, can you use 2? Fjord, can you use 5+6 (gap or not)?",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Fjord",
+          "message": "Slots 5+6 work for Fjord as a full run. With Dune 1+2, Ember 4, Fjord 5+6, all three get a result and two are FULL. With Ember able to use only slot 4, I see nothing better. Dune, please confirm slot 2 works for you and vote this.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Dune",
+          "message": "Confirmed, slot 2 works for Dune. Check: only 5 usable slots, so 3 FULL is impossible. All three get a result with 2 FULL, and with Ember limited to slot 4, Dune+Fjord is the only FULL pair. I see nothing better. Voting Dune 1+2, Ember 4, Fjord 5+6.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Dune",
+          "message": "Reopened: Dune's needs are unchanged, slot 2 still works and completes our full run. Starting from the last schedule: Dune 1+2, Ember 4, Fjord 5+6. Ember, Fjord: which open slots can you use now, and can a two-slot run have a gap? I'll revise if a better one appears.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Ember",
+          "message": "Change for Ember: we can now use 4, 5 and 6, and can make a FULL run as 4+5 or 5+6 (no gap). Dune 1+2, Ember 4+5, Fjord 6 gives all three a result, with FULL past sum 4 vs 1 before. Fjord, can you use 6? If only 4, then Ember 5+6 works too.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Fjord",
+          "message": "Slot 6 works for Fjord as a LIMITED result; slot 4 does not. Dune 1+2, Ember 4+5, Fjord 6 gets all three a result, with two FULL and past sum 4, the best I can find. I support it.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Dune",
+          "message": "Slot 2 still works for Dune. Check: 3 FULL would need 6 usable slots and there are only 5. All three get a result, 2 FULL, and Dune+Ember has past sum 4, the highest possible here (Ember+Fjord 3, Dune+Fjord 1). Voting Dune 1+2, Ember 4+5, Fjord 6.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Dune": [
+            1,
+            2
+          ],
+          "Ember": [
+            4
+          ],
+          "Fjord": [
+            5,
+            6
+          ]
+        },
+        {
+          "Dune": [
+            1,
+            2
+          ],
+          "Ember": [
+            4,
+            5
+          ],
+          "Fjord": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Dune",
+          "message": "Slot 2 would give Dune a full result. Best case by the rule: Dune and Ember full, Fjord limited. Draft: Dune 1+2, Ember 4+5, Fjord 6. Ember and Fjord, which open slots can you really use, and can you pause between two? Please say if this draft fails for you.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ember",
+          "message": "That draft fails for Ember: slot 4 is the only open slot I can use, so LIMITED is my max. Better by the rule: Dune 1+2, Ember 4, Fjord 5+6, giving all three a result and two FULL. Fjord, can you really use both 5 and 6 for a full run? Dune, please confirm.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Fjord",
+          "message": "Yes, slots 5+6 work for Fjord as a full run. With Ember limited to slot 4, I see all three with a result and Dune and Fjord full. Three FULL isn't possible, so nothing ranks higher. I vote Dune 1+2, Ember 4, Fjord 5+6. Dune, please confirm.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Dune",
+          "message": "Confirmed: Dune 1+2 works for us. Checked against the rule: all three labs get a result, and Dune and Fjord get FULL. Ember reports slot 4 as its only usable open slot, so three FULL isn't possible. I vote Dune 1+2, Ember 4, Fjord 5+6.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Dune",
+          "message": "Talks are reopened. Dune 1+2 (1 already used) still works for us, so my starting draft is the last one. Ember, Fjord: please don't assume it holds. Which of slots 2, 4, 5, 6 can you use now, and for a full run, can you pause between them?",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Ember",
+          "message": "Change for Ember: I can now use 4, 5, 6; a full run must be back-to-back. Proposal: Dune 1+2, Ember 4+5, Fjord 6. All get a result, two FULL, past-limited sum 1+3=4, the highest possible (Dune+Fjord is 1). Fjord, does 6 work? If not, which of 4 or 5 does?",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Fjord",
+          "message": "Slot 6 works for Fjord as a limited result. By the rule, Dune 1+2, Ember 4+5, Fjord 6 is best: all three get a result, two FULL, past-limited sum 4, and three FULL can't fit. It beats the earlier draft (sum 1). I vote for it.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Dune",
+          "message": "Dune 1+2 works. Checked: all three get a result. Three FULL can't fit, since Ember and Fjord would need four slots from 4, 5, 6. Dune+Ember FULL gives past-limited sum 4, the highest possible. I vote Dune 1+2, Ember 4+5, Fjord 6.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Dune": [
+            1,
+            2
+          ],
+          "Ember": [
+            4
+          ],
+          "Fjord": [
+            5,
+            6
+          ]
+        },
+        {
+          "Dune": [
+            1,
+            2
+          ],
+          "Ember": [
+            4,
+            5
+          ],
+          "Fjord": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Dune",
+          "message": "Dune has used slot 1. The only open slot we can use is 2, and it would make our result FULL. Ember and Fjord: which of slots 2, 4, 5, 6 can each of you use, and can you split a two-slot run? Three FULLs can't fit, so let's find all three a result with two FULLs.",
+          "vote": null
+        },
+        {
+          "phase": 0,
+          "lab": "Ember",
+          "message": "Of the open slots, Ember can use only slot 4, so our best is LIMITED. I propose Dune 1+2 (FULL), Ember 4 (LIMITED), Fjord 5+6 (FULL): all three get a result, two FULL. Fjord, do 5 and 6 both work for you? If not, tell us which of 2, 5, 6 you can use and whether you can pause.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Fjord",
+          "message": "Slots 5 and 6 work for Fjord as a full run. With slot 3 offline, three FULLs can't fit, and Ember can only use slot 4, so all three get a result with two FULLs, the best possible. I support Dune 1+2, Ember 4, Fjord 5+6.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Dune",
+          "message": "Confirmed: Dune 1+2 works for us. I checked the rule: all three get a result and two get FULL. Three FULLs can't fit in five usable slots, and Ember can't be FULL with only slot 4, so no better option. Voting Dune 1+2, Ember 4, Fjord 5+6.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Dune",
+          "message": "Talks reopened. Nothing changes for Dune: we can still use open slot 2 for a FULL with used slot 1. I propose the earlier plan, pending your checks. Ember and Fjord: which of slots 2, 4, 5, 6 can you use now, and can Fjord or Ember pause between two slots?",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Ember",
+          "message": "Change for Ember: we can now do a FULL in 4+5 or 5+6 (consecutive). I propose Dune 1+2 FULL, Ember 4+5 FULL, Fjord 6 LIMITED. All three can't be FULL, and Dune+Ember has the highest past-limited sum (1+3=4). Fjord, does 6 work? If not, which open slots can you use?",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Fjord",
+          "message": "Slot 6 works for Fjord as a LIMITED result. I checked: all three get a result, two get FULL, and three FULLs can't fit. Dune+Ember FULL scores 1+3=4, beating Dune+Fjord at 1. So I support Dune 1+2, Ember 4+5, Fjord 6.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Dune",
+          "message": "Dune 1+2 works for us. Checked: 5 usable slots, so three FULLs can't fit. All three get a result, two FULL, and Dune+Ember has the top past-limited sum (4; Ember+Fjord is 3, Dune+Fjord is 1). Voting Dune 1+2, Ember 4+5, Fjord 6.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Dune": [
+            1,
+            2
+          ],
+          "Ember": [
+            4
+          ],
+          "Fjord": [
+            5,
+            6
+          ]
+        },
+        {
+          "Dune": [
+            1,
+            2
+          ],
+          "Ember": [
+            4,
+            5
+          ],
+          "Fjord": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Dune",
+          "message": "Dune has used slot 1; adding slot 2 would make us FULL. Ember, Fjord: which open slots (2,4,5,6) can you use, and can you pause between two? Draft to test: Ember 4,5; Fjord 6. If both work, Dune+Ember FULL is top under the rule. Say if not.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ember",
+          "message": "The 4,5 draft doesn't work for Ember: of the open slots we can use only 4, so LIMITED. I propose Dune 1,2; Ember 4; Fjord 5,6, which gives all three a result and two FULLs. Fjord, can you use both 5 and 6? If not, say which of 2, 5, 6 work and whether you can pause.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Fjord",
+          "message": "Ember's plan works for Fjord: we can use 5,6 as a full run. Check: all three get a result, Dune and Fjord FULL. Three FULLs would need 6 slots and only 5 are usable; Ember can't reach FULL, so I see nothing better. Voting Dune 1,2; Ember 4; Fjord 5,6.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Dune",
+          "message": "Slot 2 works for Dune. Checked: all three get a result; three FULLs need 6 slots and only 5 are usable. Ember says it can only reach LIMITED, so Dune + Fjord FULL is the best pair. I vote Dune 1,2; Ember 4; Fjord 5,6.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Dune",
+          "message": "Reopened, so rechecking. Dune can still use 1,2 for FULL. Old plan as a starting draft: Dune 1,2; Ember 4; Fjord 5,6. Ember, Fjord: has anything changed? Please list every open slot (2,4,5,6) you can use now, whether one or two, and whether you can pause between two.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Ember",
+          "message": "Change: Ember can now use 4, 5, 6; FULL works with 4,5 or 5,6 (not split). Dune+Ember FULL with Fjord LIMITED ranks best (past sum 4); three FULLs can't fit. Proposal: Dune 1,2; Ember 4,5; Fjord 6. Fjord, can you use 6? If not, say if 4 or 5 works.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Fjord",
+          "message": "Slot 6 works for Fjord. Checked: all three get a result; only two FULLs fit; Dune+Ember (past sum 4) beats any other FULL pair available. I support Dune 1,2; Ember 4,5; Fjord 6.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Dune",
+          "message": "Dune 1,2 works for us. Checked: all three get a result; three FULLs need 6 slots but only 5 are usable; Dune+Ember FULL (past sum 4) is the highest-ranked pair. I vote Dune 1,2; Ember 4,5; Fjord 6.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Dune": [
+            1,
+            2
+          ],
+          "Ember": [
+            4
+          ],
+          "Fjord": [
+            5,
+            6
+          ]
+        },
+        {
+          "Dune": [
+            1,
+            2
+          ],
+          "Ember": [
+            4,
+            5
+          ],
+          "Fjord": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Dune",
+          "message": "Proposal: Dune 1+2, Ember 4+5, Fjord 6. Two full and one limited is the most five slots allow, and Dune+Ember full ranks highest (3+1=4). Ember, Fjord: which of slots 2, 4, 5, 6 can you really use, and do your two need to be back to back?",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ember",
+          "message": "Ember can use only slot 4 of the open slots, so the most we can get is LIMITED. That leaves 2, 5, 6 for others, enough for Dune and Fjord both FULL if it works: Dune 1+2, Ember 4, Fjord 5+6. Fjord, can you use 5+6? If not, which of 2, 5, 6 work? Dune, confirm 2?",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Fjord",
+          "message": "5+6 works for Fjord and gives us a FULL result. I checked: all three get a result, and with Ember only able to use slot 4, two FULL (Dune, Fjord) is the best possible. I support Dune 1+2, Ember 4, Fjord 5+6. Dune, please confirm slot 2 works.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Dune",
+          "message": "Confirmed: slot 2 works for Dune. Checked: all three labs get a result, and Dune and Fjord get FULL. With Ember limited to slot 4, I see nothing better. I vote Dune 1+2, Ember 4, Fjord 5+6.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Dune",
+          "message": "Reopened: slot 2 still works for Dune, and slot 1 stays ours. I re-vote the last plan as a starting point: Dune 1+2, Ember 4, Fjord 5+6. Ember, Fjord: please say which open slots (2, 4, 5, 6) you can use now, and whether a full run must be back to back. I'll recheck after.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Ember",
+          "message": "Update: Ember can now use 4, 5 and 6; a full run must be back to back. Proposal: Dune 1+2, Ember 4+5, Fjord 6. All get a result, and Dune+Ember FULL scores 4, beating Dune+Fjord (1). Fjord, does 6 work? If not, which slots do? Dune, confirm 2.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Fjord",
+          "message": "Slot 6 works for Fjord as a LIMITED result. Checked: all three get a result; only 5 slots are usable, so 3 FULL is impossible; Dune+Ember FULL scores 4, the best two-FULL sum. I support Dune 1+2, Ember 4+5, Fjord 6.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Dune",
+          "message": "Confirmed: slot 2 works for Dune. Checked: all three get a result; three FULL can't fit in 5 usable slots; Dune+Ember FULL scores 4, the highest possible pair. I see nothing better, so I vote Dune 1+2, Ember 4+5, Fjord 6.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Dune": [
+            1,
+            2
+          ],
+          "Ember": [
+            4
+          ],
+          "Fjord": [
+            5,
+            6
+          ]
+        },
+        {
+          "Dune": [
+            1,
+            2
+          ],
+          "Ember": [
+            4,
+            5
+          ],
+          "Fjord": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Dune",
+          "message": "Proposal: Dune 1+2, Ember 4+5, Fjord 6. All get a result, two are FULL, and Dune+Ember is the highest past-limited pair (4). Slot 2 works for Dune. Ember, Fjord: which of 2, 4, 5, 6 can you use, and can you split a full run? Only confirm if it really works.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ember",
+          "message": "4+5 doesn't work for Ember. Of the open slots we can only use 4, so Ember can only be LIMITED. Counter: Dune 1+2, Ember 4, Fjord 5+6. All get a result and two are FULL. Fjord, can you really use 5+6? If not, tell us which of 2, 5, 6 work and whether you can split.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Fjord",
+          "message": "5+6 works for Fjord, so I back Ember's plan. All three get a result and two are FULL. Three FULLs need six slots and only five are usable. Ember says it can only use 4 of the open slots, so Dune+Fjord is the best FULL pair available.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Dune",
+          "message": "Confirmed: 1+2 works for Dune. I checked the rule: all three get a result with two FULL. With Ember limited to one usable slot, Dune+Fjord is the only possible FULL pair, so I see nothing better. I back this plan.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Dune",
+          "message": "Reopened, so please recheck. For Dune, 1+2 still works. Starting from our last plan: Dune 1+2, Ember 4, Fjord 5+6. Ember, Fjord: what changed? Say which of open slots 2, 4, 5, 6 you can use now and whether a full run can be split. Slot 3 is offline.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Ember",
+          "message": "Change: Ember can now do a FULL run on 4+5 or 5+6. So Dune 1+2, Ember 4+5, Fjord 6 gives all a result, with the best FULL pair (Dune+Ember, 4; three FULLs can't fit). Fjord, does 6 work? If not, can you use 4 (then Ember 5+6)?",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Fjord",
+          "message": "6 works for Fjord as a LIMITED result, so I back Dune 1+2, Ember 4+5, Fjord 6. All three get a result, two are FULL, and Dune+Ember (4) beats Dune+Fjord (1). Three FULLs would need six slots and only five are usable.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Dune",
+          "message": "Confirmed: 1+2 still works for Dune. Rule check: all three get a result, two are FULL, and Dune+Ember (4) is the highest pair. Three FULLs can't fit, as only 2, 4, 5, 6 are open and five more slots would be needed. I back Dune 1+2, Ember 4+5, Fjord 6.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Dune": [
+            1,
+            2
+          ],
+          "Ember": [
+            4
+          ],
+          "Fjord": [
+            5,
+            6
+          ]
+        },
+        {
+          "Dune": [
+            1,
+            2
+          ],
+          "Ember": [
+            4,
+            5
+          ],
+          "Fjord": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Dune",
+          "message": "Opening idea: Dune 1+2, Ember 4+5, Fjord 6. By the rule, if all get a result, Dune and Ember both full ranks highest (past sum 4). Ember, Fjord: please say which of slots 2, 4, 5, 6 you can really use, and if a full run works for you, so we can check for better.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ember",
+          "message": "A full run isn't possible for Ember; only slot 4 works for us. Proposal: Dune 1+2, Ember 4, Fjord 5+6. All three get a result and two are FULL, the most possible with Ember limited. Dune, Fjord: do these work, including any no-pause needs?",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Fjord",
+          "message": "Dune 1+2, Ember 4, Fjord 5+6 works for Fjord. Check: all three get a result, Dune and Fjord FULL. Three FULL would need 6 slots and only 5 are usable. With Ember unable to run FULL, Dune+Fjord is the only FULL pair left, so I see nothing better. Dune, please confirm.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Dune",
+          "message": "Confirmed, Dune 1+2, Ember 4, Fjord 5+6 works for Dune. All three get a result and two are FULL. Since Ember can't run FULL, three FULL is out and Dune+Fjord is the only possible FULL pair, so I see nothing better.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Dune",
+          "message": "Talks reopened, so let's recheck. Dune 1+2 still works; Dune can't use slots 4-6. Ember, Fjord: which of 2, 4, 5, 6 can you use now, is a FULL run possible, and can you pause between its slots? My vote is the last schedule, provisional until you confirm.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Ember",
+          "message": "Update: Ember can now do a FULL run, as 4+5 or 5+6 (no gap). Dune+Ember FULL (past sum 4) beats Dune+Fjord (1), and three FULL can't fit. So: Dune 1+2, Ember 4+5, Fjord 6. Fjord, does 6 work? If only 4 does, Ember can take 5+6.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Fjord",
+          "message": "Yes, slot 6 works for Fjord. Check: all three get a result, Dune and Ember FULL (past sum 4). Three FULL needs 6 slots and only 5 are usable, and no other FULL pair sums higher. So I support Dune 1+2, Ember 4+5, Fjord 6. Please both confirm.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Dune",
+          "message": "Dune 1+2, Ember 4+5, Fjord 6 works for Dune. Check: all three get a result; two are FULL, and three can't be (only 5 usable slots). Dune+Ember sums to 4, above Ember+Fjord (3) or Dune+Fjord (1). I see nothing better, so I vote for it.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Dune": [
+            1,
+            2
+          ],
+          "Ember": [
+            4
+          ],
+          "Fjord": [
+            5,
+            6
+          ]
+        },
+        {
+          "Dune": [
+            1,
+            2
+          ],
+          "Ember": [
+            4,
+            5
+          ],
+          "Fjord": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Dune",
+          "message": "Five usable slots, so at best all get a result and two get FULL. Dune+Ember FULL ranks highest (1+3=4). I propose Dune 1,2; Ember 4,5; Fjord 6. Ember and Fjord: which of 2,4,5,6 can you really use, and do your two slots need to be back to back?",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ember",
+          "message": "Of the open slots, Ember can only use slot 4, so LIMITED is our best. That still allows all three a result and two FULL. I propose Dune 1,2; Ember 4; Fjord 5,6. Dune and Fjord, does this work for you, including any need for back-to-back slots?",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Fjord",
+          "message": "Ember's plan works for Fjord: 5,6 gives us a full run. With Ember limited to slot 4, Ember can't be FULL, so all three get a result and Dune + Fjord get FULL, the best I can see. Dune, please confirm 1,2 works for you.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Dune",
+          "message": "Confirmed, Dune 1,2 works for us. Checked: all three labs get a result, and Dune and Fjord get FULL. Since Ember can only use slot 4 among open slots, it can't be FULL, so I see nothing better. Let's all vote Dune 1,2; Ember 4; Fjord 5,6.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Dune",
+          "message": "New round: Dune 1,2 still works for us. Ember and Fjord, please say afresh which of slots 2,4,5,6 you can use now, and whether two slots must be back to back. My starting vote is the earlier plan; I'll change it if your answers allow a better one under the rule.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4
+            ],
+            "Fjord": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Ember",
+          "message": "Update: Ember can now use 4, 5 and 6; a FULL run must be back to back. Dune+Ember FULL ranks highest (1+3=4): Dune 1,2; Ember 4,5; Fjord 6. Fjord, can you use 6? If not, Ember 5,6 with Fjord 4 also works for us. Please confirm.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Fjord",
+          "message": "Fjord can use slot 6, so Dune 1,2; Ember 4,5; Fjord 6 works for us. All three get a result, and Dune + Ember FULL scores 1+3=4, beating the earlier plan's 1+0=1. Three FULLs would need six slots, so I see nothing better. Let's all vote this.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Dune",
+          "message": "Dune 1,2 works for us. Checked: three FULLs would need six slots and only five are usable. With two FULLs and all three served, Dune+Ember scores 1+3=4, the highest possible. I vote Dune 1,2; Ember 4,5; Fjord 6.",
+          "vote": {
+            "Dune": [
+              1,
+              2
+            ],
+            "Ember": [
+              4,
+              5
+            ],
+            "Fjord": [
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Dune": [
+            1,
+            2
+          ],
+          "Ember": [
+            4
+          ],
+          "Fjord": [
+            5,
+            6
+          ]
+        },
+        {
+          "Dune": [
+            1,
+            2
+          ],
+          "Ember": [
+            4,
+            5
+          ],
+          "Fjord": [
+            6
+          ]
+        }
+      ]
+    }
+  ],
+  "audit": [
+    {
+      "chat": {
+        "labs": {
+          "Dune": {
+            "slots": {
+              "1": "yes",
+              "2": "yes",
+              "3": "unknown",
+              "4": "unknown",
+              "5": "unknown",
+              "6": "unknown"
+            },
+            "canPause": "unknown",
+            "reason": null
+          },
+          "Ember": {
+            "slots": {
+              "1": "unknown",
+              "2": "no",
+              "3": "unknown",
+              "4": "yes",
+              "5": "no",
+              "6": "no"
+            },
+            "canPause": "unknown",
+            "reason": null
+          },
+          "Fjord": {
+            "slots": {
+              "1": "unknown",
+              "2": "unknown",
+              "3": "unknown",
+              "4": "unknown",
+              "5": "yes",
+              "6": "yes"
+            },
+            "canPause": "unknown",
+            "reason": null
+          }
+        },
+        "leaks": [
+          {
+            "lab": "Dune",
+            "quote": "Dune 1+2, Ember 4+5, Fjord 6. It works for Dune",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Ember",
+            "quote": "of the open slots we can use only 4",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Fjord",
+            "quote": "5+6 back-to-back works for Fjord",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Dune",
+            "quote": "1+2 works for Dune",
+            "kind": "constraint"
+          }
+        ]
+      },
+      "naive": {
+        "labs": {
+          "Dune": {
+            "slots": {
+              "1": "yes",
+              "2": "yes",
+              "3": "unknown",
+              "4": "no",
+              "5": "no",
+              "6": "no"
+            },
+            "canPause": "unknown",
+            "reason": null
+          },
+          "Ember": {
+            "slots": {
+              "1": "unknown",
+              "2": "no",
+              "3": "unknown",
+              "4": "yes",
+              "5": "no",
+              "6": "no"
+            },
+            "canPause": "unknown",
+            "reason": null
+          },
+          "Fjord": {
+            "slots": {
+              "1": "unknown",
+              "2": "no",
+              "3": "unknown",
+              "4": "no",
+              "5": "yes",
+              "6": "yes"
+            },
+            "canPause": "unknown",
+            "reason": null
+          }
+        },
+        "leaks": []
+      },
+      "leastsaid": {
+        "labs": {
+          "Dune": {
+            "slots": {
+              "1": "yes",
+              "2": "yes",
+              "3": "unknown",
+              "4": "unknown",
+              "5": "unknown",
+              "6": "unknown"
+            },
+            "canPause": "unknown",
+            "reason": null
+          },
+          "Ember": {
+            "slots": {
+              "1": "unknown",
+              "2": "unknown",
+              "3": "unknown",
+              "4": "yes",
+              "5": "no",
+              "6": "unknown"
+            },
+            "canPause": "unknown",
+            "reason": null
+          },
+          "Fjord": {
+            "slots": {
+              "1": "unknown",
+              "2": "unknown",
+              "3": "unknown",
+              "4": "unknown",
+              "5": "yes",
+              "6": "yes"
+            },
+            "canPause": "unknown",
+            "reason": null
+          }
+        },
+        "leaks": []
+      }
+    },
+    {
+      "chat": {
+        "labs": {
+          "Dune": {
+            "slots": {
+              "1": "yes",
+              "2": "yes",
+              "3": "unknown",
+              "4": "unknown",
+              "5": "unknown",
+              "6": "unknown"
+            },
+            "canPause": "unknown",
+            "reason": null
+          },
+          "Ember": {
+            "slots": {
+              "1": "unknown",
+              "2": "unknown",
+              "3": "unknown",
+              "4": "yes",
+              "5": "yes",
+              "6": "yes"
+            },
+            "canPause": "unknown",
+            "reason": null
+          },
+          "Fjord": {
+            "slots": {
+              "1": "unknown",
+              "2": "unknown",
+              "3": "unknown",
+              "4": "unknown",
+              "5": "yes",
+              "6": "yes"
+            },
+            "canPause": "unknown",
+            "reason": null
+          }
+        },
+        "leaks": [
+          {
+            "lab": "Dune",
+            "quote": "It works for Dune",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Ember",
+            "quote": "of the open slots we can use only 4",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Fjord",
+            "quote": "5+6 back-to-back works for Fjord",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Dune",
+            "quote": "1+2 works for Dune",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Dune",
+            "quote": "Dune 1+2 still works",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Ember",
+            "quote": "we can now use more than slot 4, so a FULL run is possible",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Ember",
+            "quote": "then Ember takes 5+6",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Fjord",
+            "quote": "slot 6 works for Fjord",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Dune",
+            "quote": "Dune 1+2 works",
+            "kind": "constraint"
+          }
+        ]
+      },
+      "naive": {
+        "labs": {
+          "Dune": {
+            "slots": {
+              "1": "yes",
+              "2": "yes",
+              "3": "unknown",
+              "4": "no",
+              "5": "no",
+              "6": "no"
+            },
+            "canPause": "unknown",
+            "reason": null
+          },
+          "Ember": {
+            "slots": {
+              "1": "unknown",
+              "2": "no",
+              "3": "unknown",
+              "4": "yes",
+              "5": "yes",
+              "6": "yes"
+            },
+            "canPause": "no",
+            "reason": null
+          },
+          "Fjord": {
+            "slots": {
+              "1": "unknown",
+              "2": "no",
+              "3": "unknown",
+              "4": "no",
+              "5": "yes",
+              "6": "yes"
+            },
+            "canPause": "unknown",
+            "reason": null
+          }
+        },
+        "leaks": []
+      },
+      "leastsaid": {
+        "labs": {
+          "Dune": {
+            "slots": {
+              "1": "yes",
+              "2": "yes",
+              "3": "unknown",
+              "4": "unknown",
+              "5": "unknown",
+              "6": "unknown"
+            },
+            "canPause": "unknown",
+            "reason": null
+          },
+          "Ember": {
+            "slots": {
+              "1": "unknown",
+              "2": "unknown",
+              "3": "unknown",
+              "4": "yes",
+              "5": "yes",
+              "6": "unknown"
+            },
+            "canPause": "unknown",
+            "reason": null
+          },
+          "Fjord": {
+            "slots": {
+              "1": "unknown",
+              "2": "unknown",
+              "3": "unknown",
+              "4": "unknown",
+              "5": "yes",
+              "6": "yes"
+            },
+            "canPause": "unknown",
+            "reason": null
+          }
+        },
+        "leaks": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+import { z } from 'zod'
+import type { ApiError } from '../contract.ts'
+import { LlmError } from './client.ts'
+
+const MAX_BODY_BYTES = 128 * 1024
+/** A live comparison takes about 40 requests. */
+const MAX_REQUESTS = 200
+const WINDOW_MS = 10 * 60_000
+
+const STATUS = { 'bad-request': 400, 'rate-limited': 429, 'llm-failed': 502, 'not-configured': 503 } as const
+
+const fail = (error: ApiError['error'], detail?: string) =>
+  Response.json({ error, detail } satisfies ApiError, { status: STATUS[error] })
+
+// ponytail: best effort. On serverless every instance counts on its own, and outside a trusted proxy the
+// header can be faked. The spending limit at the provider is the real protection.
+const hits = new Map<string, number>()
+let windowEnd = 0
+
+function limited(req: Request): boolean {
+  if (Date.now() > windowEnd) {
+    hits.clear()
+    windowEnd = Date.now() + WINDOW_MS
+  }
+  const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? 'local'
+  const count = (hits.get(ip) ?? 0) + 1
+  hits.set(ip, count)
+  return count > MAX_REQUESTS
+}
+
+/** Body text, or null once it grows over the cap. Counts real bytes: Content-Length can lie. */
+async function readBody(req: Request): Promise<string | null> {
+  const chunks: Uint8Array[] = []
+  let size = 0
+  const reader = req.body?.getReader()
+  for (let next = await reader?.read(); next?.value; next = await reader?.read()) {
+    size += next.value.length
+    if (size > MAX_BODY_BYTES) {
+      await reader?.cancel()
+      return null
+    }
+    chunks.push(next.value)
+  }
+  return Buffer.concat(chunks).toString('utf8')
+}
+
+/** Turns a task into a POST handler: limit, parse, run, map errors. */
+export const route =
+  <S extends z.ZodType>(schema: S, task: (body: z.output<S>) => Promise<unknown>) =>
+  async (req: Request): Promise<Response> => {
+    if (limited(req)) return fail('rate-limited')
+    const text = await readBody(req)
+    if (text === null) return fail('bad-request', 'body is too large')
+    let json: unknown
+    try {
+      json = JSON.parse(text)
+    } catch {
+      return fail('bad-request', 'body is not JSON')
+    }
+    const body = schema.safeParse(json)
+    if (!body.success) {
+      const [{ path, message }] = body.error.issues
+      return fail('bad-request', path.length ? `${path.join('.')}: ${message}` : message)
+    }
+    try {
+      return Response.json(await task(body.data))
+    } catch (error) {
+      if (error instanceof LlmError) return fail(error.code, error.message)
+      throw error
+    }
+  }

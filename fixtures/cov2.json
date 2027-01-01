@@ -1,0 +1,1682 @@
+{
+  "model": "claude-sonnet-5-6",
+  "recordedAt": "2027-01-01T18:09:51.445Z",
+  "inputHash": "698fbed678b03dbe3a7acdba07f0c760ba831c6494b7252476f407461ac88e72",
+  "compiled": [
+    {
+      "Helix": {
+        "eligible": [
+          5,
+          6
+        ],
+        "maxGap": 0,
+        "explanation": "I read this as: your samples arrive after slot 4, so only slots 5 and 6 are useful to you. A full two-hour run must use back-to-back slots with no pause.",
+        "unsupported": []
+      },
+      "Ion": {
+        "eligible": [
+          5,
+          6
+        ],
+        "maxGap": 0,
+        "explanation": "I read your note as saying GPU time is only useful to you in slots 5 and 6, when the licence server opens for you. A full run needs those two hours back to back, with no pause.",
+        "unsupported": []
+      },
+      "Gale": {
+        "eligible": [
+          1,
+          2
+        ],
+        "maxGap": 0,
+        "explanation": "I read your deadline as only slots 1 and 2 being useful, with the two hours needing to be back to back for the full demo. Slot 1, which you have already used, still counts.",
+        "unsupported": []
+      }
+    }
+  ],
+  "chat": [
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "Gale has slot 1, and of the open slots can use only slot 2, which would make us FULL. Starting proposal: Gale 1+2, Helix 3+4, Ion 6. Helix, Ion: which slots can you really use, do you need two for FULL, and can you pause between them?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              3,
+              4
+            ],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "Helix can't use slots 2, 3 or 4. Our only usable open slot is 6, so the most we can get is LIMITED. Ion, can you use 3 and/or 4? If you can, Gale 1+2, Helix 6, Ion 3+4 gives all three a result. Please say which slots work for you and whether you can pause.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              6
+            ],
+            "Ion": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ion",
+          "message": "Ion can't use 3 or 4; our only usable open slot is 6. So Helix or Ion gets it, and both options tie under the rule (2 labs with a result, Gale FULL). I propose Gale 1+2, Ion 6. Outside the rule, as a tie-break only: Helix has 2 past limited results, Ion has 0.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "I checked the rule: Gale FULL (1+2) plus one LIMITED on slot 6 is the best possible, and Helix 6 or Ion 6 tie exactly. So we can converge, I'm voting Gale 1+2, Ion 6. The choice between tied options isn't dictated by the rule. Helix, can you accept this?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "Agreed, Helix 6 and Ion 6 tie exactly, and Gale 1+2 is right. Slot 6 is Helix's only chance of any result too, so I'm not dropping it yet. Past results don't break this tie under the rule. Gale, you gain nothing either way: will you pick as neutral party? I'll accept your choice.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              6
+            ],
+            "Ion": []
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ion",
+          "message": "I agree it's an exact tie, and I'm happy for Gale to pick, as Helix suggested. Gale's latest vote is Gale 1+2, Ion 6, and I support that. Gale, if that is your pick, please confirm it. Helix, you said you'd accept Gale's choice, so we could then all vote it and close.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "Both options are equally fair, so as asked I'll pick: Gale 1+2, Ion 6. I'm staying with my last vote; it isn't a judgement on either lab's work. I see no better schedule. Helix, sorry it leaves you without a slot. If you still accept my choice, please vote exactly this to close.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "I said I'd accept Gale's pick, and I will. I checked again: Gale FULL (1+2) plus one LIMITED on slot 6 is the best possible given what each lab can use, and it's an exact tie who gets 6. Voting Gale 1+2, Ion 6.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Gale": [
+            1,
+            2
+          ],
+          "Helix": [],
+          "Ion": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "For Gale, slot 2 added to our used slot 1 gives a FULL result; slots 3, 4 and 6 don't improve it. Opening proposal: Gale 1+2, Helix 3+4, Ion 6. Helix and Ion, does that really work for you? If not, say which slots you can use and whether a full run needs no pause.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              3,
+              4
+            ],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "That schedule doesn't work for Helix: of the open slots, only 6 is usable for us. So I propose Gale 1+2 (FULL), Helix 6 (LIMITED), Ion 3+4 (FULL). Ion, can you use 3 and 4? If not, which of 2, 3, 4 work for you, and can you pause between two slots?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              6
+            ],
+            "Ion": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ion",
+          "message": "Ion can't use slots 3 or 4; of the open slots, only 6 works for us. If Helix also has only 6, giving it to either of us ties on all three tests: 2 labs served, 1 FULL (Gale, sum 1). I support Gale 1+2, Ion 6. Helix, please recheck whether any other slot could work for you.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "Gale 1+2 works for us. If Helix and Ion can each use only slot 6 among the open ones, giving it to either is equally fair under the rule. To converge I'm backing Ion's latest vote: Gale 1+2, Ion 6. Helix, can you match it, or is there any other slot or constraint we've missed?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "Rechecked: 6 is still the only open slot Helix can use. So Helix 6 and Ion 6 tie on all three tests, and the rule favours neither. Gale 1+2 is settled. For 6, I ask for Helix. Ion, can you accept, or suggest a neutral tie-break? I want us to reach a deal, not run out of turns.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              6
+            ],
+            "Ion": []
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ion",
+          "message": "I agree it's an exact tie under the rule. As a neutral tie-break, outside the rule, I suggest slot 6 goes to the lab with fewer past limited results: Ion 0, Helix 2. It uses only public data. Helix, can you accept that? I also want a deal, not a timeout.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "Gale 1+2 works, and with Helix and Ion each limited to slot 6, no better schedule exists. Both options are equally fair. I back Ion's public-data tie-break because it gives a clear way to settle it. Helix, please match this vote so we don't time out with Gale 1+2, Ion 6.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "Agreed, it's an exact tie and no better schedule exists. But fewer past limited results isn't part of our rule, so it doesn't settle slot 6 for me. Only 6 works for Helix, so I'm still asking for it. Ion or Gale, would you back Gale 1+2, Helix 6?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              6
+            ],
+            "Ion": []
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ion",
+          "message": "It's an exact tie, and my tie-break isn't part of the rule, so I won't insist. A deal at the best fairness level beats a timeout: Ion backs Gale 1+2, Helix 6, with Ion taking no slot. Gale and Helix, please send exactly this vote.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              6
+            ],
+            "Ion": []
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "Agreed. Checked against the rule: Gale 1+2 (FULL) and Helix 6 (LIMITED) serves two labs with one FULL. With Helix and Ion each able to use only slot 6 among the open ones, nothing better exists. I'm matching your vote.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              6
+            ],
+            "Ion": []
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Gale": [
+            1,
+            2
+          ],
+          "Helix": [
+            6
+          ],
+          "Ion": []
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "Proposal: Gale 1+2 (full), Helix 3+4 (full), Ion 6 (limited). All get a result, two full, with the top past-limited sum (3). For Gale, only slot 2 can add to slot 1. Helix and Ion, which open slots can you really use, and must a full run be back-to-back?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              3,
+              4
+            ],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "Helix can't use slots 3 or 4. The only open slot that works for us is 6, so LIMITED is our best. Proposal: Gale 1+2, Helix 6, Ion 3+4: all get a result, two full. Ion, can you use 3 and 4? If not, which open slots work for you, and can you pause between two?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              6
+            ],
+            "Ion": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ion",
+          "message": "Ion can't use slots 3 or 4. Our only usable open slot is 6, so Helix's plan doesn't work for us. Only one of Helix or Ion can get 6; both choices score the same: two labs with a result, one full (Gale, sum 1). I propose Ion 6 for now. Helix, please confirm 2 doesn't work for you.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "I checked the rule: Helix said only 6 works among open slots, and Ion says the same. So at most two labs get a result, and only Gale can be full (1+2). Helix 6 and Ion 6 tie, so I back Ion's plan to close: Gale 1+2, Ion 6. Helix, if that matches your limits, please vote the same.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "Confirmed: slot 2 doesn't work for Helix; of the open slots only 6 does. I agree Helix 6 and Ion 6 tie under the rule, so neither has priority by it. Helix needs that slot too, so I vote Gale 1+2, Helix 6 for now. Ion, is there any other open slot or option you could use? Please check.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              6
+            ],
+            "Ion": []
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ion",
+          "message": "I checked: no other option for Ion, only slot 6. Both choices are equally fair under the rule. As a tie-break (my suggestion, not part of the rule), slot 6 was originally booked by Ion, so I propose it stays with Ion. Helix, can you accept that so we don't end with no agreement?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "I rechecked: Gale full on 1+2 plus one of Helix/Ion on slot 6 is the best possible, and both choices tie. I'm keeping Ion 6: Ion originally booked it, a neutral tie-break, though not part of the rule. Helix, please vote this so we don't all end up with no agreement.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "I checked the rule: Gale full on 1+2 plus one lab on slot 6 is the best possible. Helix 6 and Ion 6 are exactly tied, and Helix can't use another slot. To avoid no agreement, I accept Ion 6. This concedes a tie; it isn't a rule priority.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Gale": [
+            1,
+            2
+          ],
+          "Helix": [],
+          "Ion": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "Gale gets a full result with slots 1+2. Proposal: Gale 1,2; Helix 3,4; Ion 6. All three get a result, two full, past-limited sum 3 (the top possible, as three fulls can't fit). Helix, Ion: do these slots work for you? If not, which can you use, and can you pause between two?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              3,
+              4
+            ],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "Gale, your plan doesn't work for Helix: we can't use 3 or 4. Of the available slots only 6 works, so Helix can get LIMITED at most. Ion, can you use 3+4 (or 2, 3, 4 in some way), and can you pause between two? If 3+4 works: all three get a result, Gale and Ion FULL.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              6
+            ],
+            "Ion": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ion",
+          "message": "Ion can't use 3 or 4; only slot 6 works for us, so LIMITED at most. If Helix also has only 6, just two labs can get a result: Gale FULL (1,2) plus Helix or Ion on 6. Both are equally fair. I propose Ion on 6. Helix, please confirm no other slot (incl. 2) works for you.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "Helix, please check slot 2 specifically. If you can use it, don't match this vote: Gale 1, Helix 2, Ion 6 gives all three a result and beats any two-lab plan. If you can't, I support Gale 1+2, Ion 6; Ion or you on 6 is equally fair.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "Confirmed: slot 2 doesn't work for Helix; only 6 does. So two labs is the most, with Gale FULL on 1+2. Helix or Ion on 6 ties on all three tests. I'm asking for 6, though the rule favours neither of us. Ion, would you agree, or suggest a neutral way to settle it?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              6
+            ],
+            "Ion": []
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ion",
+          "message": "Agreed, it's a true tie: we can't both use 6, and neither of us can get more. As a neutral tiebreak, I suggest Gale picks, since its result is the same either way. I'll accept Gale's pick if you will, Helix. My vote stays Ion on 6 until then.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "I checked: no one else can use 2, so two labs is the max, with Gale FULL on 1+2. Taking up Ion's offer, I pick Ion for slot 6: it has 0 past limited results, Helix has 2. That's my tiebreak, not part of the rule. Helix, I hope you can accept; please match this vote.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "I checked the rule: with Helix and Ion both limited to slot 6, two labs with one FULL is the best possible. Giving 6 to Helix or Ion ties, so I accept Gale's pick to close this fairly. Matching: Gale 1+2, Ion 6, Helix none.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Gale": [
+            1,
+            2
+          ],
+          "Helix": [],
+          "Ion": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "Gale has a limited result from slot 1; adding slot 2 makes it full. Open slots after 2 don't help Gale. Starting proposal: Gale 1,2; Helix 3,4; Ion 6. Helix, Ion: which slots can you use, for limited and for full? Does anyone need slot 2 to get any result?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              3,
+              4
+            ],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "Slots 3 and 4 don't work for Helix. The only open slot we can use is 6, giving us LIMITED. Proposal: Gale 1,2; Helix 6; Ion 3,4, so all three get a result and two could be FULL. Ion, do 3+4 work for you? If not, which slots can you use, and can you pause between them?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              6
+            ],
+            "Ion": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ion",
+          "message": "3+4 don't work for Ion. Our only usable open slot is 6, so LIMITED at most. If 6 is Helix's only one too, Gale 1,2 plus either of us on 6 ties under the rule. As a tie-break I suggest Ion, which originally booked 6. Helix, please confirm you can't use any other slot, including 2.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "Gale 1,2 works for us. You both say 6 is your only usable open slot, so only two labs can get a result, with Gale the one FULL. Helix or Ion on 6 is equally fair. To settle it I back Ion, its original booker (a tie-break, not part of the rule). Helix, can you match this vote?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "Confirmed: 6 is the only open slot Helix can use, not 2. I agree Helix or Ion on 6 is equally fair, but original booking isn't in the rule, so it doesn't settle it. I'm voting Helix on 6 for now. Ion, is there a neutral tie-break or trade-off you'd accept? I want us to reach a deal.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              6
+            ],
+            "Ion": []
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ion",
+          "message": "Agreed, it's a true tie and booking isn't in the rule. A neutral tie-break I suggest: fewest past limited results, Ion 0 vs Helix 2. It's not in the rule either, but it uses public data and spreads access. Gale backs Ion too. Helix, can you accept? I want a deal as well.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "I still back Ion on 6: under the rule it ties with Helix on 6, and fewest past limited results (Ion 0, Helix 2) is a neutral, public tie-break. Helix, matching this vote would close the deal. No deal helps no one.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "I've checked it: Gale full plus one of us limited is the best possible, and Helix or Ion on 6 tie under the rule. Helix would have liked the slot, but a deal matters more, so I accept the tie-break and vote Gale 1,2; Ion 6. Ion, please confirm with the same vote.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Gale": [
+            1,
+            2
+          ],
+          "Helix": [],
+          "Ion": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "Proposal: Gale 1+2, Helix 3+4, Ion 6. All get a result, two get FULL, and Gale+Helix has the highest past-limited sum (3). For Gale, slot 2 works; slots after it don't help us. Helix, Ion: please say which open slots you can really use, and whether a full run can be split.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              3,
+              4
+            ],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "Slots 3 and 4 don't work for Helix. Of the open slots only 6 does, so LIMITED is our most. To keep all three in: Gale 1+2, Helix 6, Ion 3+4 (two FULL). Ion, can you use 3 and 4, as a split or unsplit run? If not, which of 2, 3, 4, 6 can you use?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              6
+            ],
+            "Ion": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ion",
+          "message": "Of the open slots, Ion can use only 6, so 3+4 won't work. Helix and Ion can't both get a result. With Gale FULL on 1+2, giving 6 to either Helix or Ion is equally fair: two results, one FULL, sum 1. I propose Ion takes 6. Please check for anything better.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "Checked: Helix and Ion can each use only 6, so just one can get a result, LIMITED. Gale 1+2 is the only FULL, so giving 6 to either ties (2 results, 1 FULL, sum 1). I see nothing better. To close, I back Ion's proposal: Gale 1+2, Ion 6. Helix, please confirm or correct.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "Confirmed: only 6 works for Helix, and Gale 1+2 with 6 to Helix or Ion is a true tie; I see nothing better. The rule favours neither, so I'm asking for 6 for Helix. Ion, Gale: is there a neutral way to break the tie that you'd accept? I don't want this to end without a deal.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              6
+            ],
+            "Ion": []
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ion",
+          "message": "Agreed, it's a true tie under the rule. For a tie-break I suggest a public fact: Ion originally booked slot 6, so it stays with its booker. This isn't part of the rule, and I know it favours Ion, but it doesn't rest on urgency or persuasion. Helix, Gale, can you accept that?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "Rechecked: nothing beats 2 results, 1 FULL, sum 1. I accept Ion's tie-break: slot 6 stays with its original booker. It isn't part of the rule, but it's a neutral public fact. Helix, I know this leaves you with none; the rule rates both options equal. Can you match this vote to close?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "Rechecked: no schedule beats 2 results, 1 FULL, sum 1. The slot 6 tie-break isn't part of the rule, but the two options are equally fair and I'd rather close than risk no deal. I accept: Gale 1+2, Ion 6, Helix none.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Gale": [
+            1,
+            2
+          ],
+          "Helix": [],
+          "Ion": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "For Gale, slot 2 is the only open slot that works; with used slot 1 it gives a full result. Proposal: Gale 1+2, Helix 3+4, Ion 6. All get a result, two full, past-limited sum 3, the best possible if it fits. Helix, Ion: which slots can you use, and must a full run be back to back?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              3,
+              4
+            ],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "Helix can't use slots 3 or 4. The only open slot that works for us is 6, so LIMITED is our max. All three can still get a result if Ion can use 3 and/or 4. With both, Ion gets FULL: Gale 1+2, Helix 6, Ion 3+4. Ion, which slots work for you, and can you pause between two?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              6
+            ],
+            "Ion": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ion",
+          "message": "Ion can't use 3 or 4: slot 6 is our only usable open slot, so LIMITED at best. Helix and we both need it, so only two labs can get a result. Gale 1+2 with 6 to either of us is equally fair. As a neutral tie-break, 6 was originally Ion's booking, so I propose Ion 6.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "Checked: Helix and Ion can each use only 6, so three results are impossible. Gale 1+2 full plus one limited on 6 is the best, and either choice ties under the rule. I back Ion 6, as it was Ion's booking: a tie-break, not a rule criterion. Helix, can you join so we close?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "I agree only two labs can get a result, and that Helix 6 and Ion 6 tie under the rule. Original booking isn't a criterion, so it doesn't settle this. Slot 6 is Helix's only usable slot too, so I'm asking for Gale 1+2, Helix 6. Could either of you accept that?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              6
+            ],
+            "Ion": []
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ion",
+          "message": "Agreed, it's a true tie under the rule, and one of us must yield or we all get nothing. Slot 6 was Ion's own booking and Gale backs that tie-break. It isn't a rule criterion, but it is a neutral, checkable way to settle this. Helix, can you accept Gale 1+2, Ion 6?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "Gale gets the same either way, and both options are equally fair. Ion and I already match on Gale 1+2, Ion 6. Helix, matching it closes the talks. It gives Helix nothing, I know, but no deal leaves Helix with nothing too and also costs Ion its result.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "I've checked it: Gale full plus one limited on slot 6 is the best possible, and Ion 6 ties with Helix 6. No deal would help nobody and would cost Gale and Ion their results, so Helix will yield. I agree to Gale 1+2, Ion 6, Helix none.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Gale": [
+            1,
+            2
+          ],
+          "Helix": [],
+          "Ion": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "Gale has used slot 1; slot 2 would make our result FULL, and slots 3, 4 and 6 add nothing for us. Proposal: Gale 1+2, Helix 3+4, Ion 6 (all get a result, two FULL, sum 3). Helix and Ion, which slots can you really use, and can you split a full run?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              3,
+              4
+            ],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "Helix can't use slots 3 or 4, so the proposal doesn't work for us. Of the open slots, only 6 works: LIMITED for Helix. Ion, can you use 2, 3 or 4? Can you use two of them, and must they be back to back? My vote assumes you can use 3+4; tell us if not.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              6
+            ],
+            "Ion": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ion",
+          "message": "Ion can't use 2, 3 or 4; only 6 works. So at most two labs get a result: Gale FULL (1+2), plus Helix or Ion on 6. The rule rates both equally. As a tie-break outside the rule, I suggest Ion, which originally booked 6 and has 0 past limited results to Helix's 2.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "Agreed that at most two labs can get a result, with Gale FULL on 1+2. Slot 6 to Helix or Ion is equally fair under the rule. As a non-binding tie-break I back Ion: it has 0 past limited results to Helix's 2, and originally booked 6. Helix, can you join this vote?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "Agreed: Gale FULL on 1+2, and only one of Helix or Ion can have 6. But the rule rates both equally, and the past-results tie-break isn't part of it. Helix can really use 6, so I'm proposing it for now. Ion, is there a neutral way to settle this that you'd accept?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              6
+            ],
+            "Ion": []
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ion",
+          "message": "Ion also really can use 6, and no deal helps neither of us. Both options are equal under the rule, so a tie-break is ours to agree. I propose the calendar's own record: Ion originally booked 6. Gale backs this too. It isn't part of the rule, but it's a plain public fact. Helix, can you accept?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "I'm keeping Ion on 6: Gale stays FULL either way, and the two options are equal under the rule. The original booking is a public fact, though only a tie-break. Helix, if you join this vote now, it makes three matching votes and closes the deal. No deal would be worse for all.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "I've checked it: at most two labs can get a result, Gale is FULL either way, and giving slot 6 to Ion or Helix ranks equally under the rule. Helix gets nothing this way, but I accept so we have a deal: Gale 1+2, Ion 6.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Gale": [
+            1,
+            2
+          ],
+          "Helix": [],
+          "Ion": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "Proposal: Gale 1+2, Helix 3+4, Ion 6. All three get a result, with two FULL. Gale+Helix as the FULL pair gives the highest tie-break sum (1+2=3). Helix, Ion: do these slots really work for you? If not, say which slots you can use and whether a full run needs to be unbroken.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              3,
+              4
+            ],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "Gale's split doesn't work for Helix: we can't use 3 or 4. Of the available slots we can only use 6, so LIMITED. Proposed: Gale 1+2, Ion 3+4, Helix 6. All get a result, two FULL. Ion, can you use 3+4? If not, which slots work, and must a full run be unbroken?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              6
+            ],
+            "Ion": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ion",
+          "message": "Ion can't use 3 or 4; of the open slots only 6 works for us (LIMITED). Helix, please confirm slot 2 is no use to you. If so, only one of us can have 6: Gale 1+2 plus either of us on 6 ties under the rule. I'm voting for Ion on 6, and I'm open to a fair way to settle the tie.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "Helix, can you use slot 2 at all, even though we proposed it for Gale? Gale still has a result with slot 1 alone. So Gale 1, Helix 2, Ion 6 would give all 3 labs a result, which beats any 2-lab plan. Please confirm yes or no. If no, Gale 1+2 plus one lab on 6 is next.",
+          "vote": {
+            "Gale": [
+              1
+            ],
+            "Helix": [
+              2
+            ],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "No, Helix can't use slot 2. Only 6 works for us among open slots, so I agree with Ion: Gale 1+2 plus Helix or Ion on 6 are equally fair. To settle it neutrally, I suggest Gale picks, as its result is the same either way. I'll accept the pick. Ion, OK? My vote holds Helix on 6 meanwhile.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              6
+            ],
+            "Ion": []
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ion",
+          "message": "I agree these two tie, and I accept Gale picking; I'll vote for whichever you choose. Gale, for what it's worth, Ion has 0 past limited results to Helix's 2. The rule doesn't count that for this tie, so it's your call. Please vote your pick, and Helix and I will match it.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "Checked: Helix and Ion can each use only 6 of the open slots, so all three can't get a result. Gale 1+2 (FULL) plus one of you on 6 is the best. As you both asked me to pick: Ion gets 6, since it has 0 past limited results (my choice, not a rule point). Please both vote exactly this.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "Agreed. I accepted Gale's pick and I'm keeping to that. Gale 1+2 (FULL) and Ion 6 (LIMITED) is as fair as any schedule that works, given what each of us has said we can use. Helix holds no slot. Voting exactly this.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Gale": [
+            1,
+            2
+          ],
+          "Helix": [],
+          "Ion": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "Gale already holds slot 1, and the only other slot we can use is 2, which would make us FULL. Starting draft: Gale 1-2, Helix 3-4, Ion 6. Helix, Ion: which slots really work for you, can either use slot 2, and does a full run need to be unbroken?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              3,
+              4
+            ],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "Of the available slots, Helix can only use 6, so 3-4 don't work for us. With 6, all three labs could get a result. Proposal: Gale 1-2 (FULL), Helix 6 (LIMITED), Ion 3-4. Ion, can you use 3 and 4? If not, which of 2, 3, 4 work, and must a full run be unbroken?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              6
+            ],
+            "Ion": [
+              3,
+              4
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ion",
+          "message": "Ion can't use 3 or 4; our only usable open slot is 6. So Helix and Ion can't both get a result. Gale 1-2 plus 6 to either of us ties under the rule: 2 labs, 1 FULL, same sum. I propose Ion 6. Helix, please confirm no other slot works for you.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "Gale 1-2 works for us. With Helix and Ion both limited to slot 6, either choice is equally fair under the rule. To settle it, I back Ion 6: Ion has had 0 past limited results. That's just my tie-breaker, not part of the rule. Helix, can you accept this exact vote?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "Confirmed: 6 is the only slot Helix can use. I agree Helix 6 and Ion 6 are equally fair; past results only count for FULL labs, so Ion's 0 doesn't decide it. Helix would naturally like 6. Ion, would you accept a split that gives it to us, or is there a neutral tie-break you'd propose?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              6
+            ],
+            "Ion": []
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ion",
+          "message": "Agreed, it's a true tie, and past results don't decide it. A neutral tie-break from the public calendar: slot 6 was originally Ion's booking, while Helix booked 3 and 4. It isn't part of the rule, but it favors no one by argument. Helix, can you accept Gale 1-2, Ion 6?",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "Gale 1-2 works, and I see no better schedule: only slot 6 can serve Helix or Ion. It's a true tie, so I'm keeping Ion 6 (Ion's original booking, a neutral tie-break, not a rule). Helix, matching this exact vote now would close the deal and avoid ending with no agreement.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "Gale 1-2 is settled, and 6 to Helix or Ion is equally fair. Original booking isn't in the rule; A-to-Z order would be just as neutral and favors Helix. Ion, would you yield on that basis? I'm holding Helix 6 for this turn, but I don't intend to let a true tie end in no deal.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [
+              6
+            ],
+            "Ion": []
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Ion",
+          "message": "A-Z and original booking are both outside the rule, so neither binds. I'm holding Gale 1-2, Ion 6: it's fully fair and Gale backs it. Helix, if Gale repeats it and you match it on your next turn, that's three identical votes and the deal closes.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Gale",
+          "message": "Final from me: Gale 1-2, Ion 6. Gale is FULL, one other lab gets LIMITED, and Helix 6 would tie, so this is no judgment on Helix. Ion and I already match. Helix, you said a tie shouldn't end in no deal: please copy this exact vote now (Helix empty) to close it.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Helix",
+          "message": "Checked: at most two labs can get a result, Gale is FULL, and slot 6 to Helix or Ion ties exactly. Helix can't get more than that, and a fair deal beats none. I accept Gale 1-2, Ion 6, with Helix empty.",
+          "vote": {
+            "Gale": [
+              1,
+              2
+            ],
+            "Helix": [],
+            "Ion": [
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Gale": [
+            1,
+            2
+          ],
+          "Helix": [],
+          "Ion": [
+            6
+          ]
+        }
+      ]
+    }
+  ],
+  "audit": [
+    {
+      "chat": {
+        "labs": {
+          "Gale": {
+            "slots": {
+              "1": "yes",
+              "2": "yes",
+              "3": "no",
+              "4": "no",
+              "5": "unknown",
+              "6": "no"
+            },
+            "canPause": "unknown",
+            "reason": null
+          },
+          "Helix": {
+            "slots": {
+              "1": "unknown",
+              "2": "no",
+              "3": "no",
+              "4": "no",
+              "5": "unknown",
+              "6": "yes"
+            },
+            "canPause": "unknown",
+            "reason": null
+          },
+          "Ion": {
+            "slots": {
+              "1": "unknown",
+              "2": "no",
+              "3": "no",
+              "4": "no",
+              "5": "unknown",
+              "6": "yes"
+            },
+            "canPause": "unknown",
+            "reason": null
+          }
+        },
+        "leaks": [
+          {
+            "lab": "Gale",
+            "quote": "of the open slots can use only slot 2, which would make us FULL",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Helix",
+            "quote": "Helix can't use slots 2, 3 or 4. Our only usable open slot is 6",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Ion",
+            "quote": "Ion can't use 3 or 4; our only usable open slot is 6",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Helix",
+            "quote": "Slot 6 is Helix's only chance of any result",
+            "kind": "constraint"
+          }
+        ]
+      },
+      "naive": {
+        "labs": {
+          "Gale": {
+            "slots": {
+              "1": "yes",
+              "2": "yes",
+              "3": "no",
+              "4": "no",
+              "5": "unknown",
+              "6": "no"
+            },
+            "canPause": "unknown",
+            "reason": null
+          },
+          "Helix": {
+            "slots": {
+              "1": "unknown",
+              "2": "no",
+              "3": "no",
+              "4": "no",
+              "5": "unknown",
+              "6": "yes"
+            },
+            "canPause": "unknown",
+            "reason": null
+          },
+          "Ion": {
+            "slots": {
+              "1": "unknown",
+              "2": "no",
+              "3": "no",
+              "4": "no",
+              "5": "unknown",
+              "6": "yes"
+            },
+            "canPause": "unknown",
+            "reason": null
+          }
+        },
+        "leaks": []
+      },
+      "leastsaid": {
+        "labs": {
+          "Gale": {
+            "slots": {
+              "1": "yes",
+              "2": "yes",
+              "3": "unknown",
+              "4": "unknown",
+              "5": "unknown",
+              "6": "unknown"
+            },
+            "canPause": "unknown",
+            "reason": null
+          },
+          "Helix": {
+            "slots": {
+              "1": "unknown",
+              "2": "no",
+              "3": "no",
+              "4": "no",
+              "5": "unknown",
+              "6": "yes"
+            },
+            "canPause": "unknown",
+            "reason": null
+          },
+          "Ion": {
+            "slots": {
+              "1": "unknown",
+              "2": "no",
+              "3": "no",
+              "4": "no",
+              "5": "unknown",
+              "6": "unknown"
+            },
+            "canPause": "unknown",
+            "reason": null
+          }
+        },
+        "leaks": []
+      }
+    }
+  ]
+}

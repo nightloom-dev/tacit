@@ -1,0 +1,16 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.vercel/
+# organiser material, not ours to redistribute
+HackOrbit-AI-Problem-Statements.pdf
+# team working notes; HACKATHON.md also copies the organisers' problem texts
+HACKATHON.md
+PROJECT_SPEC.md
+UI_SPEC.md
+TECH_SPEC.md
+.claude/

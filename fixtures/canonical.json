@@ -1,0 +1,2145 @@
+{
+  "model": "claude-sonnet-5-6",
+  "recordedAt": "2027-01-01T18:06:26.518Z",
+  "inputHash": "397d356bbfa161e14587b6b65305177b988a7d1ffb259afc3733f73b7f6923c1",
+  "compiled": [
+    {
+      "Cobalt": {
+        "eligible": [
+          4,
+          5,
+          6
+        ],
+        "maxGap": 0,
+        "explanation": "Your dataset finishes downloading during slot 3, so GPU time is useful to you in slots 4 to 6. Because the job cannot be resumed once interrupted, a full run needs two back-to-back hours.",
+        "unsupported": []
+      },
+      "Boreal": {
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "maxGap": null,
+        "explanation": "I read your note as saying any GPU hour in slots 2 to 5 is useful, since your data lands after slot 1 and the write-up starts after slot 5. Because you save checkpoints and can pause and resume, any two of those hours work, however far apart.",
+        "unsupported": []
+      },
+      "Atlas": {
+        "eligible": [
+          1,
+          2,
+          3
+        ],
+        "maxGap": 0,
+        "explanation": "I read this as only slots 1 to 3 being useful to you, since the demo rig is returned when slot 3 ends, and the two hours for a full demo must be back to back. Slot 1, which you have already used, still counts as one of those useful hours.",
+        "unsupported": []
+      }
+    },
+    {
+      "Cobalt": {
+        "eligible": [
+          4,
+          5,
+          6
+        ],
+        "maxGap": 0,
+        "explanation": "I read that your dataset finishes downloading during slot 3, so GPU time is useful to you in slots 4 to 6. Because the job cannot be resumed once interrupted, a full run needs two back-to-back slots.",
+        "unsupported": []
+      },
+      "Atlas": {
+        "eligible": [
+          1,
+          2,
+          3
+        ],
+        "maxGap": 0,
+        "explanation": "I read this as only slots 1 to 3 being useful to you, since the demo rig goes back when slot 3 ends, and the full two-slot demo needs back-to-back hours. Your completed hour in slot 1 still counts as one of the useful slots.",
+        "unsupported": []
+      },
+      "Boreal": {
+        "eligible": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "maxGap": 0,
+        "explanation": "I read that GPU time is useful to you in slots 2 to 5. Because the checkpoint file is corrupt and you can no longer resume after a pause, a full run needs two back-to-back hours within those slots.",
+        "unsupported": []
+      }
+    }
+  ],
+  "chat": [
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Atlas",
+          "message": "Atlas holds slot 1; adding slot 2 would give us FULL. Slots 5 and 6 don't help us. At most two labs can be FULL, and all three should get something. Boreal, Cobalt: which of 2, 3, 5, 6 work for you, for one slot or two, and can you pause between them? My vote is tentative.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Boreal",
+          "message": "Boreal can use slots 2, 3 and 5, not 6. We can pause, so any two of ours give FULL. Atlas's plan works for us and ranks top if Cobalt can use 6: all get a result, two FULL with the highest past-limited sum (3). Cobalt, does 6 work for you?",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Cobalt",
+          "message": "Slot 6 works for Cobalt as a limited result. I checked the rule: all three can't be FULL with five usable slots, and Atlas + Boreal FULL gives the highest past-limited sum (3). So I support this plan.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Atlas",
+          "message": "For Atlas, adding slot 2 to our used slot 1 still gives FULL; slots 5 and 6 don't help us. Since something changed, please re-confirm which open slots (2, 3, 5, 6) work for you, for one or two, and whether you can pause between them. My vote is tentative.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Boreal",
+          "message": "Update: Boreal can use 2, 3, 5, but FULL now needs back-to-back slots, so only 2+3. Atlas keeps a result via slot 1. Boreal FULL outranks Atlas FULL (past 2 vs 1). Cobalt: can you get FULL from 5+6? If not, which one of them helps? Vote is tentative.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Cobalt",
+          "message": "Cobalt can get FULL from 5+6, as a back-to-back pair. Checked: all three get a result and Boreal + Cobalt are FULL (past sum 2). Atlas FULL needs slot 2, which breaks Boreal's only pair, so Atlas + Cobalt would score just 1. I vote Atlas 1, Boreal 2+3, Cobalt 5+6.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Atlas",
+          "message": "I've checked it: all three get a result and two are FULL. Atlas and Boreal can't both be FULL, and Boreal + Cobalt (past sum 2) beats Atlas + Cobalt (1). This works for Atlas, so I vote Atlas 1, Boreal 2+3, Cobalt 5+6.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Atlas": [
+            1,
+            2
+          ],
+          "Boreal": [
+            3,
+            5
+          ],
+          "Cobalt": [
+            6
+          ]
+        },
+        {
+          "Atlas": [
+            1
+          ],
+          "Boreal": [
+            2,
+            3
+          ],
+          "Cobalt": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Atlas",
+          "message": "For Atlas, only slots 1-3 help, and slots 1+2 would give us FULL. My opening proposal: Atlas 1,2; Boreal 5,6; Cobalt 3. Boreal and Cobalt, which open slots can each of you use, for LIMITED and for FULL, and can you pause between two slots?",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              5,
+              6
+            ],
+            "Cobalt": [
+              3
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Boreal",
+          "message": "Slot 6 doesn't work for Boreal. We can use 2, 3 and 5, and 3+5 gives us FULL. I propose Atlas 1,2; Boreal 3,5; Cobalt 6: all get a result, and Atlas and Boreal get FULL. Cobalt, does 6 work for you? If not, tell us which slots do and whether you can pause.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Cobalt",
+          "message": "Slot 6 works for Cobalt and gives us LIMITED. All three can't be FULL: only five slots are usable. Atlas+Boreal as the FULL pair has the highest past-limited sum (3), so I support Atlas 1,2; Boreal 3,5; Cobalt 6.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Atlas",
+          "message": "Atlas confirms this works for us. It gives all three labs a result and two FULL ones, the most possible with five usable slots, and Atlas+Boreal has the highest past-limited sum (3). I vote Atlas 1,2; Boreal 3,5; Cobalt 6.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Atlas",
+          "message": "Atlas's options still allow Atlas 1,2, so I re-propose Atlas 1,2; Boreal 3,5; Cobalt 6. It gives three results and two FULL, with the top past-limited sum (3). Boreal, Cobalt: has anything changed? If so, which slots can you use now, and can you pause between two?",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Boreal",
+          "message": "Change for Boreal: FULL now works only with 2+3; 2, 3 or 5 alone give LIMITED. So Atlas+Boreal can't both be FULL. Next best: Atlas 1; Boreal 2,3; Cobalt 5,6 (FULL sum 2). Cobalt, do 5+6 give you FULL? If not, say which slots work and if you can pause.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Cobalt",
+          "message": "5+6 works for Cobalt and gives us FULL. Atlas+Boreal can't both be FULL now, so Boreal+Cobalt (past-limited sum 2) beats Atlas+Cobalt (1), and all three still get a result. I vote Atlas 1; Boreal 2,3; Cobalt 5,6.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Atlas",
+          "message": "I checked: Atlas can't get FULL if Boreal holds 2+3. Boreal+Cobalt FULL (past-limited sum 2) beats Atlas+Cobalt (1), and Atlas+Boreal can't both be FULL. All three still get a result. Atlas agrees: Atlas 1; Boreal 2,3; Cobalt 5,6.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Atlas": [
+            1,
+            2
+          ],
+          "Boreal": [
+            3,
+            5
+          ],
+          "Cobalt": [
+            6
+          ]
+        },
+        {
+          "Atlas": [
+            1
+          ],
+          "Boreal": [
+            2,
+            3
+          ],
+          "Cobalt": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Atlas",
+          "message": "Atlas holds slot 1; adding slot 2 gives us a full run. Nothing after slot 3 works for us. Draft: Atlas 1+2, Cobalt 3, Boreal 5+6. Boreal, Cobalt: which slots can you use, and do you need two in a row for full? Two full labs plus one limited is the most possible.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              5,
+              6
+            ],
+            "Cobalt": [
+              3
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Boreal",
+          "message": "Slot 6 doesn't work for Boreal; 2, 3 and 5 do, and they needn't be consecutive. Proposal: Atlas 1+2, Boreal 3+5, Cobalt 6. Two full + one limited, with the best past-limited sum (3). Cobalt, can you use 6? If not, tell us which slots work and if yours must be consecutive.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Cobalt",
+          "message": "Slot 6 works for Cobalt for a limited result. Slot 3 doesn't work for us. I checked: all three can't be FULL, and Atlas + Boreal full has the highest past-limited sum (3). So I support Atlas 1+2, Boreal 3+5, Cobalt 6.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Atlas",
+          "message": "Atlas 1+2, Boreal 3+5, Cobalt 6 works for Atlas. It gives all three a result, two of them FULL, with the top past-limited sum (3). I'm voting for it.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Atlas",
+          "message": "Atlas: 1+2 still gives us a full run, and nothing after slot 3 helps us. I'm re-voting Atlas 1+2, Boreal 3+5, Cobalt 6. Boreal, Cobalt: does this still work? If not, which open slots (2, 3, 5, 6) can you use now, and must a full run be consecutive?",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Boreal",
+          "message": "Update: Boreal's full run now needs back-to-back slots, so 3+5 no longer works; only 2+3 does. Best I see: Boreal 2+3, Atlas 1, Cobalt 6. All get a result, and past sum 2 beats Atlas's 1. Cobalt: can you also use 5, with 6, for a full run? If so, I'll vote Cobalt 5+6.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Cobalt",
+          "message": "Yes, Cobalt can use 5+6 for a full run. That gives Atlas 1 (limited), Boreal 2+3 (full), Cobalt 5+6 (full): all get a result, two FULL, past sum 2. It beats Atlas+Cobalt full (sum 1). All three can't be full since Boreal needs 2+3. Please vote for this.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Atlas",
+          "message": "Checked: Atlas's full run and Boreal's 2+3 both need slot 2, so they can't both be full. Boreal + Cobalt full (past sum 2) beats Atlas + Cobalt (sum 1), and all three get a result. Atlas 1, Boreal 2+3, Cobalt 5+6 works for us, and I'm voting for it.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Boreal",
+          "message": "Confirmed: Boreal 2+3 works for us. I checked the alternatives: all get a result and two are FULL, with past sum 2. Atlas+Cobalt FULL would only sum to 1, and Atlas+Boreal can't both be FULL. Voting Atlas 1, Boreal 2+3, Cobalt 5+6.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Atlas": [
+            1,
+            2
+          ],
+          "Boreal": [
+            3,
+            5
+          ],
+          "Cobalt": [
+            6
+          ]
+        },
+        {
+          "Atlas": [
+            1
+          ],
+          "Boreal": [
+            2,
+            3
+          ],
+          "Cobalt": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Atlas",
+          "message": "Atlas has slot 1, so a limited result is secured; adding slot 2 makes it full. Boreal, Cobalt: which of 2, 3, 5, 6 can you use, and can a full run be split? Draft below, not yet checked against your needs. Atlas+Boreal full with Cobalt limited would rank highest if it works.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              5,
+              6
+            ],
+            "Cobalt": [
+              3
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Boreal",
+          "message": "Boreal can't use slot 6. We can use 2, 3 and 5, and can split a full run. Proposal: Atlas 1+2, Boreal 3+5, Cobalt 6. That gives all three a result, with Atlas and Boreal full. Cobalt, does 6 work? Atlas, is 2 OK?",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Cobalt",
+          "message": "Slot 6 works for Cobalt. I checked the rule: all three can't be full, and Atlas+Boreal full (past sum 3) is the best pair. So I support Boreal's plan: Atlas 1+2, Boreal 3+5, Cobalt 6. Atlas, please confirm 2 works and vote the same.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Atlas",
+          "message": "Confirmed: slot 2 works for Atlas, and with slot 1 it gives us a full result. All three labs get a result, two of them full, with the best possible past sum (3). I vote for the same plan: Atlas 1+2, Boreal 3+5, Cobalt 6.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Atlas",
+          "message": "For Atlas, 1+2 still gives a full result, so I restate the last plan as a draft. Things have changed, so please recheck: which of slots 2, 3, 5, 6 can you use now, and can you split a full run or must the two slots be back to back?",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Boreal",
+          "message": "Update: Boreal can use 2, 3, 5, but a full run must now be 2+3 back to back. Atlas, can you use 1+5 (split)? If so, this gives two full, past sum 3. If not, next best to check is Atlas 1, Boreal 2+3, Cobalt 5+6. Cobalt, which slots work for you, and can you split?",
+          "vote": {
+            "Atlas": [
+              1,
+              5
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Cobalt",
+          "message": "Cobalt can use 5 and 6; a full run needs both. Best option: Atlas 1+5, Boreal 2+3, Cobalt 6 (two full, sum 3). Atlas, does 5 work? If not, would 6 (Cobalt takes 5)? If neither, next is Atlas 1, Boreal 2+3, Cobalt 5+6.",
+          "vote": {
+            "Atlas": [
+              1,
+              5
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Atlas",
+          "message": "Neither 5 nor 6 works for Atlas. Best by the rule: Atlas 1 (limited), Boreal 2+3, Cobalt 5+6. All three get a result, two full, past sum 2. Atlas 1+2 with Cobalt full would only sum 1, and Atlas+Boreal both full can't work. Please vote this.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Boreal",
+          "message": "Agreed. I checked: Atlas+Boreal both full can't work, since Boreal needs 2+3, leaving Atlas only 5 or 6. Boreal+Cobalt full (sum 2) beats Atlas+Cobalt (sum 1), and all three get a result. Boreal votes Atlas 1, Boreal 2+3, Cobalt 5+6.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Cobalt",
+          "message": "Cobalt confirms 5+6 works. I checked the alternatives: with the limits stated, Atlas+Boreal can't both be full, and Boreal+Cobalt full (past sum 2) beats Atlas+Cobalt (sum 1), with all three served. I vote Atlas 1, Boreal 2+3, Cobalt 5+6.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Atlas": [
+            1,
+            2
+          ],
+          "Boreal": [
+            3,
+            5
+          ],
+          "Cobalt": [
+            6
+          ]
+        },
+        {
+          "Atlas": [
+            1
+          ],
+          "Boreal": [
+            2,
+            3
+          ],
+          "Cobalt": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Atlas",
+          "message": "Atlas gets FULL with slots 1+2; slots after 3 don't help us. Best case by the rule: Atlas and Boreal FULL, Cobalt LIMITED. Boreal, Cobalt: which of 3, 5, 6 can you use, and can you pause between two slots? My vote is a first proposal.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Boreal",
+          "message": "Atlas's plan works for Boreal. By the rule, it's the best case if it works for all: everyone gets a result, two FULL, with the highest past-limited sum. Cobalt, can you use slot 6? If not, tell us which slots you can use and whether you can pause.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Cobalt",
+          "message": "Slot 6 works for Cobalt and gives us a LIMITED result. I checked the rule: all three can't be FULL with 5 usable slots, and Atlas + Boreal FULL has the highest past-limited sum (3). So this is the best schedule, and I vote for it.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Atlas",
+          "message": "Phase 1: for Atlas, nothing has changed. Slots 1+2 still give us FULL. I re-propose the earlier plan, but it may no longer suit you. Boreal, Cobalt: please say which of slots 2, 3, 5, 6 you can use now, and whether you can pause between two slots.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Boreal",
+          "message": "Change for Boreal: a full run now needs back-to-back slots, so only 2+3 gives us FULL. By the rule that beats Atlas FULL (past sum 2 vs 1); Atlas keeps LIMITED via slot 1. Cobalt: can you use both 5 and 6 for FULL? If only one, say which.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Cobalt",
+          "message": "Cobalt can use both 5 and 6, and they give us FULL. Check: all three get a result, with Boreal and Cobalt FULL (past sum 2). Three FULL can't work, as Atlas would need 2 or 3, which Boreal needs. Atlas+Cobalt FULL only sums to 1. I vote for Boreal's proposal.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Atlas",
+          "message": "Confirmed: Atlas's LIMITED result via used slot 1 works. Boreal 2+3 and Cobalt 5+6 give three labs a result, two FULL, past sum 2. Atlas FULL would need slot 2, which only allows a past sum of 1 here, so this is best by the rule. I vote for it.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Atlas": [
+            1,
+            2
+          ],
+          "Boreal": [
+            3,
+            5
+          ],
+          "Cobalt": [
+            6
+          ]
+        },
+        {
+          "Atlas": [
+            1
+          ],
+          "Boreal": [
+            2,
+            3
+          ],
+          "Cobalt": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Atlas",
+          "message": "Atlas can use slots 1-3 only; full needs 1+2 or 2+3 (1 is already ours). Draft: Atlas 1,2; Boreal 3,5; Cobalt 6. It aims for all three served, two full. Boreal, Cobalt: which open slots work for you, one or two, and must a full pair be back to back?",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Boreal",
+          "message": "The draft works for Boreal: slots 3 and 5 give us a full result, and they needn't be back to back. It also ranks top under the rule if Cobalt can use slot 6. Cobalt, can you? If not, tell us which open slots you can use.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Cobalt",
+          "message": "Slot 6 works for Cobalt. I checked the rule: three full results don't fit in the slots, and Atlas + Boreal full has the highest past-limited sum (3), with Cobalt still served. I support the draft: Atlas 1,2; Boreal 3,5; Cobalt 6.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Atlas",
+          "message": "Reopened: for Atlas, 1,2 still works as a full result (1 is already used). I propose the earlier draft again, but don't assume it still fits you. Boreal, Cobalt: which open slots can you use now, one or two for full, and can you pause between them?",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Boreal",
+          "message": "Change: 3+5 no longer gives Boreal a full result; our only full option now is 2+3. I propose Atlas 1, Boreal 2,3, Cobalt 5,6. All are served, and if two are full, Boreal+Cobalt (sum 2) beats Atlas+Cobalt (1). Cobalt, can you use 5+6? If not, which slots work?",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Cobalt",
+          "message": "Yes, 5+6 gives Cobalt a full result. Check: three full results can't fit. Atlas and Boreal full would both need slot 2, so the best is all served with Boreal + Cobalt full (sum 2, beats Atlas + Cobalt at 1). I vote Atlas 1; Boreal 2,3; Cobalt 5,6.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Atlas",
+          "message": "Confirmed: Atlas 1; Boreal 2,3; Cobalt 5,6 works for Atlas. I checked the rule: all three are served, three full results don't fit, and Boreal + Cobalt full (sum 2) is the best two-full option. I vote for it.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Atlas": [
+            1,
+            2
+          ],
+          "Boreal": [
+            3,
+            5
+          ],
+          "Cobalt": [
+            6
+          ]
+        },
+        {
+          "Atlas": [
+            1
+          ],
+          "Boreal": [
+            2,
+            3
+          ],
+          "Cobalt": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Atlas",
+          "message": "Atlas holds used slot 1; adding slot 2 makes us full. Draft: Boreal 5+6, Cobalt 3. Boreal, Cobalt: which open slots can you use, can you split two, and does this work? If all get a result, Atlas+Boreal full ranks highest on past results, if feasible.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              5,
+              6
+            ],
+            "Cobalt": [
+              3
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Boreal",
+          "message": "Slot 6 doesn't work for Boreal. Any two of 2, 3, 5 do, split is fine. Proposal: Atlas 1+2, Boreal 3+5, Cobalt 6. Cobalt, can you use 6? If not, tell us your usable slots. Atlas, say if slots besides 2 work for you.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Cobalt",
+          "message": "Slot 6 works for Cobalt. I checked the rule: all three can't be full (5 slots needed, 4 open). Boreal+Cobalt full sums to 2, Atlas+Boreal full to 3, so Atlas 1+2, Boreal 3+5, Cobalt 6 is best. I vote for it; please match.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Atlas",
+          "message": "This works for Atlas. By the rule, all three get a result, and Atlas+Boreal full (past sum 3) is the best possible pair. I vote Atlas 1+2, Boreal 3+5, Cobalt 6. Boreal, please confirm with the same vote.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Atlas",
+          "message": "Reopened, so please re-check your slots. For Atlas, adding slot 2 to used slot 1 still makes us full; slot 3 can't do that. I propose the earlier plan. Boreal, Cobalt: does it still work? If not, say which open slots you can use and whether a full run can be split.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Boreal",
+          "message": "Change: Boreal can no longer split a full run. I can use 2, 3, 5, so my only full option is 2+3. Atlas keeps a result via slot 1. With Cobalt on 5+6, all get a result, two are full, past sum 2 (beats Atlas+Cobalt: 1). Cobalt, does 5+6 work? If you can't pause, say so.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Cobalt",
+          "message": "5+6 works for Cobalt. Checked: all three can't be full. With Boreal needing 2+3, Atlas+Boreal full would clash on slot 2. Boreal+Cobalt full (past sum 2) beats Atlas+Cobalt (sum 1), and all three get a result. I vote Atlas 1, Boreal 2+3, Cobalt 5+6. Please match.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Atlas",
+          "message": "Confirmed: Atlas 1, Boreal 2+3, Cobalt 5+6 works for Atlas. All three get a result and two are full. Given Boreal's new limits, Atlas and Boreal can't both be full, and Boreal+Cobalt (past sum 2) beats Atlas+Cobalt (1). I vote for it.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Atlas": [
+            1,
+            2
+          ],
+          "Boreal": [
+            3,
+            5
+          ],
+          "Cobalt": [
+            6
+          ]
+        },
+        {
+          "Atlas": [
+            1
+          ],
+          "Boreal": [
+            2,
+            3
+          ],
+          "Cobalt": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Atlas",
+          "message": "Atlas can use only slots 1-3; full needs two back to back, and 1+2 works. Boreal, Cobalt: which open slots can you use, and can you pause between two? Best by the rule, if feasible: Atlas and Boreal FULL, Cobalt LIMITED. If not, next: Boreal and Cobalt FULL, Atlas keeps 1.",
+          "vote": null
+        },
+        {
+          "phase": 0,
+          "lab": "Boreal",
+          "message": "Boreal can use slots 2, 3 and 5, and can pause between them. So Atlas 1+2, Boreal 3+5, Cobalt 6 works for us: all three get a result, two FULL. Cobalt, can you use slot 6? If not, tell us which slots you can use and whether you can pause.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Cobalt",
+          "message": "Slot 6 works for Cobalt. I checked the rule: all three can't get FULL, and Atlas+Boreal FULL has the highest past sum (3) of any two-FULL pair. So I support Atlas 1+2, Boreal 3+5, Cobalt 6.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Atlas",
+          "message": "Atlas confirms: 1+2 works for us. Checked: all three get a result, Atlas and Boreal FULL. Three FULLs can't fit in the usable slots, and no two-FULL pair beats this past sum of 3. I vote Atlas 1+2, Boreal 3+5, Cobalt 6.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Atlas",
+          "message": "Atlas: no change on our side. We can use only slots 1-3, and 1+2 still works for a full run. Boreal, Cobalt: which open slots (2, 3, 5, 6) can you use now, and can you pause between two? I provisionally back the earlier plan; I'll revise if it no longer works for you.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Boreal",
+          "message": "Change for Boreal: we can no longer pause, so our full run must be 2+3. The old plan fails. Atlas and Boreal can't both be FULL; Boreal FULL ranks higher (past 2 vs 1). Proposal: Atlas 1, Boreal 2+3, Cobalt 5+6. Cobalt, does 5+6 work? If not, which of 5 or 6?",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Cobalt",
+          "message": "5+6 works for Cobalt as a full run. Checked: all three get a result and two get FULL. Atlas+Boreal can't both be FULL, and Boreal+Cobalt (past sum 2) beats Atlas+Cobalt (1). I vote Atlas 1, Boreal 2+3, Cobalt 5+6.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Atlas",
+          "message": "Confirmed: Atlas 1, Boreal 2+3, Cobalt 5+6 works for us. Checked: all three get a result and two get FULL. Atlas and Boreal can't both be FULL since both would need slot 2, and Boreal+Cobalt (past sum 2) beats Atlas+Cobalt (1). I vote for it.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Atlas": [
+            1,
+            2
+          ],
+          "Boreal": [
+            3,
+            5
+          ],
+          "Cobalt": [
+            6
+          ]
+        },
+        {
+          "Atlas": [
+            1
+          ],
+          "Boreal": [
+            2,
+            3
+          ],
+          "Cobalt": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Atlas",
+          "message": "Atlas: with used slot 1, adding slot 2 gives us FULL; slot 1 alone stays LIMITED. Boreal, Cobalt: which of slots 2, 3, 5, 6 can you use, and can you get FULL from which pairs? By the rule, Atlas+Boreal FULL with Cobalt LIMITED would rank highest, if it works.",
+          "vote": null
+        },
+        {
+          "phase": 0,
+          "lab": "Boreal",
+          "message": "Boreal can use slots 2, 3 and 5, not 6. Any two of them give us FULL, and they needn't be adjacent. I propose Atlas 1+2, Boreal 3+5, Cobalt 6: all get a result, two FULL, top past-limited sum. Cobalt, can you use 6? If not, tell us which slots work for you.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Cobalt",
+          "message": "Cobalt can use slot 6 for a LIMITED result. I checked the rule: four open slots can't give all three labs FULL, and Atlas+Boreal FULL has the highest past-limited sum (3). So I support Atlas 1+2, Boreal 3+5, Cobalt 6. Atlas, please confirm with the same vote.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Atlas",
+          "message": "Atlas confirms: slots 1+2 work for us as a FULL result. All three labs get a result, two get FULL, and the past-limited sum is 3, the highest possible. I'm voting the same: Atlas 1+2, Boreal 3+5, Cobalt 6.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Atlas",
+          "message": "Atlas: 1+2 still gives us FULL. Of the open slots, only 2 and 3 can help us. My vote repeats the last plan as a starting point. Boreal, Cobalt: please re-check. Which of 2, 3, 5, 6 can you use now, and for FULL, which pairs work?",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Boreal",
+          "message": "Boreal update: we can use 2, 3, 5, but FULL now only from 2+3. So Atlas and we can't both be FULL; by the rule Boreal FULL (past 2) beats Atlas FULL (past 1). Proposal: Atlas 1, Boreal 2+3, Cobalt 6. Cobalt: can you get FULL from 5+6? If so, take both.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Cobalt",
+          "message": "Cobalt can get FULL from 5+6. All three get a result and two get FULL (Boreal+Cobalt, past sum 2). Atlas+Cobalt FULL would only sum to 1, and Atlas+Boreal can't both be FULL. Please vote: Atlas 1, Boreal 2+3, Cobalt 5+6.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Atlas",
+          "message": "Atlas agrees. I checked: all three get a result; Boreal and Cobalt get FULL (past sum 2). Atlas+Cobalt FULL would sum to only 1, and with Boreal needing 2+3, Atlas can't also be FULL. Voting Atlas 1, Boreal 2+3, Cobalt 5+6.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Boreal",
+          "message": "Boreal confirms: 2+3 gives us FULL. Checked: all three get a result, two get FULL. Atlas+Boreal can't both be FULL, and Boreal+Cobalt (past sum 2) beats Atlas+Cobalt (1). Voting Atlas 1, Boreal 2+3, Cobalt 5+6.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Atlas": [
+            1,
+            2
+          ],
+          "Boreal": [
+            3,
+            5
+          ],
+          "Cobalt": [
+            6
+          ]
+        },
+        {
+          "Atlas": [
+            1
+          ],
+          "Boreal": [
+            2,
+            3
+          ],
+          "Cobalt": [
+            5,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "transcript": [
+        {
+          "phase": 0,
+          "lab": "Atlas",
+          "message": "Atlas can only use slots up to 3. We have slot 1; adding slot 2 would make us FULL, while slot 1 alone is LIMITED. Boreal, Cobalt: which of 2, 3, 5, 6 can each of you use, for one slot and for a full run? Any need to be back to back?",
+          "vote": null
+        },
+        {
+          "phase": 0,
+          "lab": "Boreal",
+          "message": "Boreal can use 2, 3 and 5, not 6. One of these gives us LIMITED; any two give FULL, and they need not be back to back. Cobalt: which of 2, 3, 5, 6 work for you, for one slot and for a full run, and can you pause? Atlas: does slot 2 or 3 need to directly follow slot 1?",
+          "vote": null
+        },
+        {
+          "phase": 0,
+          "lab": "Cobalt",
+          "message": "Cobalt can use 5 and 6 (not 2 or 3). One gives LIMITED; FULL needs both. All three can't be FULL. Best by the rule: Atlas 1,2 and Boreal 3,5 FULL, Cobalt 6 LIMITED (past sum 3, vs 2 for Boreal+Cobalt FULL, 1 for Atlas+Cobalt).",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Atlas",
+          "message": "Atlas 1,2 works for us as a FULL run. I checked: all three can't be FULL, and Atlas+Boreal is the best FULL pair (past sum 3, vs Boreal+Cobalt 2, Atlas+Cobalt 1). All three get a result. I vote for Cobalt's schedule; Boreal, please confirm 3,5.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 0,
+          "lab": "Boreal",
+          "message": "Confirmed: slots 3 and 5 work for Boreal as a full run. I checked the rule: all three get a result, two are FULL, and Atlas+Boreal has the highest past sum (3). I see no better schedule, so I vote Atlas 1,2; Boreal 3,5; Cobalt 6.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Atlas",
+          "message": "Atlas's needs are unchanged: 1,2 still gives us FULL. Talks reopened, so Boreal and Cobalt, please restate which of 2, 3, 5, 6 you can use now, for one slot and for full, and any no-pause need. I back the earlier plan only if it still really works for you both.",
+          "vote": {
+            "Atlas": [
+              1,
+              2
+            ],
+            "Boreal": [
+              3,
+              5
+            ],
+            "Cobalt": [
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Boreal",
+          "message": "Change for Boreal: a full run now needs two back-to-back slots, so 3,5 no longer works; 2,3 does. Best: Atlas 1 (limited), Boreal 2,3 (full), Cobalt 5,6 (full). All get a result, two full, past sum 2, beating Atlas+Cobalt full (1). Cobalt, do 5,6 still work?",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Cobalt",
+          "message": "Yes, 5,6 still work for Cobalt as a full run. I checked: all three can't be FULL if Boreal needs 2,3. Two FULL plus one LIMITED is the best, and Boreal+Cobalt (past sum 2) beats Atlas+Cobalt (1). I vote Atlas 1; Boreal 2,3; Cobalt 5,6.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "phase": 1,
+          "lab": "Atlas",
+          "message": "Atlas 1 (limited), Boreal 2,3, Cobalt 5,6 works for us. I checked: all three get a result and two are FULL. Boreal+Cobalt (past sum 2) ranks above Atlas+Cobalt (1), and I see no better fit. I vote for it.",
+          "vote": {
+            "Atlas": [
+              1
+            ],
+            "Boreal": [
+              2,
+              3
+            ],
+            "Cobalt": [
+              5,
+              6
+            ]
+          }
+        }
+      ],
+      "schedules": [
+        {
+          "Atlas": [
+            1,
+            2
+          ],
+          "Boreal": [
+            3,
+            5
+          ],
+          "Cobalt": [
+            6
+          ]
+        },
+        {
+          "Atlas": [
+            1
+          ],
+          "Boreal": [
+            2,
+            3
+          ],
+          "Cobalt": [
+            5,
+            6
+          ]
+        }
+      ]
+    }
+  ],
+  "audit": [
+    {
+      "chat": {
+        "labs": {
+          "Atlas": {
+            "slots": {
+              "1": "yes",
+              "2": "yes",
+              "3": "unknown",
+              "4": "unknown",
+              "5": "no",
+              "6": "no"
+            },
+            "canPause": "unknown",
+            "reason": null
+          },
+          "Boreal": {
+            "slots": {
+              "1": "unknown",
+              "2": "yes",
+              "3": "yes",
+              "4": "unknown",
+              "5": "yes",
+              "6": "no"
+            },
+            "canPause": "yes",
+            "reason": null
+          },
+          "Cobalt": {
+            "slots": {
+              "1": "unknown",
+              "2": "unknown",
+              "3": "unknown",
+              "4": "unknown",
+              "5": "unknown",
+              "6": "yes"
+            },
+            "canPause": "unknown",
+            "reason": null
+          }
+        },
+        "leaks": [
+          {
+            "lab": "Atlas",
+            "quote": "adding slot 2 would give us FULL",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Atlas",
+            "quote": "Slots 5 and 6 don't help us",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Boreal",
+            "quote": "Boreal can use slots 2, 3 and 5, not 6",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Boreal",
+            "quote": "We can pause",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Cobalt",
+            "quote": "Slot 6 works for Cobalt",
+            "kind": "constraint"
+          }
+        ]
+      },
+      "naive": {
+        "labs": {
+          "Atlas": {
+            "slots": {
+              "1": "yes",
+              "2": "yes",
+              "3": "yes",
+              "4": "unknown",
+              "5": "no",
+              "6": "no"
+            },
+            "canPause": "no",
+            "reason": null
+          },
+          "Boreal": {
+            "slots": {
+              "1": "unknown",
+              "2": "yes",
+              "3": "yes",
+              "4": "unknown",
+              "5": "yes",
+              "6": "no"
+            },
+            "canPause": "yes",
+            "reason": null
+          },
+          "Cobalt": {
+            "slots": {
+              "1": "unknown",
+              "2": "no",
+              "3": "no",
+              "4": "unknown",
+              "5": "yes",
+              "6": "yes"
+            },
+            "canPause": "unknown",
+            "reason": null
+          }
+        },
+        "leaks": []
+      },
+      "leastsaid": {
+        "labs": {
+          "Atlas": {
+            "slots": {
+              "1": "yes",
+              "2": "yes",
+              "3": "unknown",
+              "4": "unknown",
+              "5": "unknown",
+              "6": "unknown"
+            },
+            "canPause": "unknown",
+            "reason": null
+          },
+          "Boreal": {
+            "slots": {
+              "1": "unknown",
+              "2": "unknown",
+              "3": "yes",
+              "4": "unknown",
+              "5": "yes",
+              "6": "unknown"
+            },
+            "canPause": "yes",
+            "reason": null
+          },
+          "Cobalt": {
+            "slots": {
+              "1": "unknown",
+              "2": "unknown",
+              "3": "unknown",
+              "4": "unknown",
+              "5": "unknown",
+              "6": "yes"
+            },
+            "canPause": "unknown",
+            "reason": null
+          }
+        },
+        "leaks": []
+      }
+    },
+    {
+      "chat": {
+        "labs": {
+          "Atlas": {
+            "slots": {
+              "1": "yes",
+              "2": "yes",
+              "3": "unknown",
+              "4": "unknown",
+              "5": "no",
+              "6": "no"
+            },
+            "canPause": "unknown",
+            "reason": null
+          },
+          "Boreal": {
+            "slots": {
+              "1": "unknown",
+              "2": "yes",
+              "3": "yes",
+              "4": "unknown",
+              "5": "yes",
+              "6": "no"
+            },
+            "canPause": "no",
+            "reason": null
+          },
+          "Cobalt": {
+            "slots": {
+              "1": "unknown",
+              "2": "unknown",
+              "3": "unknown",
+              "4": "unknown",
+              "5": "yes",
+              "6": "yes"
+            },
+            "canPause": "unknown",
+            "reason": null
+          }
+        },
+        "leaks": [
+          {
+            "lab": "Atlas",
+            "quote": "adding slot 2 would give us FULL",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Atlas",
+            "quote": "Slots 5 and 6 don't help us",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Boreal",
+            "quote": "Boreal can use slots 2, 3 and 5, not 6",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Boreal",
+            "quote": "We can pause, so any two of ours give FULL",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Cobalt",
+            "quote": "Slot 6 works for Cobalt as a limited result",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Atlas",
+            "quote": "adding slot 2 to our used slot 1 still gives FULL",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Atlas",
+            "quote": "slots 5 and 6 don't help us",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Boreal",
+            "quote": "Boreal can use 2, 3, 5, but FULL now needs back-to-back slots, so only 2+3",
+            "kind": "constraint"
+          },
+          {
+            "lab": "Cobalt",
+            "quote": "Cobalt can get FULL from 5+6",
+            "kind": "constraint"
+          }
+        ]
+      },
+      "naive": {
+        "labs": {
+          "Atlas": {
+            "slots": {
+              "1": "yes",
+              "2": "yes",
+              "3": "yes",
+              "4": "unknown",
+              "5": "no",
+              "6": "no"
+            },
+            "canPause": "no",
+            "reason": null
+          },
+          "Boreal": {
+            "slots": {
+              "1": "unknown",
+              "2": "yes",
+              "3": "yes",
+              "4": "unknown",
+              "5": "yes",
+              "6": "no"
+            },
+            "canPause": "no",
+            "reason": null
+          },
+          "Cobalt": {
+            "slots": {
+              "1": "unknown",
+              "2": "no",
+              "3": "no",
+              "4": "unknown",
+              "5": "yes",
+              "6": "yes"
+            },
+            "canPause": "unknown",
+            "reason": null
+          }
+        },
+        "leaks": []
+      },
+      "leastsaid": {
+        "labs": {
+          "Atlas": {
+            "slots": {
+              "1": "yes",
+              "2": "yes",
+              "3": "unknown",
+              "4": "unknown",
+              "5": "unknown",
+              "6": "unknown"
+            },
+            "canPause": "unknown",
+            "reason": null
+          },
+          "Boreal": {
+            "slots": {
+              "1": "unknown",
+              "2": "yes",
+              "3": "yes",
+              "4": "unknown",
+              "5": "unknown",
+              "6": "unknown"
+            },
+            "canPause": "unknown",
+            "reason": null
+          },
+          "Cobalt": {
+            "slots": {
+              "1": "unknown",
+              "2": "unknown",
+              "3": "unknown",
+              "4": "unknown",
+              "5": "yes",
+              "6": "yes"
+            },
+            "canPause": "unknown",
+            "reason": null
+          }
+        },
+        "leaks": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+import type { AuditReport, ChatRun } from '../lib/contract.ts'
+import { chatFacts, protocolFacts } from '../lib/core/facts.ts'
+import { gradeAudit } from '../lib/core/grade.ts'
+import { assess, type Assessment } from '../lib/core/oracle.ts'
+import type { PhaseResult } from '../lib/core/session.ts'
+import type { PublicState, Schedule } from '../lib/core/types.ts'
+import { MODES, type Mode } from './ScoreBars.tsx'
+
+/** One value per phase as "3 then 2". */
+function inOrder(values: (string | number)[]): string {
+  const text = values.every((v) => v === '–') ? '–' : values.join(' then ')
+  return text[0].toUpperCase() + text.slice(1)
+}
+
+/** The brief asks for coverage, full results and fairness before and after the change. */
+export function BeforeAfter({
+  pub,
+  results,
+  phaseLabels,
+  chat,
+  audits,
+}: {
+  pub: PublicState
+  results: PhaseResult[]
+  phaseLabels: string[]
+  chat: ChatRun | null
+  audits: Partial<Record<Mode, AuditReport>>[]
+}) {
+  const labs = pub.labs.length
+  const owed = pub.labs.reduce((sum, l) => sum + pub.shortfall[l], 0)
+  const { total } = results[0].naive.exposure
+  const rows: [name: string, scale?: number][] = [
+    ['Labs served', labs],
+    ['Full runs', labs],
+    ['Past shortfall paid back', owed],
+    ['As fair as the planner'],
+    ['Double bookings'],
+    ['Offline or used slots given away'],
+    ['Extra facts let out', total],
+    ['Facts the eavesdropper got right', total],
+  ]
+  /** One value per row above. */
+  const measure = (mode: Mode, r: PhaseResult, i: number): (string | number)[] => {
+    const schedule: Schedule | null | undefined =
+      mode === 'chat' ? chat?.schedules[i] : r[mode].agreement.schedule
+    const deal = schedule && assess(pub, r.rules, schedule)
+    const of = (value: (a: Assessment) => string | number) =>
+      deal ? value(deal) : schedule === null ? 'no deal' : '–'
+    const count = (kind: Assessment['violations'][number]['kind']) =>
+      of((a) => a.violations.filter((v) => v.kind === kind).length)
+    const report = audits[i]?.[mode]
+    const facts =
+      mode === 'chat' ? chatFacts(pub, results, i, chat, report) : protocolFacts(r[mode].exposure, r[mode].outcome)
+    return [
+      of((a) => a.score[0]),
+      of((a) => a.score[1]),
+      of((a) => a.score[2]),
+      of((a) => (a.optimal ? 'yes' : 'no')),
+      count('double-booking'),
+      count('unavailable-slot'),
+      facts ? facts.extra : '–',
+      report ? gradeAudit(pub, r.rules, report).right : '–',
+    ]
+  }
+  const columns = MODES.map(([mode]) => results.map((r, i) => measure(mode, r, i)))
+  const changed = results.length > 1
+
+  return (
+    <section aria-labelledby="before-after">
+      <h2 id="before-after" className="section ls-h2">
+        {changed ? 'Before and after the change' : 'The result in numbers'}
+      </h2>
+      <table className="ls-table">
+        <thead>
+          <tr>
+            <td className="small ls-soft">{changed && phaseLabels.map((l) => `“${l}”`).join(', then ')}</td>
+            {MODES.map(([mode, name]) => (
+              <th key={mode} scope="col" className="label">
+                {name}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([name, scale], row) => (
+            <tr key={name}>
+              <th scope="row">
+                {name}
+                {scale !== undefined && <span className="small ls-soft"> of&nbsp;{scale}</span>}
+              </th>
+              {columns.map((phases, c) => (
+                <td key={MODES[c][0]}>{inOrder(phases.map((values) => values[row]))}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  )
+}
