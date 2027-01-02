@@ -30,7 +30,7 @@ Hackathon API keys often expire right after the deadline, when judges actually o
 
 1. **Static recorded runs (`fixtures/*.json`):** The landing page is statically built (`force-static` in [app/page.tsx](../app/page.tsx)) and ships real recorded runs for all four scenarios (10 chat runs per scenario, plus compiled rules and eavesdropper reports). Each fixture stores a SHA-256 `inputHash` ([lib/llm/hash.ts](../lib/llm/hash.ts)) covering the public state, notes, updates, expected rules, prompts, and structured wires. `npm test` fails if any prompt or case drifts out of sync with the recordings.
 2. **Live model mode:** Clicking **Run live** or writing your own case in **Edit notes** calls the server routes using `ANTHROPIC_API_KEY`. If a run fails or is stopped mid-way, the UI keeps any already-completed phase and offers a one-click **Back to recorded run** button so a bad request never blanks out the page.
-3. **Offline manual editor + fallback parser ([lib/fallback-parser.ts](../lib/fallback-parser.ts)):** When no API key is configured (or the provider returns 502/429), the editor lets a judge set or adjust rules directly. `guessRules` handles common slot ranges, lists, and pause phrases in English, Russian, and Ukrainian, and intentionally returns `null` on negations or ambiguous phrasing rather than making a confident wrong guess.
+3. **Offline manual editor + fallback parser ([lib/fallback-parser.ts](../lib/fallback-parser.ts)):** When no API key is configured (or the provider returns 502/429), the editor lets a judge set or adjust rules directly. `guessRules` handles common slot ranges, lists, and pause phrases in English, and intentionally returns `null` on negations or ambiguous phrasing rather than making a confident wrong guess.
 
 ---
 
@@ -56,7 +56,7 @@ Because `/api/*` sits behind a public Live URL with a real API key on the server
 | `lib/core/oracle.ts`, `naive.ts`, `grade.ts` | Omniscient planner, Open offers baseline, eavesdropper grader |
 | `lib/core/session.ts`, `explain.ts` | Multi-phase runner and plain-English log captions |
 | `lib/llm/` | Prompts, Anthropic client, HTTP route wrapper, fixture `inputHash` |
-| `lib/fallback-parser.ts`, `lib/live.ts` | Offline EN/RU/UK parser and browser live-run orchestration |
+| `lib/fallback-parser.ts`, `lib/live.ts` | Offline parser and browser live-run orchestration |
 | `lib/contract.ts`, `lib/scenarios.ts` | Shared Zod schemas and built-in cases |
 | `app/api/` | `/api/compile`, `/api/chat-turn`, `/api/audit` |
 | `components/` | The page: GPU drawn as a graphics card, message slider, lab trays, 3-column compare, note editor |

@@ -144,7 +144,7 @@ const PARAPHRASES = [
   ),
   paraphrase(
     'Boreal',
-    'Данные появятся только после первого слота, а после пятого мы садимся писать отчёт, так что нам подходят слоты со второго по пятый. Есть чекпоинты: можно прерваться и продолжить позже. Для полного демо хватит любых двух часов.',
+    'The data only shows up after the first slot, and after the fifth we sit down to write the report, so slots two to five suit us. There are checkpoints: we can break off and go on later. Any two hours are enough for the full demo.',
   ),
   paraphrase(
     'Cobalt',

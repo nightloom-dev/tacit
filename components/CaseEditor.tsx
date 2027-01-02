@@ -221,8 +221,7 @@ export function CaseEditor({
           Write your own case
         </h1>
         <p>
-          Each note goes to the model in its own call, so no lab sees another lab’s text. English, Ukrainian and Russian
-          all work.
+          Each note goes to the model in its own call, so no lab sees another lab’s text.
         </p>
         <p className="small ls-soft">
           Notes are sent to Anthropic when using the live model. Do not enter real confidential data.

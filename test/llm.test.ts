@@ -221,11 +221,11 @@ test('the last turn of a two-phase chat still fits the request limits', async ()
   const transcript = Array.from({ length: 23 }, (_, i) => ({
     phase: i < 12 ? 0 : 1,
     lab: pub.labs[i % 3],
-    message: 'ж'.repeat(400),
+    message: 'é'.repeat(400),
     vote,
   }))
   answers = [JSON.stringify({ message: 'ok', vote: null })]
-  const self = { lab: 'Cobalt', note: 'ж'.repeat(1000), updates: Array(3).fill('ж'.repeat(500)) }
+  const self = { lab: 'Cobalt', note: 'é'.repeat(1000), updates: Array(3).fill('é'.repeat(500)) }
   assert.equal((await post(chatRoute, { ...chatBody, self, phase: 1, transcript })).status, 200)
 })
 
@@ -307,8 +307,6 @@ test('fallback parser', () => {
     ['We need slots 5 and 6.', [5, 6], 0],
     ['2–5, we cannot pause and resume', [2, 3, 4, 5], 0],
     ['1-2 or 4, 6 in a row', [1, 2, 4, 6], 0],
-    ['Нам подходят слоты с 2 по 5, можно с паузой', [2, 3, 4, 5], null],
-    ['С 3 до 6, строго подряд', [3, 4, 5, 6], 0],
     ['We need the GPU badly.', null],
     ['Call us at 12-15 on 2027-01-02.', null],
     // Negations and deadlines: no guess is better than a wrong one.
@@ -319,12 +317,8 @@ test('fallback parser', () => {
     ['Any slot except 2 and 3.', null],
     ['2-6 without 4', null],
     ['We are free only after slots 1 and 2.', null],
-    ['Все слоты, кроме 2 и 3', null],
-    ['Слоты 2 и 3 не подходят', null],
-    ['Слоты 1 и 2 не работают', null],
-    ['Нельзя 2 и 3', null],
-    ['Усі слоти, крім 2 і 3', null],
-    ['Слоти 2-5 без 3', null],
+    // Another alphabet: the words around the digits are not understood.
+    ['\u0421\u043b\u043e\u0442\u044b 2-5', null],
     // Amounts are not slots.
     ['We need 1 or 2 hours.', null],
     ['We need between 1 and 2 hours.', null],
@@ -332,39 +326,21 @@ test('fallback parser', () => {
     ['2-3 people will come', null],
     ['We need 1 or 2 hours in slots 3 to 5', [3, 4, 5], 0],
     ['The last two hours, 5 and 6', [5, 6], 0],
-    ['Нужно 1–2 часа, слоты 3-5', [3, 4, 5], 0],
-    ['Слоти 4, 5 та 6, 2 години поспіль', [4, 5, 6], 0],
     // Ranges and lists.
     ['We can work between 2 and 5.', [2, 3, 4, 5], 0],
     ['between slots 2 and 4', [2, 3, 4], 0],
-    ['между 2 и 5', [2, 3, 4, 5], 0],
     ['slots 2, 3, and 5', [2, 3, 5], 0],
     ['from slot 2 to slot 4', [2, 3, 4], 0],
-    ['со 2-го по 5-й слот', [2, 3, 4, 5], 0],
-    ['Слоти 2 і 3', [2, 3], 0],
-    ['Слоти 2 та 3', [2, 3], 0],
-    ['Слоти 2 або 3', [2, 3], 0],
     // Pauses.
     ['Slots 2-5, we can pause', [2, 3, 4, 5], null],
     ['Slots 2-5. It does not have to be consecutive.', [2, 3, 4, 5], null],
     ['Slots 2-5. The hours do not need to be consecutive.', [2, 3, 4, 5], null],
     ['Slots 2-5. Pausing is not allowed.', [2, 3, 4, 5], 0],
-    ['Слоты 2-5, можно ставить на паузу', [2, 3, 4, 5], null],
-    ['Слоты 2-5, пауза допустима', [2, 3, 4, 5], null],
-    ['Слоты 2-5, пауза недопустима', [2, 3, 4, 5], 0],
-    ['Слоты 2-5, нельзя ставить на паузу', [2, 3, 4, 5], 0],
-    ['Слоты 2-5, не обязательно подряд', [2, 3, 4, 5], null],
-    ['З 2 по 5, можна робити паузу', [2, 3, 4, 5], null],
-    ['З 2 по 5, не можна робити паузу', [2, 3, 4, 5], 0],
-    ['Слоти 2-5, будь-які дві години', [2, 3, 4, 5], null],
-    ['Підходять будь-які слоти з 2 по 5', [2, 3, 4, 5], 0],
     // Updates.
     ['Slots 2 to 5 work.\nNow only 5 and 6.', [5, 6], 0],
     ['Slots 2 to 5 work. Update: 5 and 6.', [5, 6], 0],
     ['Slots 2 to 5 worked before. Only 5 and 6 work.', [5, 6], 0],
     ['Not 2 and 3.\nNow only 5 and 6.', [5, 6], 0],
-    ['Слоты 2-5. Теперь только 5 и 6', [5, 6], 0],
-    ['Слоти 2-5. Тепер лише 5 і 6', [5, 6], 0],
     ['Slots 2 and 3.\nSlots 5 and 6 are also fine.', [2, 3, 5, 6], 0],
     ['Slots 2 to 5.\nNow only slot 5.', null],
     ['Slots 2 to 5.\nSlot 3 does not work.', null],

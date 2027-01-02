@@ -8,7 +8,7 @@
 
 We told three AI agents to keep their reasons confidential while sharing a single GPU. They listened, kept every reason secret, and still gave away **16 of 35** private facts about their schedules. **Tacit** reached the exact same fair deal while giving away **0** extra facts beyond the schedule itself.¹
 
-- **AI reads the notes; code guards the fairness.** Each lab describes its schedule in plain words (English, Russian, or Ukrainian). An isolated model call turns one lab's note into rules. From there, a small peer-to-peer protocol finds the fairest schedule, checked across **12,000 random states** against an independent brute-force planner.
+- **AI reads the notes; code guards the fairness.** Each lab describes its schedule in plain words. An isolated model call turns one lab's note into rules. From there, a small peer-to-peer protocol finds the fairest schedule, checked across **12,000 random states** against an independent brute-force planner.
 - **No coordinator in the middle.** A central scheduler could also publish only the final timetable, sure, but it would have to read everyone's private notes and see all 35 facts itself. In Tacit, nobody holds all three notes.
 - **Not just for GPUs.** Any group of clinics, suppliers, or research teams splitting a tight resource without exposing their internal constraints runs into the same problem.
 
