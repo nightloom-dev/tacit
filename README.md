@@ -2,7 +2,7 @@
 
 *Three labs. One GPU. Private notes. A fair deal without showing them.*
 
-> **Live demo:** https://tacit-gpu.vercel.app · **Demo video:** _coming before submission_
+> **Live demo:** https://tacit-gpu.vercel.app · **Demo video:** https://youtu.be/30sj_zFEdFE
 
 ![The GPU drawn as a graphics card with six slots, during the checkpoint failure: Atlas says no to Boreal’s offer, so Cobalt is never asked](docs/img/hero-act2.png)
 
